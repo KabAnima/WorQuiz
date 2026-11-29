@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WORQUIZ</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed": "#311300", "surface-tint": "#a1400c", "surface-variant": "#e4e2df", secondary: "#705951", "outline-variant": "#dec0b6", "inverse-on-surface": "#f2f0ed", "primary-fixed": "#ffdbcd", "on-tertiary": "#ffffff", "on-secondary-container": "#755d55", "surface-container-low": "#f5f3f0", "on-error": "#ffffff", tertiary: "#773802", "on-background": "#1b1c1a", surface: "#fbf9f6", "inverse-surface": "#30312f", outline: "#8a7269", "tertiary-fixed": "#ffdbc7", primary: "#822f00", background: "#fbf9f6", "error-container": "#ffdad6", "on-primary": "#ffffff", "surface-dim": "#dbdad7", "surface-bright": "#fbf9f6", "on-error-container": "#93000a", "primary-container": "#a54310", "surface-container-lowest": "#ffffff", "surface-container-high": "#eae8e5", "tertiary-fixed-dim": "#ffb688", "on-primary-container": "#ffd4c4", "on-primary-fixed": "#360f00", error: "#ba1a1a", "primary-fixed-dim": "#ffb597", "on-secondary": "#ffffff", "on-tertiary-container": "#ffd5bd", "on-tertiary-fixed-variant": "#733600", "surface-container-highest": "#e4e2df", "secondary-container": "#f8d9ce", "on-surface-variant": "#57423a", "secondary-fixed": "#fbdcd1", "on-primary-fixed-variant": "#7d2d00", "on-secondary-fixed": "#281811", "surface-container": "#efeeeb", "inverse-primary": "#ffb597", "secondary-fixed-dim": "#dec0b5", "on-secondary-fixed-variant": "#57423a", "on-surface": "#1b1c1a", "tertiary-container": "#954f1a"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {}, fontFamily: {headline: ["Climate Crisis"], display: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"]}, fontSize: {}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-low/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(18,19,27,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex items-center gap-2 group text-decoration-none" data-path="dashboard-analitica" href="#"><span class="font-headline text-lg tracking-wider text-primary">WORQUIZ</span><span class="font-label text-xs uppercase px-2 py-0.5 rounded bg-surface-container border border-[#e8e3dc] text-tertiary font-semibold tracking-wider">Edu</span></a><nav class="hidden xl:flex items-center gap-1 font-label text-sm" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="dashboard-analitica" href="#">Dashboard &amp; Analítica</a><a class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="tareas-de-enfoque" href="#">Tareas de Enfoque</a><a aria-current="page" class="px-3.5 py-2 transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="cuestionarios-de-refuerzo" href="#">Cuestionarios de Refuerzo</a><a class="px-3.5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="ajustes-de-estudio" href="#">Ajustes de Estudio</a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-[#e8e3dc]"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label text-xs tracking-wide text-on-surface-variant">Sesión Activa</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-surface-container border border-[#e8e3dc] text-on-surface hover:bg-surface-container-highest hover:text-primary transition-all" data-path="inicio-de-sesion" href="#" title="Cerrar sesión"><span class="material-symbols-outlined text-[16px]">logout</span><span class="hidden md:inline font-semibold">Cerrar sesión</span></a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 overflow-hidden">
+<!-- Ambient subtle background glow -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -right-32 w-80 h-80 bg-tertiary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- BANNER DE CONTEXTO SUPERIOR -->
+<section class="relative bg-surface-container-low border border-[#e8e3dc] rounded-xl p-6 sm:p-8 mb-8 overflow-hidden shadow-sm">
+<div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-primary to-tertiary"></div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex items-start sm:items-center gap-4">
+<div class="w-14 h-14 rounded-xl bg-surface-container border border-[#e8e3dc] flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">psychology_alt</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="font-label text-xs tracking-widest uppercase text-primary font-semibold bg-[#fdf3ee] border border-[#f5d5c6] px-2.5 py-0.5 rounded-full">
+                RF-M04-03 • Recuperación Activa
+              </span>
+<span class="font-label text-xs text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Reconexión sináptica
+              </span>
+</div>
+<h1 class="font-headline text-lg sm:text-xl text-on-surface tracking-normal leading-snug">¡Bienvenido de vuelta, Mateo!</h1>
+<p class="font-body text-sm sm:text-base text-[#2b2c38] mt-0.5 max-w-2xl leading-relaxed">
+              Reactivando tu memoria tras <span class="text-primary font-semibold">15 minutos de descanso</span>. Un breve estímulo recupera hasta el 85% de la retención inmediata antes de tu nuevo bloque.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container border border-[#e8e3dc] px-4 py-3 rounded-lg shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">self_improvement</span>
+<div>
+<span class="block font-label text-[11px] text-on-surface-variant tracking-wider uppercase">Frecuencia Mental</span>
+<span class="font-label text-sm text-on-surface font-semibold">Ondas Alfa Activas (9.8 Hz)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- LAYOUT PRINCIPAL ASIMÉTRICO (Pregunta + Panel Lateral Metacognitivo) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- COLUMNA PRINCIPAL DEL CUESTIONARIO (Col 8) -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- CABECERA DEL CUESTIONARIO: PROGRESO Y TEMPORIZADOR -->
+<div class="bg-surface-container-low border border-[#e8e3dc] rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+<div class="w-full sm:w-auto">
+<div class="flex items-center justify-between sm:justify-start gap-4 mb-2">
+<span class="font-label text-xs font-semibold tracking-wider text-primary uppercase">Progreso del Bloque</span>
+<span class="font-label text-xs font-bold text-on-surface">Pregunta <span class="text-primary text-sm font-headline">3</span> de 5</span>
+</div>
+<!-- Barra de Progreso Fluida con segmentación sutil -->
+<div class="w-full sm:w-72 h-2.5 bg-[#e8e3dc] rounded-full overflow-hidden flex p-0.5">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary rounded-full transition-all duration-700 ease-out" style="width: 60%;"></div>
+</div>
+</div>
+<!-- Ritmo Suave / Cronómetro sin estrés -->
+<div class="flex items-center gap-3 self-end sm:self-auto bg-surface-container border border-[#e8e3dc] px-4 py-2 rounded-lg">
+<div class="relative flex items-center justify-center">
+<svg class="w-7 h-7 -rotate-90 text-[#e8e3dc]" viewbox="0 0 36 36">
+<path class="stroke-current fill-none stroke-[3]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<path class="stroke-primary fill-none stroke-[3] transition-all duration-1000" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="100, 100" stroke-dashoffset="35"></path>
+</svg>
+<span class="material-symbols-outlined text-[13px] text-primary absolute">schedule</span>
+</div>
+<div>
+<span class="block font-label text-[10px] uppercase text-on-surface-variant tracking-wider">Ritmo de Enfoque</span>
+<span class="font-label text-xs font-bold text-on-surface" id="quiz-timer">01:42 sugerido</span>
+</div>
+</div>
+</div>
+<!-- TARJETA CENTRAL DE PREGUNTA -->
+<article class="bg-surface-container-low border border-[#e8e3dc] rounded-xl p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
+<!-- Contexto Académico / Metadata de Tema -->
+<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e8e3dc]">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-[#fdf3ee] border border-[#f5d5c6] font-label text-xs text-primary font-medium">Módulo: Estructuras Discretas</span>
+<span class="text-on-surface-variant font-label text-xs">/ Teoría de Grafos y Árboles</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label text-xs">
+<span class="material-symbols-outlined text-sm text-primary">bolt</span>
+<span>Dificultad: Óptima</span>
+</div>
+</div>
+<!-- Enunciado Tipográfico Fino -->
+<div class="space-y-2">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Pregunta Metacognitiva #03</span>
+<h2 class="font-body text-xl sm:text-2xl text-on-surface font-semibold leading-relaxed">
+              ¿Cuál es la propiedad fundamental que garantiza que un árbol con <span class="font-label text-primary font-bold">n</span> vértices contenga exactamente <span class="font-label text-primary font-bold">n - 1</span> aristas sin generar ciclos cerrados?
+            </h2>
+<p class="font-body text-sm text-on-surface-variant italic leading-normal">
+              Conexión temática con la sesión de hace 20 minutos: "Definición canónica de grafos conexos y acíclicos".
+            </p>
+</div>
+<!-- 4 OPCIONES DE RESPUESTA INTERACTIVAS -->
+<div aria-label="Opciones de respuesta" class="grid grid-cols-1 gap-3.5 pt-2" id="options-container" role="radiogroup">
+<!-- Opción A -->
+<button class="option-btn text-left group relative w-full p-4 sm:p-5 rounded-lg bg-surface-container border border-[#e8e3dc] hover:bg-[#f4efe8] hover:border-[#d8d0c5] transition-all duration-200 flex items-start gap-4" id="option-A" onclick="selectOption('A', false)" type="button">
+<div class="w-8 h-8 rounded-md bg-surface-container-low border border-[#e8e3dc] flex items-center justify-center font-label font-bold text-sm text-on-surface-variant group-hover:text-primary transition-colors shrink-0">
+                A
+              </div>
+<div class="flex-1 pr-2">
+<p class="font-body text-base text-[#2b2c38] leading-snug">
+                  La existencia de al menos dos caminos simples alternativos conectando cualquier par de nodos en el grafo.
+                </p>
+<span class="option-feedback-note hidden text-xs font-label text-error mt-2">Incorrecto • Introduce ciclos indeseados que anulan la jerarquía arbórea.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors text-xl shrink-0">radio_button_unchecked</span>
+</button>
+<!-- Opción B (CORRECTA) -->
+<button class="option-btn text-left group relative w-full p-4 sm:p-5 rounded-lg bg-surface-container border border-[#e8e3dc] hover:bg-[#f4efe8] hover:border-[#d8d0c5] transition-all duration-200 flex items-start gap-4" id="option-B" onclick="selectOption('B', true)" type="button">
+<div class="w-8 h-8 rounded-md bg-surface-container-low border border-[#e8e3dc] flex items-center justify-center font-label font-bold text-sm text-on-surface-variant group-hover:text-primary transition-colors shrink-0">
+                B
+              </div>
+<div class="flex-1 pr-2">
+<p class="font-body text-base text-[#2b2c38] leading-snug">
+                  La conectividad global del grafo acíclico donde existe un único camino simple entre cada par de vértices.
+                </p>
+<span class="option-feedback-note hidden text-xs font-label text-primary font-medium mt-2">¡Respuesta Exacta! • Principio del camino único mínimamente conectado.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors text-xl shrink-0">radio_button_unchecked</span>
+</button>
+<!-- Opción C -->
+<button class="option-btn text-left group relative w-full p-4 sm:p-5 rounded-lg bg-surface-container border border-[#e8e3dc] hover:bg-[#f4efe8] hover:border-[#d8d0c5] transition-all duration-200 flex items-start gap-4" id="option-C" onclick="selectOption('C', false)" type="button">
+<div class="w-8 h-8 rounded-md bg-surface-container-low border border-[#e8e3dc] flex items-center justify-center font-label font-bold text-sm text-on-surface-variant group-hover:text-primary transition-colors shrink-0">
+                C
+              </div>
+<div class="flex-1 pr-2">
+<p class="font-body text-base text-[#2b2c38] leading-snug">
+                  La condición obligatoria de que el grado de cada vértice intermedio sea exactamente proporcional a la raíz.
+                </p>
+<span class="option-feedback-note hidden text-xs font-label text-error mt-2">Incorrecto • Esta condición aplica sólo a árboles de grado uniforme equilibrado.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors text-xl shrink-0">radio_button_unchecked</span>
+</button>
+<!-- Opción D -->
+<button class="option-btn text-left group relative w-full p-4 sm:p-5 rounded-lg bg-surface-container border border-[#e8e3dc] hover:bg-[#f4efe8] hover:border-[#d8d0c5] transition-all duration-200 flex items-start gap-4" id="option-D" onclick="selectOption('D', false)" type="button">
+<div class="w-8 h-8 rounded-md bg-surface-container-low border border-[#e8e3dc] flex items-center justify-center font-label font-bold text-sm text-on-surface-variant group-hover:text-primary transition-colors shrink-0">
+                D
+              </div>
+<div class="flex-1 pr-2">
+<p class="font-body text-base text-[#2b2c38] leading-snug">
+                  La presencia obligatoria de una matriz de adyacencia asimétrica con valores diagonales estrictamente nulos.
+                </p>
+<span class="option-feedback-note hidden text-xs font-label text-error mt-2">Incorrecto • Describe grafos dirigidos sin bucles, no la conectividad acíclica mínima.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors text-xl shrink-0">radio_button_unchecked</span>
+</button>
+</div>
+<!-- CAJA DE PISTA DESPLEGABLE -->
+<div class="hidden bg-[#fdf3ee] border border-[#f5d5c6] p-4 rounded-lg flex items-start gap-3 transition-all duration-300" id="hint-box">
+<span class="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">lightbulb</span>
+<div class="font-body text-sm text-[#2b2c38] leading-relaxed">
+<strong class="font-label text-primary uppercase text-xs tracking-wider block mb-0.5">Pista de recuperación:</strong>
+              Recuerda la definición inductiva: añadir una arista a un árbol crea un ciclo único; retirar cualquier arista lo desconecta. ¿Qué implica esto sobre los caminos entre dos vértices cualesquiera?
+            </div>
+</div>
+<!-- RETROALIMENTACIÓN INMEDIATA Y METACOGNICIÓN (Se revela al responder) -->
+<div class="hidden bg-surface-container border border-[#e8e3dc] rounded-xl p-5 sm:p-6 transition-all duration-500 overflow-hidden relative" id="metacognition-card">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">psychology</span>
+</div>
+<div>
+<h3 class="font-label text-xs uppercase tracking-widest text-primary font-bold">Análisis Metacognitivo Inmediato</h3>
+<p class="font-body text-xs text-on-surface-variant">Fortalecimiento del rastro mnemónico (Spacing Effect)</p>
+</div>
+</div>
+<div class="space-y-3 font-body text-sm sm:text-base text-[#2b2c38] leading-relaxed">
+<p>
+<strong class="text-primary">¿Por qué es la respuesta correcta?</strong> Al definir un árbol como un grafo conexo acíclico, la propiedad de camino simple único es equivalente y necesaria. Si existiesen dos caminos, se formaría un ciclo; si no existiese camino, el grafo no sería conexo.
+              </p>
+<div class="bg-surface-container-low border border-[#e8e3dc] p-3.5 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-primary shrink-0">auto_graph</span>
+<p class="font-label text-xs text-on-surface-variant leading-normal">
+<strong class="text-on-surface">Efecto en tu retención:</strong> Has evocado este concepto 18 minutos después de su asimilación inicial. La neurociencia cognitiva comprueba que esta recuperación previene el olvido prematuro en un 73%.
+                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- BARRA INFERIOR DE ACCIONES Y CONTROLES -->
+<div class="bg-surface-container-low border border-[#e8e3dc] rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+<!-- Botón de Pista & Métrica de Agilidad -->
+<div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container border border-[#e8e3dc] text-on-surface-variant hover:text-primary hover:bg-[#f4efe8] font-label text-xs tracking-wide transition-colors" id="hint-btn" onclick="toggleHint()" type="button">
+<span class="material-symbols-outlined text-[18px]">tips_and_updates</span>
+<span>Solicitar pista de refuerzo</span>
+</button>
+<div class="flex items-center gap-2 font-label text-xs text-on-surface-variant pl-2">
+<span class="material-symbols-outlined text-primary text-[18px]">speed</span>
+<span>Agilidad: <strong class="text-on-surface">Alta (4.2 seg)</strong></span>
+</div>
+</div>
+<!-- Botón de Siguiente Pregunta -->
+<button class="w-full sm:w-auto px-6 py-3 rounded-lg bg-primary text-on-primary font-label text-xs uppercase tracking-wider font-bold shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2" id="next-btn" onclick="nextQuestion()" type="button">
+<span>Siguiente Pregunta</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- COLUMNA LATERAL: RESUMEN DE REACTIVACIÓN COGNITIVA (Col 4) -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Tarjeta de Reactivación y Aciertos -->
+<div class="bg-surface-container-low border border-[#e8e3dc] rounded-xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<span class="font-label text-xs uppercase tracking-widest text-primary font-semibold">Estado de Sesión</span>
+<span class="px-2 py-0.5 rounded bg-[#fdf3ee] border border-[#f5d5c6] text-[11px] font-label text-primary font-bold">Bloque Post-Descanso</span>
+</div>
+<!-- SVG Donut Chart Minimalista (Tasa de aciertos) -->
+<div class="flex items-center gap-5 bg-surface-container border border-[#e8e3dc] p-4 rounded-xl">
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 36 36">
+<!-- Fondo track -->
+<path class="stroke-[#e8e3dc] fill-none stroke-[3.5]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<!-- 100% de 2 preguntas respondidas hasta ahora = 100% aciertos -->
+<path class="stroke-primary fill-none stroke-[3.5] transition-all duration-1000" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="100, 100" stroke-dashoffset="0"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-label font-bold text-lg text-on-surface leading-none">100%</span>
+<span class="font-label text-[9px] uppercase tracking-wider text-on-surface-variant">Aciertos</span>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label text-xs text-on-surface-variant">Precisión recuperada</span>
+<span class="font-label text-base font-bold text-on-surface">2 de 2 correctas</span>
+<span class="font-label text-[11px] text-primary mt-1 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[13px]">trending_up</span> +14% vs. promedio
+              </span>
+</div>
+</div>
+<!-- Historial de las preguntas previas -->
+<div class="space-y-2">
+<span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Preguntas anteriores</span>
+<div class="flex items-center justify-between p-2.5 rounded bg-surface-container border border-[#e8e3dc]">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body text-xs text-on-surface">1. Vértices aislados y bucles</span>
+</div>
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded bg-surface-container border border-[#e8e3dc]">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body text-xs text-on-surface">2. Teorema de Euler para árboles</span>
+</div>
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded bg-[#fdf3ee] border border-[#f5d5c6]">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-body text-xs text-on-surface font-semibold">3. Grafos conexos mínimos</span>
+</div>
+<span class="font-label text-[10px] text-primary uppercase font-semibold">En curso</span>
+</div>
+</div>
+<!-- Sugerencia para el siguiente bloque de enfoque -->
+<div class="bg-surface-container border border-[#e8e3dc] p-4 rounded-xl flex flex-col gap-2 mt-1">
+<div class="flex items-center gap-2 text-primary font-label text-xs font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">alt_route</span>
+<span>Siguiente Bloque de Enfoque</span>
+</div>
+<p class="font-body text-xs text-[#2b2c38] leading-relaxed">
+              Basado en tu alta agilidad, te sugerimos iniciar un <strong class="text-on-surface">Sprint Deep Work de 35 minutos</strong> enfocado en <span class="text-primary italic font-medium">Algoritmos de Prim y Kruskal</span> inmediatamente después de este quiz.
+            </p>
+<div class="flex items-center gap-2 mt-2 pt-2 border-t border-[#e8e3dc] text-on-surface-variant font-label text-[11px]">
+<span class="material-symbols-outlined text-sm text-primary">timer</span>
+<span>Pausa programada: 12:45 PM (5 min)</span>
+</div>
+</div>
+</div>
+<!-- Tarjeta de inspiración metacognitiva con imagen rica -->
+<div class="relative bg-surface-container-low border border-[#e8e3dc] rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="bg-cover bg-center w-full h-36 relative" data-alt="An atmospheric dimly lit scholar study library with dark mahogany wood shelves, antique brass scientific instruments, soft focused warm amber desk lamp illuminating an open notebook and mathematical diagrams, cinematic editorial chiaroscuro photography with high-end aesthetic in deep navy and terracotta tones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdl10vnSG2PkNQttWfez3KnQcIvAVVAJlas1oq57YHTibhUM6Ts-IrYczmIfWkzjJjCa3D3DSV5zEiO987OMux9v7uMWwvTuLNKsoB-BeCR_ubB4ezJoo-ciT6y7uLpwGDdIlk7D7K8tDVIX0gCigNHV8fVZYPpq04qnIqW4sGFqmkWlyY9AW-d2LbPY61PXUg2gC07fCKhoGRbgubUniIoG8Ca7qY3n9zWHqFniw')">
+<div class="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent"></div>
+</div>
+<div class="p-5 -mt-6 relative z-10 flex flex-col gap-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold">Criterio Alexandria</span>
+<p class="font-body text-xs italic text-[#2b2c38] leading-relaxed">
+              "El cerebro no almacena datos como un disco estático; cada evocación activa reescribe la arquitectura neuronal con mayor durabilidad."
+            </p>
+<span class="font-label text-[10px] text-on-surface-variant text-right">— Dr. Eric Kandel, Bases Biológicas del Aprendizaje</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  let answerChosen = false;
+
+  function selectOption(id, isCorrect) {
+    if (answerChosen) return;
+    answerChosen = true;
+
+    const allButtons = document.querySelectorAll('.option-btn');
+    allButtons.forEach(btn => {
+      btn.classList.remove('hover:bg-[#f4efe8]', 'hover:border-[#d8d0c5]');
+      btn.style.pointerEvents = 'none';
+    });
+
+    const chosenBtn = document.getElementById('option-' + id);
+    const feedbackNote = chosenBtn.querySelector('.option-feedback-note');
+    const icon = chosenBtn.querySelector('.material-symbols-outlined');
+
+    if (isCorrect) {
+      chosenBtn.classList.remove('bg-surface-container', 'border-[#e8e3dc]');
+      chosenBtn.classList.add('bg-[#fdf3ee]', 'border-primary', 'shadow-sm');
+      icon.innerText = 'check_circle';
+      icon.classList.remove('text-on-surface-variant/50');
+      icon.classList.add('text-primary');
+      if (feedbackNote) feedbackNote.classList.remove('hidden');
+    } else {
+      chosenBtn.classList.remove('bg-surface-container', 'border-[#e8e3dc]');
+      chosenBtn.classList.add('bg-[#ffdad6]/40', 'border-error');
+      icon.innerText = 'cancel';
+      icon.classList.remove('text-on-surface-variant/50');
+      icon.classList.add('text-error');
+      if (feedbackNote) feedbackNote.classList.remove('hidden');
+
+      // Revelar también la correcta
+      const correctBtn = document.getElementById('option-B');
+      correctBtn.classList.remove('bg-surface-container', 'border-[#e8e3dc]');
+      correctBtn.classList.add('bg-[#fdf3ee]', 'border-primary');
+      const correctIcon = correctBtn.querySelector('.material-symbols-outlined');
+      correctIcon.innerText = 'check_circle';
+      correctIcon.classList.remove('text-on-surface-variant/50');
+      correctIcon.classList.add('text-primary');
+      const correctFeedback = correctBtn.querySelector('.option-feedback-note');
+      if (correctFeedback) correctFeedback.classList.remove('hidden');
+    }
+
+    // Mostrar tarjeta metacognitiva
+    const metaCard = document.getElementById('metacognition-card');
+    metaCard.classList.remove('hidden');
+  }
+
+  function toggleHint() {
+    const hint = document.getElementById('hint-box');
+    const btn = document.getElementById('hint-btn');
+    if (hint.classList.contains('hidden')) {
+      hint.classList.remove('hidden');
+      btn.classList.add('text-primary', 'bg-[#fdf3ee]', 'border-[#f5d5c6]');
+    } else {
+      hint.classList.add('hidden');
+      btn.classList.remove('text-primary', 'bg-[#fdf3ee]', 'border-[#f5d5c6]');
+    }
+  }
+
+  function nextQuestion() {
+    const btn = document.getElementById('next-btn');
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Cargando siguiente...</span>`;
+    setTimeout(() => {
+      btn.innerHTML = `<span>Pregunta 4 de 5</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>`;
+    }, 600);
+  }
+</script></main><footer class="w-full bg-surface-container-low border-t border-[#e8e3dc] mt-24 py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col gap-1 text-center md:text-left"><span class="font-headline text-sm tracking-wide text-primary">WORQUIZ</span><p class="font-body text-xs text-on-surface-variant">Plataforma de alta concentración y maestría cognitiva.</p></div><div class="flex items-center gap-6 font-label text-xs text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Privacidad Académica</span><span class="hover:text-on-surface cursor-pointer">Métricas de Rendimiento</span><span class="hover:text-on-surface cursor-pointer">Soporte Tutorial</span></div><div class="font-label text-xs text-on-surface-variant">© 2025 WORQUIZ. Todos los derechos reservados.</div></div></footer></body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400&amp;family=Chivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+@layer base {
+  html, body { margin:0; padding:0; }
+  body { overscroll-behavior: none; }
+  main > :first-child { margin-top:0 !important; }
+  main > :last-child { margin-bottom:0 !important; }
+}
+::-webkit-scrollbar { display:none; }
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {darkMode: "class", theme: {extend: {colors: {"secondary-container": "#f8d9ce", "inverse-primary": "#ffb597", "surface-variant": "#e4e2df", "on-secondary-container": "#755d55", "on-primary-container": "#ffd4c4", "surface-container-highest": "#e4e2df", "error-container": "#ffdad6", "on-error-container": "#93000a", "on-primary": "#ffffff", "surface-dim": "#dbdad7", secondary: "#705951", "surface-bright": "#fbf9f6", "inverse-surface": "#30312f", error: "#ba1a1a", "tertiary-fixed-dim": "#ffb688", "tertiary-fixed": "#ffdbc7", "on-primary-fixed": "#360f00", "on-secondary-fixed": "#281811", "on-secondary-fixed-variant": "#57423a", "on-primary-fixed-variant": "#7d2d00", "on-surface": "#1b1c1a", "on-secondary": "#ffffff", "terracotta-deep": "#7d2d00", "surface-tint": "#a1400c", "on-tertiary-fixed-variant": "#733600", background: "#fbf9f6", "surface-container": "#efeeeb", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#ffb597", surface: "#fbf9f6", "on-background": "#1b1c1a", "secondary-fixed-dim": "#dec0b5", "outline-variant": "#dec0b6", "surface-container-high": "#eae8e5", "surface-container-low": "#f5f3f0", outline: "#8a7269", "terracotta-accent": "#a54310", "secondary-fixed": "#fbdcd1", "on-tertiary-container": "#ffd5bd", "ink-muted": "#6b5d56", "tertiary-container": "#954f1a", "on-tertiary": "#ffffff", "ivory-surface": "#fbf8f4", "on-surface-variant": "#57423a", primary: "#822f00", "inverse-on-surface": "#f2f0ed", "on-error": "#ffffff", "primary-fixed": "#ffdbcd", "primary-container": "#a54310", "parchment-border": "#ded5cb", "on-tertiary-fixed": "#311300", tertiary: "#773802", "ink-primary": "#1f1a17"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"space-2xl": "4rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "1rem", "space-md": "1rem", margin: "3rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", gutter: "1.5rem"}, fontFamily: {"label-md": ["Chivo", "sans-serif"], "label-sm": ["Chivo", "sans-serif"], "label-lg": ["Chivo", "sans-serif"], "headline-md": ["Climate Crisis", "serif"], "headline-sm": ["Climate Crisis", "serif"], "headline-lg": ["Climate Crisis", "serif"], "display-lg": ["Climate Crisis", "serif"], "display-lg-mobile": ["Climate Crisis", "serif"], "body-md": ["Vollkorn", "serif"], "body-sm": ["Vollkorn", "serif"], "body-lg": ["Vollkorn", "serif"], headline: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"], display: ["Climate Crisis"]}, fontSize: {}}}}
+</script>
+</head>
+<body class="bg-[#fbf9f6] font-body text-[#1f1a17] antialiased min-h-screen flex flex-col justify-between selection:bg-secondary-container selection:text-primary">
+<!-- Top Navigation Header -->
+<header class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-md border-b border-[#ded8cf] shadow-[0_1px_6px_rgba(31,26,23,0.03)]">
+<div class="h-20 w-full px-6 md:px-12 lg:px-16 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="flex flex-col">
+<span class="font-headline text-lg md:text-xl text-[#a54310] tracking-tight">WORQUIZ</span>
+<span class="font-label text-[10px] text-[#6b5d56] tracking-widest uppercase font-bold -mt-0.5">EDU ARCHIVE</span>
+</div>
+</div>
+<nav class="hidden sm:flex items-center gap-2">
+<a aria-current="page" class="transition-colors bg-[#a54310] text-[#ffffff] font-label text-xs uppercase tracking-wider font-semibold rounded px-3.5 py-2 shadow-sm" data-path="autenticacion-docente" href="#">Acceso Docente</a>
+<a class="text-[#6b5d56] hover:text-[#1f1a17] hover:bg-[#f5f3f0] font-label text-xs uppercase tracking-wider font-semibold transition-colors px-3.5 py-2 rounded" data-path="gestion-sesiones-activas" href="#">Sesiones Registradas</a>
+<a class="text-[#6b5d56] hover:text-[#1f1a17] hover:bg-[#f5f3f0] font-label text-xs uppercase tracking-wider font-semibold transition-colors px-3.5 py-2 rounded" data-path="politicas-acceso-institucional" href="#">Protocolos RF</a>
+</nav>
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-[#f8d9ce] border border-[#ded8cf] flex items-center justify-center text-[#a54310]">
+<span class="material-symbols-outlined text-[19px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-[#fbf9f6] flex-grow flex flex-col">
+<div class="flex flex-col w-full">
+<div class="w-full px-6 md:px-12 lg:px-16 py-10 md:py-14">
+<!-- Top Editorial Header & Cryptographic Status Banner -->
+<div class="w-full flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-8 border-b border-[#ded8cf]">
+<div class="flex flex-col max-w-2xl">
+<div class="flex items-center gap-2 text-[#a54310] font-label text-xs uppercase tracking-widest mb-2 font-bold">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#a54310] animate-pulse"></span>
+<span>Protocolo Institucional RF-M01 • Portal Cifrado</span>
+</div>
+<h1 class="font-headline text-2xl md:text-3xl text-[#1f1a17] tracking-tight leading-snug">
+            Acceso Académico &amp; Depuración de Terminal
+          </h1>
+<p class="font-body text-base md:text-lg text-[#6b5d56] mt-2 leading-relaxed">
+            Autenticación soberana para el cuerpo de investigación, docencia de cátedra y auditoría de sesiones activas en estación de trabajo.
+          </p>
+</div>
+<!-- Telemetry Chip Capsule -->
+<div class="flex items-center gap-3 bg-[#ffffff] border border-[#ded8cf] px-4 py-2.5 rounded-full self-start md:self-auto shadow-sm">
+<span class="material-symbols-outlined text-[#a54310] text-[20px]">encrypted</span>
+<div class="flex flex-col text-left">
+<span class="font-label text-xs text-[#1f1a17] font-bold uppercase tracking-wide">MFA Habilitado / RSA-4096</span>
+<span class="font-label text-[11px] text-[#6b5d56] font-normal">Nodo Seguro: EDU-CAMPUS-CENTRAL</span>
+</div>
+</div>
+</div>
+<!-- Main Asymmetric 12-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: RF-M01-01 Authentication Portal (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col bg-[#ffffff] border border-[#ded8cf] p-6 md:p-8 rounded-xl shadow-sm relative overflow-hidden">
+<!-- Subtle Academic Decorative Scrim -->
+<div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#f8d9ce]/40 blur-3xl pointer-events-none"></div>
+<!-- Section Overline & Header -->
+<div class="flex flex-col gap-2 mb-6">
+<div class="flex items-center justify-between border-b border-[#e8e3dc] pb-2.5">
+<span class="font-label text-xs font-bold text-[#6b5d56] uppercase tracking-wider">Módulo RF-M01-01</span>
+<span class="font-label text-xs text-[#705951] font-semibold">Ciclo Académico 2024-2025</span>
+</div>
+<h2 class="font-headline text-xl text-[#1f1a17] tracking-tight mt-1">
+              Identificación de Cátedra
+            </h2>
+<p class="font-body text-sm md:text-base text-[#6b5d56]">
+              Seleccione su modalidad de acceso institucional para ingresar a los repositorios y exámenes programados.
+            </p>
+</div>
+<!-- Method Switcher Pills -->
+<div class="grid grid-cols-2 p-1.5 bg-[#f5f3f0] border border-[#e8e3dc] rounded-lg mb-6">
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-[#ffffff] text-[#a54310] shadow-sm font-label text-xs font-bold transition-all border border-[#ded8cf]" id="tab-credentials" onclick="switchAuthTab('credentials')">
+<span class="material-symbols-outlined text-[17px]">badge</span>
+<span>Credenciales Universitarias</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-md text-[#6b5d56] hover:text-[#1f1a17] font-label text-xs font-semibold transition-all" id="tab-sso" onclick="switchAuthTab('sso')">
+<span class="material-symbols-outlined text-[17px]">hub</span>
+<span>Acceso Federado SSO</span>
+</button>
+</div>
+<!-- Credentials Form Panel -->
+<form class="flex flex-col gap-4" id="form-credentials" onsubmit="event.preventDefault(); simulateLogin();">
+<!-- Username / University Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label text-xs font-bold text-[#1f1a17] uppercase tracking-wider flex justify-between" for="institution-id">
+<span>Usuario o Correo Institucional</span>
+<span class="font-body text-xs text-[#6b5d56] font-normal normal-case">p. ej. docencia@universidad.edu</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#8a7269] text-[20px]">alternate_email</span>
+<input class="w-full pl-11 pr-4 py-3 bg-[#fcfbf9] border border-[#ded8cf] rounded-lg font-label text-sm text-[#1f1a17] placeholder:text-[#6b5d56]/50 focus:bg-[#ffffff] focus:outline-none focus:ring-2 focus:ring-[#a54310]/30 focus:border-[#a54310] transition-all" id="institution-id" placeholder="ID de Académico o correo @edu" required="" type="text" value="emorales_neuro@universidad.edu"/>
+</div>
+</div>
+<!-- Password Field with Toggle -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label text-xs font-bold text-[#1f1a17] uppercase tracking-wider" for="institution-pass">
+                  Contraseña Cifrada
+                </label>
+<a class="font-label text-xs text-[#a54310] hover:text-[#7d2d00] font-semibold transition-colors" href="#">
+                  ¿Olvidaste tu contraseña?
+                </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#8a7269] text-[20px]">lock</span>
+<input class="w-full pl-11 pr-12 py-3 bg-[#fcfbf9] border border-[#ded8cf] rounded-lg font-label text-sm text-[#1f1a17] placeholder:text-[#6b5d56]/50 focus:bg-[#ffffff] focus:outline-none focus:ring-2 focus:ring-[#a54310]/30 focus:border-[#a54310] transition-all" id="institution-pass" placeholder="Introduzca su clave de acceso" required="" type="password" value="••••••••••••••••"/>
+<button class="absolute right-3.5 p-1 text-[#8a7269] hover:text-[#1f1a17] transition-colors" onclick="togglePasswordVisibility()" title="Mostrar u ocultar contraseña" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Device & Fast Access -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-[#ded8cf] text-[#a54310] accent-[#a54310] cursor-pointer focus:ring-[#a54310]/30" id="remember-device" type="checkbox"/>
+<span class="font-body text-sm text-[#6b5d56] group-hover:text-[#1f1a17] transition-colors select-none">
+                  Recordar este equipo para sesiones de estudio seguras
+                </span>
+</label>
+<span class="font-label text-xs text-[#705951] font-semibold hidden sm:inline-block">TTL: 14 días</span>
+</div>
+<!-- High Impact Terracotta Action Button -->
+<button class="mt-2 w-full py-3.5 px-6 bg-[#a54310] text-[#ffffff] font-label text-sm uppercase tracking-wider font-bold rounded-lg shadow hover:bg-[#822f00] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-2 group" type="submit">
+<span>Iniciar Sesión Académica</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-150 group-hover:translate-x-1">arrow_forward</span>
+</button>
+</form>
+<!-- SSO Federated Panel (Hidden by Default) -->
+<div class="hidden flex-col gap-4 pt-2" id="form-sso">
+<p class="font-body text-sm text-[#6b5d56] mb-1">
+              Utilice la pasarela federada para autenticarse automáticamente mediante su consorcio universitario o Google Scholar Institucional.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<button class="flex items-center gap-3 p-4 bg-[#fcfbf9] hover:bg-[#f5f3f0] border border-[#ded8cf] text-left rounded-lg transition-all group">
+<div class="w-10 h-10 rounded-full bg-[#f8d9ce] flex items-center justify-center text-[#a54310] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-xs font-bold text-[#1f1a17] uppercase tracking-wide">Red EduID / SIR</span>
+<span class="font-body text-xs text-[#6b5d56]">Federación Académica</span>
+</div>
+</button>
+<button class="flex items-center gap-3 p-4 bg-[#fcfbf9] hover:bg-[#f5f3f0] border border-[#ded8cf] text-left rounded-lg transition-all group">
+<div class="w-10 h-10 rounded-full bg-[#f5f3f0] border border-[#ded8cf] flex items-center justify-center text-[#705951] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-xs font-bold text-[#1f1a17] uppercase tracking-wide">Google Académico</span>
+<span class="font-body text-xs text-[#6b5d56]">OAuth2 Institucional</span>
+</div>
+</button>
+</div>
+<div class="mt-2 p-3.5 bg-[#f5f3f0] border border-[#ded8cf] rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-[#a54310] text-[22px]">verified_user</span>
+<span class="font-body text-xs text-[#1f1a17] leading-relaxed">El tráfico federado está firmado digitalmente conforme al estándar SAML 2.0 de la Agencia de Acreditación.</span>
+</div>
+</div>
+<!-- Footnote / Compliance Details -->
+<div class="mt-8 pt-4 border-t border-[#e8e3dc] flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-label text-xs text-[#6b5d56]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#a54310] text-[16px]">verified</span>
+<span>Clave Única Universitaria Certificada</span>
+</div>
+<div class="flex items-center gap-3">
+<span>SLA 99.98%</span>
+<span>•</span>
+<span class="text-[#a54310] font-semibold cursor-pointer hover:underline">Auditoría Criptográfica</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: RF-M01-03 Voluntary Session Dismissal & Active Devices (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Detected Active Session Card -->
+<div class="bg-[#ffffff] border border-[#ded8cf] rounded-xl p-6 shadow-sm flex flex-col relative transition-all duration-300" id="session-card">
+<!-- Card Overline & Status Badge -->
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-[#e8e3dc]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#a54310] text-[18px]">history</span>
+<span class="font-label text-xs font-bold text-[#1f1a17] uppercase tracking-wider">RF-M01-03 • Sesión Previa</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#f8d9ce] text-[#7d2d00] font-label text-[11px] font-bold tracking-wide flex items-center gap-1.5" id="session-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-[#a54310] animate-ping"></span>
+                En Espera (Token Activo)
+              </span>
+</div>
+<!-- Academic Persona Profile Header -->
+<div class="flex items-center gap-4 mb-4">
+<div class="relative">
+<img class="w-14 h-14 rounded-full object-cover border-2 border-[#ded8cf] shadow-sm bg-[#f5f3f0]" data-alt="Fotografía de perfil académico en plano medio de una mujer investigadora de neurobiología en laboratorio moderno con iluminación cálida, lentes sutiles, bata sutil y fondo de biblioteca científica contemporánea, atmósfera serena y culta." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzYETpVykeTiBynmD7-cIb7oSsxs3oi1FRMd1MaFW0TxHBCMOJw_I_nJfcLhtnQwdZzzYvqNIgVG044RSRQVK0tne2XL56K5czHf5_3lqnwCqaF47SxxSDU3w6zJFW2rj2CzzSJf3qoE9Gc8tzfs6oUhfJS2s_sNmdXwnB7YEjH7GGePS-N9ZyM77D91EjrCaRwYeC0gdx-vdI8msKQz3-MukVaB6wK7GykwsZNMw"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#a54310] ring-2 ring-[#ffffff]" title="Terminal Reconocida"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-headline text-lg text-[#1f1a17] tracking-tight truncate">
+                  Dra. Elena Morales
+                </h3>
+<p class="font-label text-xs text-[#a54310] font-bold tracking-wide uppercase">
+                  Catedrática de Neurobiología
+                </p>
+<span class="font-label text-xs text-[#6b5d56]">
+                  ID: @emorales_neuro
+                </span>
+</div>
+</div>
+<!-- Suspended Study Block Snapshot -->
+<div class="p-4 bg-[#fcfbf9] border border-[#ded8cf] rounded-lg mb-4 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label text-[11px] font-bold text-[#6b5d56] uppercase tracking-wider">Bloque Académico Suspendido</span>
+<span class="font-label text-xs text-[#705951] font-semibold">45 min restantes</span>
+</div>
+<div class="flex items-center gap-2 text-[#1f1a17] font-body text-base font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[#a54310] text-[20px]">neurology</span>
+<span>Neurobiología Celular: Sinapsis y Plasticidad</span>
+</div>
+<div class="w-full bg-[#e8e3dc] h-2 rounded-full mt-2 overflow-hidden">
+<div class="bg-[#a54310] h-full rounded-full w-2/3"></div>
+</div>
+</div>
+<!-- Session Telemetry & Metadata -->
+<div class="grid grid-cols-2 gap-2.5 p-1 bg-[#ffffff] mb-5 text-left">
+<div class="flex flex-col p-2.5 bg-[#f5f3f0] border border-[#ded8cf] rounded">
+<span class="font-label text-[11px] text-[#6b5d56] uppercase">Actividad Reciente</span>
+<span class="font-label text-xs text-[#1f1a17] font-semibold mt-0.5">Hace 18 minutos</span>
+</div>
+<div class="flex flex-col p-2.5 bg-[#f5f3f0] border border-[#ded8cf] rounded">
+<span class="font-label text-[11px] text-[#6b5d56] uppercase">Dirección IP</span>
+<span class="font-label text-xs text-[#1f1a17] font-semibold mt-0.5">192.168.1.42 (LAN Campus)</span>
+</div>
+<div class="flex flex-col p-2.5 bg-[#f5f3f0] border border-[#ded8cf] col-span-2 rounded">
+<span class="font-label text-[11px] text-[#6b5d56] uppercase">Dispositivo &amp; Navegador</span>
+<div class="flex items-center gap-1.5 text-[#1f1a17] font-label text-xs font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-[#8a7269]">laptop_mac</span>
+<span>MacBook Pro 16″ • Chrome macOS v128.0</span>
+</div>
+</div>
+</div>
+<!-- Direct Resume Option -->
+<button class="w-full py-3 px-4 bg-[#f5f3f0] hover:bg-[#eae8e5] text-[#1f1a17] border border-[#ded8cf] rounded-lg font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all mb-3 shadow-sm" onclick="resumeSession()" type="button">
+<span class="material-symbols-outlined text-[#a54310] text-[20px]">fingerprint</span>
+<span>Reanudar Sesión como Elena (PIN Rápido)</span>
+</button>
+<!-- Explicit RF-M01-03 Dismissal & Purge Actions -->
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full py-3 px-4 bg-[#ffffff] hover:bg-[#ffdad6]/40 text-[#ba1a1a] border border-[#ffdad6] rounded-lg font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm" onclick="discardLocalSession()" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span>Descartar Sesión de este Dispositivo</span>
+</button>
+<p class="font-body text-xs text-[#6b5d56] px-1 text-center leading-relaxed">
+                Al descartar, se purgarán inmediatamente las cookies institucionales, el JWT local y los borradores del navegador.
+              </p>
+</div>
+<!-- Secondary Action: Global Revoke -->
+<div class="mt-4 pt-3 border-t border-[#e8e3dc] text-center">
+<button class="font-label text-xs text-[#6b5d56] hover:text-[#a54310] transition-colors flex items-center justify-center gap-1.5 mx-auto font-medium" onclick="revokeGlobalSessions()" type="button">
+<span class="material-symbols-outlined text-[16px]">power_settings_new</span>
+<span>Revocar y Cerrar Sesión Global en Todas las Terminales</span>
+</button>
+</div>
+</div>
+<!-- Reusable Security Guidelines Card -->
+<div class="bg-[#ffffff] border border-[#ded8cf] rounded-xl p-5 md:p-6 flex flex-col gap-2 shadow-sm">
+<div class="flex items-center gap-2 text-[#705951]">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+<span class="font-label text-xs uppercase font-bold tracking-wider">Política de Acceso Compartido</span>
+</div>
+<p class="font-body text-sm text-[#6b5d56] leading-relaxed">
+              Si se encuentra en una sala de lectura común o laboratorio universitario, ejecute siempre la eliminación voluntaria de la sesión previa antes de retirarse.
+            </p>
+<div class="flex items-center gap-2 pt-1">
+<a class="font-label text-xs font-bold text-[#a54310] hover:underline" href="#">Directiva de Ciberseguridad RF-M01 →</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Accent Quote at the Foot of Page -->
+<div class="mt-14 pt-6 border-t border-[#ded8cf] flex flex-col md:flex-row items-baseline justify-between gap-4">
+<div class="max-w-2xl border-l-2 border-[#a54310] pl-4 py-1">
+<blockquote class="font-body text-lg italic text-[#1f1a17] leading-relaxed">
+            «El rigor del conocimiento comienza por la custodia meticulosa de sus fuentes y la privacidad de quienes investigan».
+          </blockquote>
+<span class="font-label text-xs text-[#6b5d56] uppercase tracking-widest mt-1 block font-bold">
+            WORQUIZ ARCHIVE • Código Deontológico Digital
+          </span>
+</div>
+<div class="flex items-center gap-3 font-label text-xs text-[#6b5d56]">
+<span>Sesión Local: ACTIVA_042</span>
+<span>•</span>
+<span>Versión Core: 4.8.2-rc</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer in Light Mode -->
+<footer class="w-full bg-[#ffffff] border-t border-[#ded8cf] py-8">
+<div class="w-full px-6 md:px-12 lg:px-16 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex flex-col gap-1">
+<span class="font-headline text-base text-[#1f1a17] tracking-tight">WORQUIZ EDU</span>
+<span class="font-body text-xs text-[#6b5d56]">© 2025 Plataforma Institucional de Evaluación y Gestión de Acceso Académico. Todos los derechos reservados.</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-4">
+<a class="font-label text-xs font-semibold text-[#6b5d56] hover:text-[#a54310] transition-colors uppercase tracking-wider" data-path="politicas-acceso-institucional" href="#">Términos Institucionales</a>
+<span class="text-[#ded8cf]">•</span>
+<a class="font-label text-xs font-semibold text-[#6b5d56] hover:text-[#a54310] transition-colors uppercase tracking-wider" data-path="politicas-acceso-institucional" href="#">Privacidad RF-M01</a>
+<span class="text-[#ded8cf]">•</span>
+<a class="font-label text-xs font-semibold text-[#6b5d56] hover:text-[#a54310] transition-colors uppercase tracking-wider" data-path="politicas-acceso-institucional" href="#">Soporte Clave Única</a>
+</div>
+</div>
+</footer>
+<script>
+  function switchAuthTab(type) {
+    const credTab = document.getElementById('tab-credentials');
+    const ssoTab = document.getElementById('tab-sso');
+    const credForm = document.getElementById('form-credentials');
+    const ssoForm = document.getElementById('form-sso');
+
+    if (type === 'credentials') {
+      credTab.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-[#ffffff] text-[#a54310] shadow-sm font-label text-xs font-bold transition-all border border-[#ded8cf]";
+      ssoTab.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-md text-[#6b5d56] hover:text-[#1f1a17] font-label text-xs font-semibold transition-all";
+      credForm.classList.remove('hidden');
+      ssoForm.classList.add('hidden');
+    } else {
+      ssoTab.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-[#ffffff] text-[#a54310] shadow-sm font-label text-xs font-bold transition-all border border-[#ded8cf]";
+      credTab.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-md text-[#6b5d56] hover:text-[#1f1a17] font-label text-xs font-semibold transition-all";
+      credForm.classList.add('hidden');
+      ssoForm.classList.remove('hidden');
+      ssoForm.classList.add('flex');
+    }
+  }
+
+  function togglePasswordVisibility() {
+    const passInput = document.getElementById('institution-pass');
+    const eyeIcon = document.getElementById('eye-icon');
+    if (passInput.type === 'password') {
+      passInput.type = 'text';
+      eyeIcon.innerText = 'visibility_off';
+    } else {
+      passInput.type = 'password';
+      eyeIcon.innerText = 'visibility';
+    }
+  }
+
+  function discardLocalSession() {
+    const sessionCard = document.getElementById('session-card');
+    if (sessionCard) {
+      sessionCard.style.opacity = '0.4';
+      sessionCard.style.pointerEvents = 'none';
+      setTimeout(() => {
+        sessionCard.innerHTML = `
+          <div class="p-6 flex flex-col items-center justify-center text-center gap-3 animate-fade-in">
+            <span class="material-symbols-outlined text-[#a54310] text-[44px]">check_circle</span>
+            <h4 class="font-headline text-base text-[#1f1a17]">Sesión Eliminada con Éxito</h4>
+            <p class="font-body text-sm text-[#6b5d56] max-w-sm">
+              Se han purgado la caché criptográfica, el token de acceso y los identificadores locales para la Dra. Elena Morales en este dispositivo.
+            </p>
+            <button onclick="restoreSessionDemo()" class="mt-2 font-label text-xs font-bold text-[#a54310] underline">
+              Restaurar simulación para evaluación
+            </button>
+          </div>
+        `;
+        sessionCard.style.opacity = '1';
+        sessionCard.style.pointerEvents = 'auto';
+      }, 350);
+    }
+  }
+
+  function revokeGlobalSessions() {
+    alert("Protocolo RF-M01-03: Se han invalidado todos los tokens de refresco y sesiones activas en la red para la Dra. Elena Morales.");
+    discardLocalSession();
+  }
+
+  function resumeSession() {
+    alert("Reanudando sesión académica de Dra. Elena Morales mediante biometría / PIN de seguridad...");
+  }
+
+  function simulateLogin() {
+    alert("Autenticación institucional procesada. Redirigiendo al archivo docente...");
+  }
+
+  function restoreSessionDemo() {
+    location.reload();
+  }
+</script>
+</body></html>

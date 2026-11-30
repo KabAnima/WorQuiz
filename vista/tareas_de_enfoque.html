@@ -1,742 +1,1245 @@
 <!DOCTYPE html>
+<html class="light" lang="es">
 
-<html class="light" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WORQUIZ</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {
-  surface: "#fbf9f5",
-  "surface-card": "#ffffff",
-  "surface-container": "#f3efe9",
-  "surface-container-low": "#f8f5f0",
-  "surface-container-lowest": "#ffffff",
-  "surface-container-high": "#ebe5dc",
-  "surface-container-highest": "#e2dbd0",
-  background: "#fbf9f5",
-  "on-surface": "#191a24",
-  "on-surface-variant": "#606275",
-  outline: "#8a857e",
-  "outline-variant": "#e2ddd5",
-  "border-subtle": "#ece7df",
-  primary: "#a54310",
-  "primary-container": "#ffdbcd",
-  "on-primary": "#ffffff",
-  "on-primary-container": "#3d1300",
-  tertiary: "#964f19",
-  "tertiary-container": "#ffdbc7",
-  "on-tertiary-container": "#361600",
-  secondary: "#5c5b5f",
-  "secondary-container": "#e8e5e0",
-  error: "#ba1a1a",
-  "error-container": "#ffdad6"
-}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {}, fontFamily: {headline: ["Climate Crisis"], display: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"]}, fontSize: {}}}}</script></head><body class="bg-[#fbf9f5] font-body text-[#191a24] antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_2px_12px_rgba(30,20,10,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex items-center gap-2 group text-decoration-none" data-path="dashboard-analitica" href="#"><span class="font-headline text-lg tracking-wider text-[#a54310]">WORQUIZ</span><span class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#f3efe9] text-[#964f19] font-bold tracking-wider border border-[#e2ddd5]">Edu</span></a><nav class="hidden xl:flex items-center gap-1 font-label text-sm"><a class="px-3.5 py-2 rounded-lg text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9] transition-all" data-path="dashboard-analitica" href="#">Dashboard &amp; Analítica</a><a aria-current="page" class="px-3.5 py-2 transition-all bg-[#a54310] text-[#ffffff] font-semibold rounded-lg shadow-sm" data-path="tareas-de-enfoque" href="#">Tareas de Enfoque</a><a class="px-3.5 py-2 rounded-lg text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9] transition-all" data-path="cuestionarios-de-refuerzo" href="#">Cuestionarios de Refuerzo</a><a class="px-3.5 py-2 rounded-lg text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9] transition-all" data-path="ajustes-de-estudio" href="#">Ajustes de Estudio</a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f3efe9] border border-[#e2ddd5]"><span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span><span class="font-label text-xs tracking-wide text-[#606275] font-semibold">Sesión Activa</span></div><div class="w-8 h-8 rounded-full bg-[#ffdbcd] border border-[#a54310]/30 flex items-center justify-center text-[#a54310] font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#f3efe9] text-[#606275] hover:bg-[#ebe5dc] hover:text-[#191a24] transition-all border border-[#e2ddd5]" data-path="inicio-de-sesion" href="#" title="Cerrar sesión"><span class="material-symbols-outlined text-[16px]">logout</span><span class="hidden md:inline font-semibold">Cerrar sesión</span></a></div></div></header><main class="w-full pt-20 bg-[#fbf9f5]"><div class="flex flex-col w-full">
-<!-- Dynamic Notification Bar / Academic Context -->
-<div class="w-full bg-[#ffffff] border-b border-[#e8e3dc] px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-4">
-<div class="flex items-center gap-3">
-<span class="w-2 h-2 rounded-full bg-[#a54310] animate-ping"></span>
-<span class="font-label text-xs uppercase tracking-widest text-[#a54310] font-bold">Módulo Activo RF-M05-02</span>
-<span class="text-xs text-[#606275] font-body hidden md:inline">· Protocolo de Inmersión y Recuperación Espaciada</span>
-</div>
-<div class="flex items-center gap-6 font-label text-xs text-[#606275]">
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-[#a54310]">battery_charging_full</span> Energía Cognitiva: <strong class="text-[#191a24]">88%</strong></span>
-<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-[#964f19]">alarm_on</span> Ciclo Pomodoro: <strong class="text-[#191a24]">3/4</strong></span>
-</div>
-</div>
-<!-- Primary Page Header -->
-<header class="w-full max-w-7xl mx-auto px-6 lg:px-12 pt-8 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
-<div class="space-y-2">
-<div class="flex items-center gap-2 text-[#a54310] font-label text-xs font-bold uppercase tracking-wider">
-<span class="material-symbols-outlined text-[18px]">psychology_alt</span>
-<span>Gestión de Carga Mental</span>
-</div>
-<h1 class="font-headline text-2xl lg:text-3xl text-[#191a24] tracking-tight uppercase leading-none">
-        Planificador de Tareas <span class="text-[#a54310]">&amp;</span> Bloques de Enfoque
-      </h1>
-<p class="font-body text-sm text-[#606275] max-w-xl">
-        Estructura tus sesiones por demanda cognitiva y vincula evaluaciones de consolidación sinérgica instantánea.
-      </p>
-</div>
-<!-- Actions & Modal Trigger -->
-<div class="flex items-center gap-3 self-start md:self-auto"><div class="relative"><button class="px-4 py-3 rounded-lg bg-[#ffffff] hover:bg-[#f3efe9] text-[#191a24] font-label text-xs font-semibold tracking-wider flex items-center gap-2 border border-[#e2ddd5] transition-all hover:border-[#a54310]/50 shadow-sm" id="openExportModalBtn" onclick="document.getElementById('exportDataModal').classList.toggle('hidden')" title="Exportar datos de enfoque"><span class="material-symbols-outlined text-[18px] text-[#a54310]">file_download</span><span>Exportar (CSV / JSON / PDF)</span><span class="material-symbols-outlined text-[16px] text-[#606275]">expand_more</span></button></div>
-<button class="px-5 py-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] font-label text-xs font-bold tracking-wider uppercase flex items-center gap-2 shadow-md shadow-[#a54310]/20 hover:scale-[1.02] active:scale-[0.98] transition-all" id="toggleQuickFormBtn" onclick="toggleTaskDrawer()">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
-<span>Nueva Tarea de Aprendizaje</span>
-</button>
-<button class="p-3 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9] transition-colors shadow-sm" title="Filtrar por materias">
-<span class="material-symbols-outlined text-[20px]">tune</span>
-</button>
-</div>
-</header><section class="w-full max-w-7xl mx-auto px-6 lg:px-12 mb-6" id="advancedFilterToolbar"><div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-4 shadow-sm space-y-3.5"><div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center"><div class="md:col-span-4 relative"><span class="material-symbols-outlined absolute left-3 top-3 text-[18px] text-[#8a857e] pointer-events-none">search</span><input class="w-full bg-[#fbf9f5] text-[#191a24] placeholder:text-[#8a857e] text-xs pl-9 pr-3.5 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-body transition-colors" id="taskSearchInput" placeholder="Filtrar por título, etiqueta temática o concepto..." type="text"/></div><div class="md:col-span-3"><div class="relative"><select class="w-full bg-[#fbf9f5] text-[#191a24] text-xs px-3 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label appearance-none cursor-pointer pr-8" id="filterSubject"><option value="all">Disciplina: Todas las asignaturas</option><option value="neuro">Neurobiología (2)</option><option value="calc">Cálculo II (2)</option><option value="art">Historia del Arte (1)</option><option value="bio">Biofísica (1)</option><option value="phil">Filosofía &amp; Lógica (0)</option><option value="ai">IA Teórica &amp; Redes (0)</option></select><span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-[#8a857e] pointer-events-none">filter_list</span></div></div><div class="md:col-span-3"><div class="relative"><select class="w-full bg-[#fbf9f5] text-[#191a24] text-xs px-3 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label appearance-none cursor-pointer pr-8" id="filterCognitive"><option value="all">Demanda: Todos los niveles</option><option value="high">Alta Demanda (&gt;80% Carga)</option><option value="medium">Media Demanda (~50% Carga)</option><option value="low">Baja Demanda (~20% Carga)</option></select><span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-[#8a857e] pointer-events-none">psychology</span></div></div><div class="md:col-span-2"><div class="relative"><select class="w-full bg-[#fbf9f5] text-[#191a24] text-xs px-3 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label appearance-none cursor-pointer pr-8" id="filterQuizStatus"><option value="all">Cuestionario: Todos</option><option value="ready">Cuestionario Pendiente</option><option value="passed">Consolidado (100%)</option><option value="none">Sin Test Vinculado</option></select><span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-[#8a857e] pointer-events-none">quiz</span></div></div></div><div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#f3efe9]"><div class="flex flex-wrap items-center gap-2"><span class="font-label text-[11px] text-[#606275] font-bold uppercase tracking-wider mr-1">Filtros Rápidos:</span><button class="px-2.5 py-1 rounded-full text-xs font-label bg-[#ffdbcd]/70 text-[#a54310] border border-[#a54310]/30 font-semibold hover:bg-[#ffdbcd] transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#a54310]"></span><span>Solo Bloques de Hoy</span></button><button class="px-2.5 py-1 rounded-full text-xs font-label bg-[#f8f5f0] text-[#191a24] hover:text-[#a54310] border border-[#e2ddd5] transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span><span>Prioridad Máxima</span></button><button class="px-2.5 py-1 rounded-full text-xs font-label bg-[#f8f5f0] text-[#191a24] hover:text-[#a54310] border border-[#e2ddd5] transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-[#964f19]">link</span><span>Con Test Vinculado</span></button><button class="px-2.5 py-1 rounded-full text-xs font-label bg-[#f8f5f0] text-[#606275] hover:text-[#191a24] border border-[#e2ddd5] transition-colors">Archivadas</button><button class="ml-2 text-xs font-label text-[#8a857e] hover:text-[#a54310] underline cursor-pointer transition-colors flex items-center gap-1" onclick="document.getElementById('taskSearchInput').value='';"><span class="material-symbols-outlined text-[14px]">restart_alt</span><span>Limpiar Filtros</span></button></div><div class="flex items-center gap-2"><span class="text-[11px] font-label text-[#606275] font-semibold mr-1">Vista:</span><div class="flex rounded-lg bg-[#f8f5f0] p-0.5 border border-[#e2ddd5]"><button class="px-2.5 py-1 rounded bg-[#ffffff] text-[#a54310] font-label text-xs font-bold flex items-center gap-1.5 shadow-sm border border-[#e2ddd5]"><span class="material-symbols-outlined text-[15px]">view_kanban</span><span>Tablero Kanban</span></button><button class="px-2.5 py-1 rounded text-[#606275] hover:text-[#191a24] font-label text-xs flex items-center gap-1.5 transition-colors" title="Vista en lista detallada"><span class="material-symbols-outlined text-[15px]">table_rows</span><span>Tabla Detallada</span></button></div></div></div></div></section>
-<!-- Interactive Slide-in Task Creation Form (collapsible / contextual) -->
-<section class="w-full max-w-7xl mx-auto px-6 lg:px-12 mb-8 hidden" id="taskCreationDrawer">
-<div class="bg-[#ffffff] p-6 lg:p-8 rounded-xl relative shadow-md border border-[#e8e3dc] overflow-hidden">
-<!-- Ambient Backing Glow -->
-<div class="absolute -right-20 -top-20 w-64 h-64 bg-[#a54310]/5 rounded-full blur-3xl pointer-events-none"></div>
-<div class="flex items-center justify-between pb-6 border-b border-[#f3efe9]">
-<div class="flex items-center gap-3">
-<span class="p-2 rounded-lg bg-[#ffdbcd]/60 text-[#a54310]">
-<span class="material-symbols-outlined text-[22px]">post_add</span>
-</span>
-<div>
-<h2 class="font-label text-sm uppercase tracking-wider text-[#191a24] font-bold">Parámetros del Bloque de Enfoque</h2>
-<p class="font-body text-xs text-[#606275]">Define el tema, carga cognitiva y el enlace de recuperación RF-M04-03.</p>
-</div>
-</div>
-<button class="p-2 rounded-lg text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9]" onclick="toggleTaskDrawer()">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-end pt-5" onsubmit="event.preventDefault(); submitNewTask();">
-<!-- Input: Task Title -->
-<div class="lg:col-span-4 space-y-1.5">
-<label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold" for="taskName">Nombre de la tarea / Tema maestro</label>
-<div class="relative">
-<input class="w-full bg-[#fbf9f5] text-[#191a24] placeholder:text-[#8a857e] text-sm px-4 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body" id="taskName" placeholder="Ej. Potenciales de Acción Neuronal y Sinapsis" required="" type="text"/>
-<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-[#8a857e] pointer-events-none">drive_file_rename_outline</span>
-</div>
-</div>
-<!-- Input: Pomodoro / Minutes Allocation -->
-<div class="lg:col-span-2 space-y-1.5">
-<label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold" for="taskDuration">Tiempo Estimado</label>
-<select class="w-full bg-[#fbf9f5] text-[#191a24] text-sm px-3.5 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body appearance-none cursor-pointer" id="taskDuration">
-<option value="25">25 min (1 Pomodoro)</option>
-<option selected="" value="50">50 min (2 Pomodoros)</option>
-<option value="75">75 min (3 Pomodoros)</option>
-<option value="90">90 min (Bloque Extendido)</option>
-</select>
-</div>
-<!-- Input: Cognitive Difficulty -->
-<div class="lg:col-span-2 space-y-1.5">
-<label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold" for="taskDifficulty">Demanda Cognitiva</label>
-<select class="w-full bg-[#fbf9f5] text-[#191a24] text-sm px-3.5 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body appearance-none cursor-pointer" id="taskDifficulty">
-<option value="Baja">Baja (Revisión/Notas)</option>
-<option selected="" value="Media">Media (Resolución Estándar)</option>
-<option value="Alta">Alta (Síntesis/Teoremas)</option>
-</select>
-</div>
-<!-- Input: Subject Domain -->
-<div class="lg:col-span-2 space-y-1.5">
-<label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold" for="taskDiscipline">Disciplina Académica</label>
-<select class="w-full bg-[#fbf9f5] text-[#191a24] text-sm px-3.5 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body appearance-none cursor-pointer" id="taskDiscipline">
-<option value="Neurobiología">Neurobiología</option>
-<option value="Cálculo II">Cálculo II</option>
-<option value="Historia del Arte">Historia del Arte</option>
-<option value="Biofísica Cuántica">Biofísica Cuántica</option>
-</select>
-</div>
-<!-- Input: Automatic Linked Quiz -->
-<div class="lg:col-span-2 space-y-1.5">
-<label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold" for="taskQuiz">Cuestionario Refuerzo</label>
-<select class="w-full bg-[#fbf9f5] text-[#a54310] text-sm px-3 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body appearance-none cursor-pointer font-semibold" id="taskQuiz">
-<option value="QUIZ-NB-09">Quiz #09: Redes Axonales</option>
-<option value="QUIZ-CALC-04">Quiz #04: Integrales Múltiples</option>
-<option value="QUIZ-HA-12">Quiz #12: Manierismo Italiano</option>
-<option selected="" value="QUIZ-AUTO">Auto-generar adaptativo (AI)</option>
-</select>
-</div>
-<!-- Submit Row -->
-<div class="lg:col-span-12 flex justify-end gap-3 pt-3">
-<button class="px-5 py-2.5 rounded-lg bg-[#f3efe9] text-[#606275] hover:text-[#191a24] border border-[#e2ddd5] font-label text-xs font-semibold tracking-wider" onclick="toggleTaskDrawer()" type="button">
-            Cancelar
-          </button>
-<button class="px-6 py-2.5 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] transition-all font-label text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-sm" type="submit">
-<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-            Programar Bloque
-          </button>
-</div>
-</form>
-</div>
-</section>
-<!-- Main Grid Workspace: Kanban & Productivity Sidebar -->
-<main class="w-full max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-<!-- KANBAN BOARD CONTAINER (8 Columns on desktop) -->
-<div class="xl:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- COLUMN 1: PENDIENTES DE ENFOQUE -->
-<section class="flex flex-col bg-[#f3efe9]/60 border border-[#e8e3dc] rounded-xl p-4 min-h-[620px]">
-<div class="flex items-center justify-between pb-4 px-2">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-[#8a857e]"></span>
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Pendientes de Enfoque</h3>
-</div>
-<span class="px-2 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffffff] text-[#606275] border border-[#e2ddd5]" id="pendingCountBadge">3</span>
-</div>
-<!-- Droppable / Scrollable Cards Stream -->
-<div class="flex flex-col gap-3.5 flex-1" id="pendingContainer">
-<!-- Card 1 -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Cálculo II</span>
-<span class="flex items-center gap-1 font-label text-[11px] text-[#ba1a1a] font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span> Alta Demanda
-              </span>
-</div>
-<div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
-                Integrales de Superficie y Teorema de Stokes
-              </h4>
-<p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-                Demostración geométrica aplicada a campos vectoriales tridimensionales sin divergencia.
-              </p>
-</div>
-<div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
-<span>50m (2 Pomodoros)</span>
-</div>
-<button class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all" onclick="startSession('Integrales de Superficie', 'Cálculo II', '50m', 'QUIZ-CALC-04')" title="Mover a Sesión Activa">
-<span class="material-symbols-outlined text-[16px]">play_arrow</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
-<span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
-<span>Test: QUIZ-CALC-04 Vinculado</span>
-</div>
-</article>
-<!-- Card 2 -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Historia del Arte</span>
-<span class="flex items-center gap-1 font-label text-[11px] text-[#964f19] font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-[#964f19]"></span> Media Demanda
-              </span>
-</div>
-<div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
-                Iconografía Tardo-Gótica en Flandes
-              </h4>
-<p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-                Análisis de retablos y simbolismo vegetal en Jan van Eyck y Rogier van der Weyden.
-              </p>
-</div>
-<div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
-<span>25m (1 Pomodoro)</span>
-</div>
-<button class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all" onclick="startSession('Iconografía Tardo-Gótica', 'Historia del Arte', '25m', 'QUIZ-HA-12')" title="Mover a Sesión Activa">
-<span class="material-symbols-outlined text-[16px]">play_arrow</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
-<span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
-<span>Test: QUIZ-HA-12 Vinculado</span>
-</div>
-</article>
-<!-- Card 3 -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Biofísica</span>
-<span class="flex items-center gap-1 font-label text-[11px] text-[#606275] font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-[#8a857e]"></span> Baja Demanda
-              </span>
-</div>
-<div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
-                Cinética Enzimática de Michaelis-Menten
-              </h4>
-<p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-                Fórmulas de saturación y cálculo numérico de velocidad máxima experimental.
-              </p>
-</div>
-<div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
-<span>25m (1 Pomodoro)</span>
-</div>
-<button class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all" onclick="startSession('Cinética Enzimática', 'Biofísica', '25m', 'QUIZ-AUTO')" title="Mover a Sesión Activa">
-<span class="material-symbols-outlined text-[16px]">play_arrow</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
-<span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
-<span>Test: Inteligencia Adaptativa</span>
-</div>
-</article>
-</div>
-</section>
-<!-- COLUMN 2: EN PROGRESO / SESIÓN ACTIVA (Featured Focus Engine) -->
-<section class="flex flex-col bg-[#ffffff] border-2 border-[#a54310]/30 rounded-xl p-4 min-h-[620px] relative shadow-lg">
-<div class="flex items-center justify-between pb-4 px-2">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-[#a54310] animate-pulse"></span>
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">En Progreso / Sesión</h3>
-</div>
-<span class="px-2.5 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffdbcd] text-[#a54310]">1 Activa</span>
-</div>
-<!-- Featured In-Flight Card with Integrated Circular Timer -->
-<div class="bg-[#fbf9f5] border border-[#e8e3dc] p-5 rounded-xl flex flex-col items-center text-center relative overflow-hidden shadow-sm">
-<!-- Ambient Radial Background -->
-<div class="absolute inset-0 bg-gradient-to-b from-[#ffdbcd]/40 via-transparent to-transparent pointer-events-none"></div>
-<!-- Subject and Cognitive Status Badges -->
-<div class="w-full flex items-center justify-between pb-3">
-<span class="px-2.5 py-1 rounded text-[10px] font-label uppercase font-bold tracking-widest bg-[#ffffff] text-[#a54310] border border-[#e2ddd5]" id="activeBadge">Neurobiología</span>
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase font-semibold text-[#ba1a1a] bg-[#ffdad6] border border-[#ba1a1a]/20">Cognición Alta</span>
-</div>
-<!-- Active Task Title -->
-<h4 class="font-body text-base font-bold text-[#191a24] tracking-tight leading-snug mt-1 mb-2" id="activeTaskTitle">
-            Potenciales de Acción y Canales Iónicos Dependientes de Voltaje
-          </h4>
-<p class="font-body text-xs text-[#606275] max-w-xs mb-5" id="activeSubtext">
-            Bloque de fijación profunda: memorización de cinéticas de compuerta m, h y n de Hodgkin-Huxley.
-          </p>
-<!-- SVG Circular Timer Component -->
-<div class="relative w-44 h-44 flex items-center justify-center my-1">
-<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 160 160">
-<!-- Background Ring -->
-<circle class="text-[#e8e3dc]" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="8"></circle>
-<!-- Progress Ring -->
-<circle class="text-[#a54310] transition-all duration-1000 ease-linear" cx="80" cy="80" fill="transparent" id="timerProgressCircle" r="70" stroke="currentColor" stroke-dasharray="439.8" stroke-dashoffset="131.9" stroke-linecap="round" stroke-width="8"></circle>
-</svg>
-<div class="absolute flex flex-col items-center">
-<span class="font-headline text-3xl tracking-tight text-[#191a24]" id="timerDigits">18:42</span>
-<span class="font-label text-[10px] uppercase tracking-widest text-[#606275] font-semibold">Minutos Restantes</span>
-</div>
-</div>
-<!-- Associated Assessment Hook Notice -->
-<div class="w-full mt-4 p-3 rounded-lg bg-[#ffffff] border border-[#e8e3dc] flex items-center justify-between gap-3 text-left shadow-xs">
-<div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[#a54310] text-[20px]">psychology</span>
-<div>
-<div class="font-label text-[11px] font-bold text-[#191a24]">Refuerzo RF-M04-03 Preparado</div>
-<div class="font-body text-[11px] text-[#606275]">Evaluación: 5 reactivos de transferencia activa</div>
-</div>
-</div>
-<span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span>
-</div>
-<!-- Timer Controls -->
-<div class="w-full grid grid-cols-2 gap-2 mt-5">
-<button class="py-2.5 px-3 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#191a24] hover:bg-[#f3efe9] transition-colors font-label text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs" id="pausePlayBtn" onclick="toggleTimerState()">
-<span class="material-symbols-outlined text-[17px] text-[#a54310]" id="pausePlayIcon">pause</span>
-<span id="pausePlayLabel">Pausar</span>
-</button>
-<button class="py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] transition-colors font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm" onclick="finishActiveBlock()">
-<span class="material-symbols-outlined text-[17px]">check_circle</span>
-<span>Finalizar</span>
-</button>
-</div>
-</div>
-<!-- Ambient Visual Element: Focus Mode Quote / Micro-Insight -->
-<div class="mt-4 p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] flex items-start gap-3">
-<span class="material-symbols-outlined text-[18px] text-[#a54310]">lightbulb</span>
-<p class="font-body text-xs italic text-[#606275]">
-            “La retención sináptica se multiplica cuando la recuperación se produce dentro de los 3 minutos posteriores a la inmersión.”
-          </p>
-</div>
-</section>
-<!-- COLUMN 3: COMPLETADAS Y LISTAS PARA REFUERZO -->
-<section class="flex flex-col bg-[#f3efe9]/60 border border-[#e8e3dc] rounded-xl p-4 min-h-[620px]">
-<div class="flex items-center justify-between pb-4 px-2">
-<div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-[#a54310]"></span>
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Completadas &amp; Refuerzo</h3>
-</div>
-<span class="px-2 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffdbcd] text-[#a54310] border border-[#a54310]/30" id="completedCountBadge">4</span>
-</div>
-<div class="flex flex-col gap-3.5 flex-1" id="completedContainer">
-<!-- Completed Card 1 (Pending Quiz) -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-[#a54310] border border-[#e8e3dc] transition-all hover:shadow-md">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#ffdbcd]/80 text-[#a54310] font-bold">Cuestionario Listo</span>
-<span class="text-[11px] font-label text-[#606275]">Hace 12 min</span>
-</div>
-<div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] leading-snug">
-                Ecuaciones Diferenciales de Segundo Orden
-              </h4>
-<p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-                Bloque concluido con éxito. El cuestionario de refuerzo automático RF-M04-03 está generado y desbloqueado.
-              </p>
-</div>
-<!-- Launch Quiz CTA -->
-<button class="w-full py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]" onclick="launchReinforcementQuiz('RF-M04-03: Ecuaciones Diferenciales')">
-<span class="material-symbols-outlined text-[16px]">play_lesson</span>
-<span>Iniciar Cuestionario (RF-M04-03)</span>
-</button>
-</article>
-<!-- Completed Card 2 (Quiz Completed) -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-2.5 border border-[#e8e3dc] transition-all hover:shadow-sm">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#606275] border border-[#e2ddd5] font-bold">Consolidado</span>
-<span class="text-[11px] font-label text-[#a54310] flex items-center gap-1 font-bold">
-<span class="material-symbols-outlined text-[14px]">verified</span> 94% Precisión
-              </span>
-</div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] line-through decoration-[#606275]/50 leading-snug">
-              Arquitectura del Renacimiento: Filippo Brunelleschi
-            </h4>
-<div class="flex items-center justify-between text-xs font-label text-[#606275] pt-1 border-t border-[#f3efe9]">
-<span>Tiempo invertido: 25 min</span>
-<span class="text-[#a54310] font-bold">+120 XP Maestría</span>
-</div>
-</article>
-<!-- Completed Card 3 (Quiz Completed) -->
-<article class="bg-[#ffffff] p-4 rounded-xl flex flex-col gap-2.5 border border-[#e8e3dc] transition-all hover:shadow-sm">
-<div class="flex items-center justify-between">
-<span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#606275] border border-[#e2ddd5] font-bold">Consolidado</span>
-<span class="text-[11px] font-label text-[#a54310] flex items-center gap-1 font-bold">
-<span class="material-symbols-outlined text-[14px]">verified</span> 100% Precisión
-              </span>
-</div>
-<h4 class="font-body text-sm font-semibold text-[#191a24] line-through decoration-[#606275]/50 leading-snug">
-              Mielinización en el Sistema Nervioso Periférico
-            </h4>
-<div class="flex items-center justify-between text-xs font-label text-[#606275] pt-1 border-t border-[#f3efe9]">
-<span>Tiempo invertido: 50 min</span>
-<span class="text-[#a54310] font-bold">+240 XP Maestría</span>
-</div>
-</article>
-</div>
-</section>
-</div>
-<!-- PRODUCTIVITY SIDEBAR (3 Columns on desktop) -->
-<aside class="xl:col-span-3 flex flex-col gap-6">
-<!-- Today's Productivity Metrics Card -->
-<div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm relative overflow-hidden">
-<div class="flex items-center justify-between mb-4">
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px] text-[#a54310]">analytics</span>
-<span>Rendimiento del Día</span>
-</h3>
-<span class="font-label text-xs font-bold text-[#a54310] bg-[#ffdbcd]/60 px-2 py-0.5 rounded">Hoy</span>
-</div>
-<!-- Metric 1: Tasks Progress Ratio -->
-<div class="mb-5">
-<div class="flex items-baseline justify-between mb-1.5">
-<span class="font-body text-xs text-[#606275]">Tareas Cumplidas</span>
-<div class="flex items-baseline gap-1">
-<span class="font-headline text-lg text-[#a54310]" id="statRatioBig">4</span>
-<span class="font-body text-sm text-[#606275]">/ 6</span>
-<span class="font-label text-xs text-[#964f19] ml-1.5 font-bold">(67%)</span>
-</div>
-</div>
-<div class="w-full h-2 rounded-full bg-[#f3efe9] overflow-hidden">
-<div class="h-full bg-gradient-to-r from-[#ffdbcd] to-[#a54310] transition-all duration-500 rounded-full" id="statRatioBar" style="width: 67%;"></div>
-</div>
-</div>
-<!-- Metric 2: Estimated vs Real Study Time (Mini Bar Visualizer) -->
-<div class="p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] mb-4 space-y-3">
-<div class="flex items-center justify-between text-xs font-label">
-<span class="text-[#606275]">Estimación vs. Real</span>
-<span class="text-[#a54310] font-bold">+15 min desvío</span>
-</div>
-<div class="space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-body">
-<span class="text-[#606275] flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-sm bg-[#8a857e]"></span> Estimado:
-              </span>
-<span class="font-label font-semibold text-[#191a24]">150 min (6 pomodoros)</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-[#f3efe9] overflow-hidden">
-<div class="h-full bg-[#8a857e] rounded-full" style="width: 80%;"></div>
-</div>
-</div>
-<div class="space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-body">
-<span class="text-[#606275] flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-sm bg-[#a54310]"></span> Tiempo Real:
-              </span>
-<span class="font-label font-semibold text-[#a54310]">165 min efectivo</span>
-</div>
-<div class="w-full h-1.5 rounded-full bg-[#f3efe9] overflow-hidden">
-<div class="h-full bg-[#a54310] rounded-full" style="width: 88%;"></div>
-</div>
-</div>
-</div>
-<!-- Metric 3: Discipline Streak -->
-<div class="p-3.5 rounded-lg bg-gradient-to-br from-[#fbf9f5] to-[#f3efe9] border border-[#e8e3dc] flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-[#ffdbcd] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
-<span class="material-symbols-outlined text-[22px]">local_fire_department</span>
-</div>
-<div>
-<div class="font-label text-xs uppercase tracking-wide text-[#606275] font-semibold">Racha de Disciplina</div>
-<div class="font-headline text-lg text-[#a54310]">14 Días</div>
-</div>
-</div>
-<span class="font-label text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-[#ffffff] text-[#a54310] border border-[#e2ddd5]">Élite</span>
-</div>
-</div>
-<!-- Weekly Focus Sparkline / Energy Curve -->
-<div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm">
-<div class="flex items-center justify-between mb-3">
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Curva de Atención Semanal</h3>
-<span class="font-label text-[11px] text-[#606275]">7 Días</span>
-</div>
-<!-- Inline SVG Sparkline Chart under 1.5KB -->
-<div class="w-full h-24 my-2">
-<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 240 70">
-<defs>
-<lineargradient id="curveGradient" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#a54310" stop-opacity="0.25"></stop>
-<stop offset="100%" stop-color="#a54310" stop-opacity="0.0"></stop>
-</lineargradient>
-</defs>
-<path d="M0,55 Q40,40 70,48 T130,25 T190,15 T240,30 L240,70 L0,70 Z" fill="url(#curveGradient)"></path>
-<path d="M0,55 Q40,40 70,48 T130,25 T190,15 T240,30" fill="none" stroke="#a54310" stroke-linecap="round" stroke-width="2.5"></path>
-<!-- Data Points -->
-<circle cx="70" cy="48" fill="#a54310" r="3.5"></circle>
-<circle cx="130" cy="25" fill="#a54310" r="3.5"></circle>
-<circle cx="190" cy="15" fill="#a54310" r="4.5"></circle>
-<circle cx="240" cy="30" fill="#a54310" r="3.5"></circle>
-</svg>
-</div>
-<div class="flex justify-between text-[10px] font-label text-[#606275] px-1 uppercase tracking-wider font-semibold">
-<span>Lun</span>
-<span>Mar</span>
-<span>Mié</span>
-<span>Jue</span>
-<span class="text-[#a54310] font-bold">Vie</span>
-<span>Sáb</span>
-<span>Dom</span>
-</div>
-</div>
-<!-- Quick Subject Filter Badges -->
-<div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm space-y-3">
-<h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Materias en Curso</h3>
-<div class="flex flex-wrap gap-2">
-<span class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors">Neurobiología (2)</span>
-<span class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors">Cálculo II (2)</span>
-<span class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors">Historia del Arte (1)</span>
-<span class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors">Biofísica (1)</span>
-</div>
-</div>
-<!-- Scholarly Editorial Quote Card -->
-<div class="bg-[#f3efe9]/70 border border-[#e8e3dc] rounded-xl p-4 text-xs font-body text-[#606275] flex items-center gap-3">
-<span class="material-symbols-outlined text-[20px] text-[#a54310]">auto_stories</span>
-<p>
-          “La maestría no es el resultado del tiempo transcurrido, sino de la intensidad del enfoque y la inmediatez del feedback.”
-        </p>
-</div>
-</aside>
-</main>
-<!-- Interactive Modal / Quiz Launch Toast Feedback (Hidden by default) -->
-<div class="fixed inset-0 bg-[#12131b]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="exportDataModal"><div class="bg-[#ffffff] max-w-2xl w-full rounded-2xl shadow-2xl border border-[#e8e3dc] overflow-hidden relative"><div class="absolute -right-20 -top-20 w-64 h-64 bg-[#a54310]/5 rounded-full blur-3xl pointer-events-none"></div><div class="p-6 border-b border-[#e8e3dc] flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-[#ffdbcd] flex items-center justify-center text-[#a54310]"><span class="material-symbols-outlined text-[24px]">ios_share</span></div><div><h3 class="font-label text-sm uppercase tracking-wider font-bold text-[#191a24]">Exportación de Tareas &amp; Telemetría de Enfoque</h3><p class="font-body text-xs text-[#606275]">Descarga o sincroniza tu registro de sesiones con plataformas analíticas.</p></div></div><button class="p-2 text-[#606275] hover:text-[#191a24] rounded-lg hover:bg-[#f3efe9] transition-colors" onclick="document.getElementById('exportDataModal').classList.add('hidden')"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="p-6 space-y-5"><div class="space-y-2"><label class="block font-label text-xs uppercase tracking-wide text-[#191a24] font-bold">1. Alcance de los Datos a Exportar</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><label class="p-3 rounded-lg bg-[#fbf9f5] border border-[#a54310]/40 cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors"><input checked="" class="accent-[#a54310]" name="exportScope" type="radio"/><span class="font-semibold text-[#191a24]">Tareas Filtradas (8)</span></label><label class="p-3 rounded-lg bg-[#fbf9f5] border border-[#e2ddd5] cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors"><input class="accent-[#a54310]" name="exportScope" type="radio"/><span class="text-[#606275]">Sesión Activa Sola</span></label><label class="p-3 rounded-lg bg-[#fbf9f5] border border-[#e2ddd5] cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors"><input class="accent-[#a54310]" name="exportScope" type="radio"/><span class="text-[#606275]">Histórico Semanal</span></label></div></div><div class="space-y-2"><label class="block font-label text-xs uppercase tracking-wide text-[#191a24] font-bold">2. Seleccionar Formato de Exportación</label><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="p-3.5 rounded-xl bg-[#ffffff] border-2 border-[#a54310] cursor-pointer flex flex-col gap-1.5 shadow-xs"><div class="flex items-center justify-between"><span class="font-label text-xs font-bold text-[#a54310] flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">csv</span>CSV Académico</span><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#ffdbcd] text-[#a54310]">R / Python / Excel</span></div><p class="font-body text-[11px] text-[#606275] leading-snug">Tabulación de bloques, tiempo real vs estimado, desviaciones y ratios de consolidación RF-M04.</p></div><div class="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e2ddd5] hover:border-[#a54310]/50 cursor-pointer flex flex-col gap-1.5 transition-colors"><div class="flex items-center justify-between"><span class="font-label text-xs font-bold text-[#191a24] flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-[#964f19]">data_object</span>JSON Estructurado</span><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#f3efe9] text-[#606275] border border-[#e2ddd5]">API Schema</span></div><p class="font-body text-[11px] text-[#606275] leading-snug">Esquema completo con metadatos de reactivos, algoritmos de repetición y puntuación de maestría.</p></div><div class="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e2ddd5] hover:border-[#a54310]/50 cursor-pointer flex flex-col gap-1.5 transition-colors"><div class="flex items-center justify-between"><span class="font-label text-xs font-bold text-[#191a24] flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-[#ba1a1a]">picture_as_pdf</span>Reporte PDF Ejecutivo</span><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#f3efe9] text-[#606275] border border-[#e2ddd5]">A4 Impresión</span></div><p class="font-body text-[11px] text-[#606275] leading-snug">Resumen visual metacognitivo con curva de atención, horas y badges de disciplina.</p></div><div class="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e2ddd5] hover:border-[#a54310]/50 cursor-pointer flex flex-col gap-1.5 transition-colors"><div class="flex items-center justify-between"><span class="font-label text-xs font-bold text-[#191a24] flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-[#a54310]">markdown</span>Notion / Obsidian Sync</span><span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#f3efe9] text-[#606275] border border-[#e2ddd5]">Markdown + YAML</span></div><p class="font-body text-[11px] text-[#606275] leading-snug">Documentos Markdown con frontmatter YAML compatible con bases de conocimiento Zettelkasten.</p></div></div></div><div class="p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] font-mono text-[11px] text-[#606275] flex items-center justify-between"><div><span class="text-[#a54310] font-semibold">worquiz_focus_tasks_export_2025-05-18.csv</span> <span class="text-[#8a857e]">· 8 registros · ~4.2 KB</span></div><span class="text-[10px] font-label uppercase px-2 py-0.5 rounded bg-[#ffffff] border border-[#e2ddd5] text-[#964f19] font-bold">UTF-8 BOM</span></div></div><div class="p-5 bg-[#fbf9f5] border-t border-[#e8e3dc] flex items-center justify-between"><button class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#606275] hover:text-[#191a24] text-xs font-label font-semibold flex items-center gap-1.5 transition-colors" onclick="document.getElementById('exportDataModal').classList.add('hidden')"><span class="material-symbols-outlined text-[16px]">cancel</span><span>Cerrar</span></button><div class="flex items-center gap-2"><button class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e2ddd5] hover:bg-[#f3efe9] text-[#191a24] text-xs font-label font-semibold flex items-center gap-1.5 transition-colors" onclick="alert('Datos copiados al portapapeles en formato CSV tabulado.');"><span class="material-symbols-outlined text-[16px] text-[#964f19]">content_copy</span><span>Copiar al Portapapeles</span></button><button class="px-5 py-2 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all" onclick="alert('Generando y descargando worquiz_focus_tasks_export_2025-05-18.csv...'); document.getElementById('exportDataModal').classList.add('hidden');"><span class="material-symbols-outlined text-[18px]">download</span><span>Descargar Archivo</span></button></div></div></div></div><div class="fixed bottom-6 right-6 max-w-md w-full bg-[#ffffff] border-2 border-[#a54310] p-5 rounded-xl shadow-2xl z-50 hidden transition-all duration-300" id="quizPromptModal">
-<div class="flex items-start justify-between gap-4">
-<div class="flex items-start gap-3">
-<div class="w-9 h-9 rounded-lg bg-[#ffdbcd] text-[#a54310] flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-</div>
-<div>
-<h4 class="font-label text-xs uppercase tracking-wider text-[#a54310] font-bold">Activación RF-M04-03</h4>
-<p class="font-body text-xs text-[#191a24] mt-1" id="quizPromptMessage">Cuestionario adaptativo preparado para autoevaluación.</p>
-</div>
-</div>
-<button class="text-[#606275] hover:text-[#191a24]" onclick="closeQuizToast()">
-<span class="material-symbols-outlined text-[18px]">close</span>
-</button>
-</div>
-<div class="mt-4 flex justify-end gap-2">
-<button class="px-3 py-1.5 rounded text-xs font-label text-[#606275] hover:text-[#191a24]" onclick="closeQuizToast()">Posponer 10m</button>
-<button class="px-4 py-1.5 rounded bg-[#a54310] text-[#ffffff] text-xs font-label font-bold uppercase tracking-wider" onclick="startQuizRedirect()">Comenzar Ahora</button>
-</div>
-</div>
-</div>
-<script>
-  // State variables for interactivity
-  let isTimerRunning = true;
-  let remainingSeconds = 18 * 60 + 42;
-  const totalSeconds = 25 * 60;
-  const circumference = 2 * Math.PI * 70; // r=70 -> 439.82
-  let timerInterval = null;
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>WORQUIZ — Tareas de Enfoque</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
 
-  // Toggle Drawer / Modal for Task Creation
-  function toggleTaskDrawer() {
-    const drawer = document.getElementById('taskCreationDrawer');
-    if (drawer) {
-      drawer.classList.toggle('hidden');
-      if (!drawer.classList.contains('hidden')) {
-        document.getElementById('taskName')?.focus();
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main> :first-child {
+        margin-top: 0 !important;
+      }
+
+      main> :last-child {
+        margin-bottom: 0 !important;
       }
     }
-  }
 
-  // Submit New Task & Append to Pending Column
-  function submitNewTask() {
-    const name = document.getElementById('taskName').value.trim();
-    const duration = document.getElementById('taskDuration').value;
-    const difficulty = document.getElementById('taskDifficulty').value;
-    const discipline = document.getElementById('taskDiscipline').value;
-    const quiz = document.getElementById('taskQuiz').value;
+    ::-webkit-scrollbar {
+      display: none;
+    }
 
-    if (!name) return;
+    /* Eliminar flecha nativa en todos los navegadores para evitar choques con íconos */
+    select.no-native-arrow {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#fbf9f5",
+            "surface-card": "#ffffff",
+            "surface-container": "#f3efe9",
+            "surface-container-low": "#f8f5f0",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#ebe5dc",
+            "surface-container-highest": "#e2dbd0",
+            background: "#fbf9f5",
+            "on-surface": "#191a24",
+            "on-surface-variant": "#606275",
+            outline: "#8a857e",
+            "outline-variant": "#e2ddd5",
+            "border-subtle": "#ece7df",
+            primary: "#a54310",
+            "primary-container": "#ffdbcd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#3d1300",
+            tertiary: "#964f19",
+            "tertiary-container": "#ffdbc7",
+            "on-tertiary-container": "#361600",
+            secondary: "#5c5b5f",
+            "secondary-container": "#e8e5e0",
+            error: "#ba1a1a",
+            "error-container": "#ffdad6"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            display: ["Climate Crisis", "sans-serif"],
+            body: ["Vollkorn", "serif"],
+            label: ["Chivo", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
 
-    const pendingContainer = document.getElementById('pendingContainer');
-    const badgeCount = document.getElementById('pendingCountBadge');
-
-    const card = document.createElement('article');
-    card.className = "bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group";
-    card.innerHTML = `
-      <div class="flex items-center justify-between">
-        <span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">${discipline}</span>
-        <span class="flex items-center gap-1 font-label text-[11px] text-[#964f19] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#964f19]"></span> Demanda ${difficulty}
-        </span>
+<body class="bg-[#fbf9f5] font-body text-[#191a24] antialiased min-h-screen flex flex-col justify-between">
+  <header
+    class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_2px_12px_rgba(30,20,10,0.03)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-2 shrink-0" href="dashboard_analitica.html">
+          <span class="font-display text-lg tracking-wider text-[#a54310]">WORQUIZ</span>
+          <span
+            class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#ffdbcd]/70 text-[#a54310] font-bold tracking-wider border border-[#a54310]/20">Edu</span>
+        </a>
+        <nav class="hidden xl:flex items-center gap-1 font-label text-sm whitespace-nowrap">
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="dashboard_analitica.html">Dashboard &amp; Analítica</a>
+          <a aria-current="page"
+            class="px-3.5 py-2 rounded-lg bg-[#a54310] text-white font-semibold shadow-sm transition-all"
+            href="tareas_de_enfoque.html">Tareas de Enfoque</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="seleccion_cuestionario_refuerzo.html">Cuestionarios de Refuerzo</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="ajuste_de_estudio.html">Ajustes de Estudio</a>
+        </nav>
       </div>
-      <div>
-        <h4 class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
-          ${name}
-        </h4>
-        <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-          Nuevo bloque configurado para inmersión sostenida y retención activa.
-        </p>
-      </div>
-      <div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
-        <div class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
-          <span>${duration} min</span>
+      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f3efe9] border border-[#e2ddd5]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-label text-xs tracking-wide text-[#57534e] font-semibold">Sesión Activa</span>
         </div>
-        <button onclick="startSession('${name.replace(/'/g, "\\'")}', '${discipline}', '${duration}m', '${quiz}')" title="Mover a Sesión Activa" class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all">
-          <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-        </button>
+        <div
+          class="w-9 h-9 rounded-full bg-[#ffdbcd] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
+          <span class="material-symbols-outlined text-[19px]">person</span>
+        </div>
+        <a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#f3efe9] text-[#57534e] hover:bg-[#ebe5dc] hover:text-[#a54310] transition-all border border-[#e2ddd5]"
+          href="acceso_registro_gestion_sesion.html" title="Cerrar sesión">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden md:inline font-semibold">Cerrar sesión</span>
+        </a>
       </div>
-      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
-        <span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
-        <span>Test: ${quiz} Vinculado</span>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-[#fbf9f5] flex-grow">
+    <div class="flex flex-col w-full">
+      <!-- Barra de Estado Contextual -->
+      <div
+        class="w-full bg-[#ffffff] border-b border-[#e8e3dc] px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-[#a54310] animate-ping"></span>
+          <span class="font-label text-xs uppercase tracking-widest text-[#a54310] font-bold">Módulo Activo
+            RF-M05-02</span>
+          <span class="text-xs text-[#606275] font-body hidden md:inline">· Protocolo de Inmersión y Recuperación
+            Espaciada</span>
+        </div>
+        <div class="flex items-center gap-6 font-label text-xs text-[#606275]">
+          <span class="flex items-center gap-1.5"><span
+              class="material-symbols-outlined text-[15px] text-[#a54310]">battery_charging_full</span> Energía
+            Cognitiva: <strong class="text-[#191a24]">88%</strong></span>
+          <span class="flex items-center gap-1.5"><span
+              class="material-symbols-outlined text-[15px] text-[#964f19]">alarm_on</span> Ciclo Pomodoro: <strong
+              class="text-[#191a24]">3/4</strong></span>
+        </div>
       </div>
-    `;
 
-    pendingContainer.prepend(card);
+      <!-- Encabezado de Página -->
+      <div
+        class="w-full max-w-7xl mx-auto px-6 lg:px-12 pt-8 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-[#a54310] font-label text-xs font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[18px]">psychology_alt</span>
+            <span>Gestión de Carga Mental</span>
+          </div>
+          <h1
+            class="font-headline font-bold text-2xl lg:text-3xl text-[#191a24] tracking-tight uppercase leading-tight">
+            Planificador de Tareas <span class="text-[#a54310]">&amp;</span> Bloques de Enfoque
+          </h1>
+          <p class="font-body text-sm text-[#606275] max-w-xl">
+            Estructura tus sesiones por demanda cognitiva y vincula evaluaciones de consolidación instantánea.
+          </p>
+        </div>
 
-    if (badgeCount) {
-      badgeCount.textContent = parseInt(badgeCount.textContent || '0', 10) + 1;
-    }
+        <!-- Acciones Principales -->
+        <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+          <button
+            class="px-4 py-3 rounded-lg bg-[#ffffff] hover:bg-[#f3efe9] text-[#191a24] font-label text-xs font-semibold tracking-wider flex items-center gap-2 border border-[#e2ddd5] transition-all hover:border-[#a54310]/50 shadow-sm"
+            id="openExportModalBtn" onclick="document.getElementById('exportDataModal').classList.remove('hidden')"
+            title="Exportar datos de enfoque" type="button">
+            <span class="material-symbols-outlined text-[18px] text-[#a54310]">file_download</span>
+            <span>Exportar (CSV / JSON / PDF)</span>
+          </button>
+          <button
+            class="px-5 py-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] font-label text-xs font-bold tracking-wider uppercase flex items-center gap-2 shadow-md shadow-[#a54310]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            id="toggleQuickFormBtn" onclick="toggleTaskDrawer()" type="button">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            <span>Nueva Tarea Rápida</span>
+          </button>
+          <a class="px-4 py-3 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#606275] hover:text-[#a54310] hover:bg-[#f3efe9] font-label text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+            href="nueva_tarea_de_enfoque.html" title="Configuración avanzada">
+            <span class="material-symbols-outlined text-[18px]">tune</span>
+            <span class="hidden sm:inline">Avanzado</span>
+          </a>
+        </div>
+      </div>
 
-    // Reset Form and close drawer
-    document.getElementById('taskName').value = '';
-    toggleTaskDrawer();
-  }
+      <!-- Barra de Filtros -->
+      <section class="w-full max-w-7xl mx-auto px-6 lg:px-12 mb-6" id="advancedFilterToolbar">
+        <div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-4 shadow-sm space-y-3.5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <div class="md:col-span-4 relative flex items-center">
+              <span
+                class="material-symbols-outlined absolute left-3 text-[18px] text-[#8a857e] pointer-events-none">search</span>
+              <input
+                class="w-full bg-[#fbf9f5] text-[#191a24] placeholder:text-[#8a857e] text-xs pl-9 pr-3.5 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-body transition-colors"
+                id="taskSearchInput" oninput="filterKanbanCards()"
+                placeholder="Filtrar por título, etiqueta temática o concepto..." type="text" />
+            </div>
+            <div class="md:col-span-3 relative flex items-center">
+              <select
+                class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-xs pl-3.5 pr-10 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label cursor-pointer truncate"
+                id="filterSubject" onchange="filterKanbanCards()">
+                <option value="all">Disciplina: Todas las asignaturas</option>
+                <option value="Neurobiología">Neurobiología</option>
+                <option value="Cálculo II">Cálculo II</option>
+                <option value="Historia del Arte">Historia del Arte</option>
+                <option value="Biofísica">Biofísica</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-3 text-[18px] text-[#8a857e] pointer-events-none">filter_list</span>
+            </div>
+            <div class="md:col-span-3 relative flex items-center">
+              <select
+                class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-xs pl-3.5 pr-10 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label cursor-pointer truncate"
+                id="filterCognitive" onchange="filterKanbanCards()">
+                <option value="all">Demanda: Todos los niveles</option>
+                <option value="Alta">Alta Demanda (&gt;80% Carga)</option>
+                <option value="Media">Media Demanda (~50% Carga)</option>
+                <option value="Baja">Baja Demanda (~20% Carga)</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-3 text-[18px] text-[#8a857e] pointer-events-none">psychology</span>
+            </div>
+            <div class="md:col-span-2 relative flex items-center">
+              <select
+                class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-xs pl-3.5 pr-10 py-2.5 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] font-label cursor-pointer truncate"
+                id="filterQuizStatus" onchange="filterKanbanCards()">
+                <option value="all">Cuestionario: Todos</option>
+                <option value="ready">Cuestionario Listo</option>
+                <option value="passed">Consolidado</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-3 text-[18px] text-[#8a857e] pointer-events-none">quiz</span>
+            </div>
+          </div>
 
-  // Circular Timer Tick Logic
-  function updateTimerDisplay() {
-    if (remainingSeconds < 0) {
-      clearInterval(timerInterval);
-      finishActiveBlock();
-      return;
-    }
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[#f3efe9]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-[11px] text-[#606275] font-bold uppercase tracking-wider mr-1">Filtros
+                Rápidos:</span>
+              <button
+                class="px-2.5 py-1 rounded-full text-xs font-label bg-[#ffdbcd]/70 text-[#a54310] border border-[#a54310]/30 font-semibold hover:bg-[#ffdbcd] transition-colors flex items-center gap-1.5"
+                onclick="resetKanbanFilters()" type="button">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#a54310]"></span>
+                <span>Solo Bloques de Hoy</span>
+              </button>
+              <button
+                class="px-2.5 py-1 rounded-full text-xs font-label bg-[#f8f5f0] text-[#191a24] hover:text-[#a54310] border border-[#e2ddd5] transition-colors flex items-center gap-1.5"
+                onclick="document.getElementById('filterCognitive').value='Alta'; filterKanbanCards();" type="button">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span>
+                <span>Prioridad Máxima</span>
+              </button>
+              <button
+                class="ml-2 text-xs font-label text-[#8a857e] hover:text-[#a54310] underline cursor-pointer transition-colors flex items-center gap-1"
+                onclick="resetKanbanFilters()" type="button">
+                <span class="material-symbols-outlined text-[14px]">restart_alt</span>
+                <span>Limpiar Filtros</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-label text-[#606275] font-semibold mr-1">Vista:</span>
+              <div class="flex rounded-lg bg-[#f8f5f0] p-0.5 border border-[#e2ddd5]">
+                <span
+                  class="px-2.5 py-1 rounded bg-[#ffffff] text-[#a54310] font-label text-xs font-bold flex items-center gap-1.5 shadow-sm border border-[#e2ddd5]">
+                  <span class="material-symbols-outlined text-[15px]">view_kanban</span>
+                  <span>Tablero Kanban</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    const mins = Math.floor(remainingSeconds / 60);
-    const secs = remainingSeconds % 60;
-    const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    const display = document.getElementById('timerDigits');
-    if (display) display.textContent = formatted;
+      <!-- Formulario Rápido Desplegable -->
+      <section class="w-full max-w-7xl mx-auto px-6 lg:px-12 mb-8 hidden" id="taskCreationDrawer">
+        <div class="bg-[#ffffff] p-6 lg:p-8 rounded-xl relative shadow-md border border-[#e8e3dc] overflow-hidden">
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-[#a54310]/5 rounded-full blur-3xl pointer-events-none">
+          </div>
+          <div class="flex items-center justify-between pb-6 border-b border-[#f3efe9]">
+            <div class="flex items-center gap-3">
+              <span class="p-2 rounded-lg bg-[#ffdbcd]/60 text-[#a54310]">
+                <span class="material-symbols-outlined text-[22px]">post_add</span>
+              </span>
+              <div>
+                <h2 class="font-label text-sm uppercase tracking-wider text-[#191a24] font-bold">Parámetros del Bloque
+                  de Enfoque</h2>
+                <p class="font-body text-xs text-[#606275]">Define el tema, carga cognitiva y el enlace de recuperación
+                  RF-M04-03.</p>
+              </div>
+            </div>
+            <button class="p-2 rounded-lg text-[#606275] hover:text-[#191a24] hover:bg-[#f3efe9]"
+              onclick="toggleTaskDrawer()" type="button">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-end pt-5"
+            onsubmit="event.preventDefault(); submitNewTask();">
+            <div class="md:col-span-2 lg:col-span-4 space-y-1.5">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold"
+                for="taskName">Nombre de la tarea / Tema maestro</label>
+              <div class="relative flex items-center">
+                <input
+                  class="w-full bg-[#fbf9f5] text-[#191a24] placeholder:text-[#8a857e] text-sm pl-4 pr-10 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body"
+                  id="taskName" placeholder="Ej. Potenciales de Acción Neuronal y Sinapsis" required type="text" />
+                <span
+                  class="material-symbols-outlined absolute right-3 text-[18px] text-[#8a857e] pointer-events-none">drive_file_rename_outline</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold"
+                for="taskDuration">Tiempo Estimado</label>
+              <div class="relative flex items-center">
+                <select
+                  class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-sm pl-3.5 pr-10 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body cursor-pointer truncate"
+                  id="taskDuration">
+                  <option value="25">25 min (1 Pomodoro)</option>
+                  <option selected value="50">50 min (2 Pomodoros)</option>
+                  <option value="75">75 min (3 Pomodoros)</option>
+                  <option value="90">90 min (Bloque Extendido)</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-3 text-[19px] text-[#8a857e] pointer-events-none">expand_more</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold"
+                for="taskDifficulty">Demanda Cognitiva</label>
+              <div class="relative flex items-center">
+                <select
+                  class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-sm pl-3.5 pr-10 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body cursor-pointer truncate"
+                  id="taskDifficulty">
+                  <option value="Baja">Baja (Revisión / Notas)</option>
+                  <option selected value="Media">Media (Resolución Estándar)</option>
+                  <option value="Alta">Alta (Síntesis / Teoremas)</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-3 text-[19px] text-[#8a857e] pointer-events-none">expand_more</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold"
+                for="taskDiscipline">Disciplina Académica</label>
+              <div class="relative flex items-center">
+                <select
+                  class="no-native-arrow w-full bg-[#fbf9f5] text-[#191a24] text-sm pl-3.5 pr-10 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body cursor-pointer truncate"
+                  id="taskDiscipline">
+                  <option value="Neurobiología">Neurobiología</option>
+                  <option value="Cálculo II">Cálculo II</option>
+                  <option value="Historia del Arte">Historia del Arte</option>
+                  <option value="Biofísica">Biofísica</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-3 text-[19px] text-[#8a857e] pointer-events-none">expand_more</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#606275] font-semibold"
+                for="taskQuiz">Cuestionario Refuerzo</label>
+              <div class="relative flex items-center">
+                <select
+                  class="no-native-arrow w-full bg-[#fbf9f5] text-[#a54310] text-sm pl-3.5 pr-10 py-3 rounded-lg border border-[#e2ddd5] focus:outline-none focus:border-[#a54310] transition-colors font-body cursor-pointer font-semibold truncate"
+                  id="taskQuiz">
+                  <option value="QUIZ-NB-09">Quiz #09: Redes Axonales</option>
+                  <option value="QUIZ-CALC-04">Quiz #04: Integrales Múltiples</option>
+                  <option value="QUIZ-HA-12">Quiz #12: Manierismo Italiano</option>
+                  <option selected value="QUIZ-AUTO">Auto-generar adaptativo (AI)</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-3 text-[19px] text-[#a54310] pointer-events-none">expand_more</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 lg:col-span-4 flex justify-end gap-3 pt-3">
+              <button
+                class="px-5 py-2.5 rounded-lg bg-[#f3efe9] text-[#606275] hover:text-[#191a24] border border-[#e2ddd5] font-label text-xs font-semibold tracking-wider"
+                onclick="toggleTaskDrawer()" type="button">
+                Cancelar
+              </button>
+              <button
+                class="px-6 py-2.5 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] transition-all font-label text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-sm"
+                type="submit">
+                <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+                Programar Bloque
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
 
-    // Update SVG stroke-dashoffset
-    const circle = document.getElementById('timerProgressCircle');
-    if (circle) {
-      const progressFraction = remainingSeconds / totalSeconds;
-      const offset = circumference * (1 - progressFraction);
-      circle.style.strokeDashoffset = offset;
-    }
-  }
+      <!-- Espacio de Trabajo Principal: Tablero Kanban + Barra Lateral -->
+      <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <!-- TABLERO KANBAN (9 Columnas) -->
+        <div class="xl:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- COLUMNA 1: PENDIENTES DE ENFOQUE -->
+          <section class="flex flex-col bg-[#f3efe9]/60 border border-[#e8e3dc] rounded-xl p-4 min-h-[620px]">
+            <div class="flex items-center justify-between pb-4 px-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#8a857e]"></span>
+                <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Pendientes de Enfoque
+                </h3>
+              </div>
+              <span
+                class="px-2 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffffff] text-[#606275] border border-[#e2ddd5]"
+                id="pendingCountBadge">3</span>
+            </div>
 
-  function toggleTimerState() {
-    isTimerRunning = !isTimerRunning;
-    const icon = document.getElementById('pausePlayIcon');
-    const label = document.getElementById('pausePlayLabel');
+            <div class="flex flex-col gap-3.5 flex-1" id="pendingContainer">
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group"
+                data-cognitive="Alta" data-status="pending" data-subject="Cálculo II">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Cálculo
+                    II</span>
+                  <span class="flex items-center gap-1 font-label text-[11px] text-[#ba1a1a] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span> Alta Demanda
+                  </span>
+                </div>
+                <div>
+                  <h4
+                    class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
+                    Integrales de Superficie y Teorema de Stokes
+                  </h4>
+                  <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+                    Demostración geométrica aplicada a campos vectoriales tridimensionales sin divergencia.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
+                    <span>50m (2 Pomodoros)</span>
+                  </div>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all"
+                    onclick="startSession('Integrales de Superficie', 'Cálculo II', '50m', 'QUIZ-CALC-04')"
+                    title="Mover a Sesión Activa" type="button">
+                    <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                  </button>
+                </div>
+                <div
+                  class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
+                  <span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
+                  <span>Test: QUIZ-CALC-04 Vinculado</span>
+                </div>
+              </article>
 
-    if (isTimerRunning) {
-      if (icon) icon.textContent = 'pause';
-      if (label) label.textContent = 'Pausar';
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group"
+                data-cognitive="Media" data-status="pending" data-subject="Historia del Arte">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Historia
+                    del Arte</span>
+                  <span class="flex items-center gap-1 font-label text-[11px] text-[#964f19] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#964f19]"></span> Media Demanda
+                  </span>
+                </div>
+                <div>
+                  <h4
+                    class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
+                    Iconografía Tardo-Gótica en Flandes
+                  </h4>
+                  <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+                    Análisis de retablos y simbolismo vegetal en Jan van Eyck y Rogier van der Weyden.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
+                    <span>25m (1 Pomodoro)</span>
+                  </div>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all"
+                    onclick="startSession('Iconografía Tardo-Gótica', 'Historia del Arte', '25m', 'QUIZ-HA-12')"
+                    title="Mover a Sesión Activa" type="button">
+                    <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                  </button>
+                </div>
+                <div
+                  class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
+                  <span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
+                  <span>Test: QUIZ-HA-12 Vinculado</span>
+                </div>
+              </article>
+
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group"
+                data-cognitive="Baja" data-status="pending" data-subject="Biofísica">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">Biofísica</span>
+                  <span class="flex items-center gap-1 font-label text-[11px] text-[#606275] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#8a857e]"></span> Baja Demanda
+                  </span>
+                </div>
+                <div>
+                  <h4
+                    class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
+                    Cinética Enzimática de Michaelis-Menten
+                  </h4>
+                  <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+                    Fórmulas de saturación y cálculo numérico de velocidad máxima experimental.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
+                    <span>25m (1 Pomodoro)</span>
+                  </div>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all"
+                    onclick="startSession('Cinética Enzimática', 'Biofísica', '25m', 'QUIZ-AUTO')"
+                    title="Mover a Sesión Activa" type="button">
+                    <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                  </button>
+                </div>
+                <div
+                  class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
+                  <span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
+                  <span>Test: Inteligencia Adaptativa</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- COLUMNA 2: EN PROGRESO / SESIÓN ACTIVA -->
+          <section
+            class="flex flex-col bg-[#ffffff] border-2 border-[#a54310]/30 rounded-xl p-4 min-h-[620px] relative shadow-lg">
+            <div class="flex items-center justify-between pb-4 px-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#a54310] animate-pulse"></span>
+                <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">En Progreso / Sesión
+                </h3>
+              </div>
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffdbcd] text-[#a54310]">1
+                Activa</span>
+            </div>
+
+            <div
+              class="bg-[#fbf9f5] border border-[#e8e3dc] p-5 rounded-xl flex flex-col items-center text-center relative overflow-hidden shadow-sm">
+              <div
+                class="absolute inset-0 bg-gradient-to-b from-[#ffdbcd]/40 via-transparent to-transparent pointer-events-none">
+              </div>
+
+              <div class="w-full flex items-center justify-between pb-3">
+                <span
+                  class="px-2.5 py-1 rounded text-[10px] font-label uppercase font-bold tracking-widest bg-[#ffffff] text-[#a54310] border border-[#e2ddd5]"
+                  id="activeBadge">Neurobiología</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-label uppercase font-semibold text-[#ba1a1a] bg-[#ffdad6] border border-[#ba1a1a]/20">Cognición
+                  Alta</span>
+              </div>
+
+              <h4 class="font-body text-base font-bold text-[#191a24] tracking-tight leading-snug mt-1 mb-2"
+                id="activeTaskTitle">
+                Potenciales de Acción y Canales Iónicos Dependientes de Voltaje
+              </h4>
+              <p class="font-body text-xs text-[#606275] max-w-xs mb-5" id="activeSubtext">
+                Bloque de fijación profunda: memorización de cinéticas de compuerta m, h y n de Hodgkin-Huxley.
+              </p>
+
+              <!-- Temporizador Circular SVG -->
+              <div class="relative w-44 h-44 flex items-center justify-center my-1">
+                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 160 160">
+                  <circle class="text-[#e8e3dc]" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor"
+                    stroke-width="8"></circle>
+                  <circle class="text-[#a54310] transition-all duration-1000 ease-linear" cx="80" cy="80"
+                    fill="transparent" id="timerProgressCircle" r="70" stroke="currentColor" stroke-dasharray="439.8"
+                    stroke-dashoffset="131.9" stroke-linecap="round" stroke-width="8"></circle>
+                </svg>
+                <div class="absolute flex flex-col items-center">
+                  <span class="font-headline font-bold text-3xl tracking-tight text-[#191a24]"
+                    id="timerDigits">18:42</span>
+                  <span class="font-label text-[10px] uppercase tracking-widest text-[#606275] font-semibold">Minutos
+                    Restantes</span>
+                </div>
+              </div>
+
+              <div
+                class="w-full mt-4 p-3 rounded-lg bg-[#ffffff] border border-[#e8e3dc] flex items-center justify-between gap-3 text-left shadow-sm">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[#a54310] text-[20px]">psychology</span>
+                  <div>
+                    <div class="font-label text-[11px] font-bold text-[#191a24]">Refuerzo RF-M04-03 Preparado</div>
+                    <div class="font-body text-[11px] text-[#606275]">Evaluación: 5 reactivos de transferencia activa
+                    </div>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span>
+              </div>
+
+              <div class="w-full grid grid-cols-2 gap-2 mt-5">
+                <button
+                  class="py-2.5 px-3 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#191a24] hover:bg-[#f3efe9] transition-colors font-label text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm"
+                  id="pausePlayBtn" onclick="toggleTimerState()" type="button">
+                  <span class="material-symbols-outlined text-[17px] text-[#a54310]" id="pausePlayIcon">pause</span>
+                  <span id="pausePlayLabel">Pausar</span>
+                </button>
+                <button
+                  class="py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] transition-colors font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm"
+                  onclick="finishActiveBlock()" type="button">
+                  <span class="material-symbols-outlined text-[17px]">check_circle</span>
+                  <span>Finalizar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-[#a54310]">lightbulb</span>
+              <p class="font-body text-xs italic text-[#606275]">
+                “La retención sináptica se multiplica cuando la recuperación se produce dentro de los 3 minutos
+                posteriores a la inmersión.”
+              </p>
+            </div>
+          </section>
+
+          <!-- COLUMNA 3: COMPLETADAS Y LISTAS PARA REFUERZO -->
+          <section class="flex flex-col bg-[#f3efe9]/60 border border-[#e8e3dc] rounded-xl p-4 min-h-[620px]">
+            <div class="flex items-center justify-between pb-4 px-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#a54310]"></span>
+                <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Completadas &amp;
+                  Refuerzo</h3>
+              </div>
+              <span
+                class="px-2 py-0.5 rounded text-[11px] font-label font-bold bg-[#ffdbcd] text-[#a54310] border border-[#a54310]/30"
+                id="completedCountBadge">3</span>
+            </div>
+
+            <div class="flex flex-col gap-3.5 flex-1" id="completedContainer">
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-[#a54310] border border-[#e8e3dc] transition-all hover:shadow-md"
+                data-cognitive="Alta" data-status="ready" data-subject="Cálculo II">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#ffdbcd]/80 text-[#a54310] font-bold">Cuestionario
+                    Listo</span>
+                  <span class="text-[11px] font-label text-[#606275]">Hace 12 min</span>
+                </div>
+                <div>
+                  <h4 class="font-body text-sm font-semibold text-[#191a24] leading-snug">
+                    Ecuaciones Diferenciales de Segundo Orden
+                  </h4>
+                  <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+                    Bloque concluido con éxito. El cuestionario de refuerzo automático RF-M04-03 está generado y
+                    desbloqueado.
+                  </p>
+                </div>
+                <a class="w-full py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]"
+                  href="cuestionario_de_refuerzo.html">
+                  <span class="material-symbols-outlined text-[16px]">play_lesson</span>
+                  <span>Iniciar Cuestionario (RF-M04-03)</span>
+                </a>
+              </article>
+
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-2.5 border border-[#e8e3dc] transition-all hover:shadow-sm"
+                data-cognitive="Media" data-status="passed" data-subject="Historia del Arte">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#606275] border border-[#e2ddd5] font-bold">Consolidado</span>
+                  <span class="text-[11px] font-label text-[#a54310] flex items-center gap-1 font-bold">
+                    <span class="material-symbols-outlined text-[14px]">verified</span> 94% Precisión
+                  </span>
+                </div>
+                <h4
+                  class="font-body text-sm font-semibold text-[#191a24] line-through decoration-[#606275]/50 leading-snug">
+                  Arquitectura del Renacimiento: Filippo Brunelleschi
+                </h4>
+                <div
+                  class="flex items-center justify-between text-xs font-label text-[#606275] pt-1 border-t border-[#f3efe9]">
+                  <span>Tiempo invertido: 25 min</span>
+                  <span class="text-[#a54310] font-bold">+120 XP Maestría</span>
+                </div>
+              </article>
+
+              <article
+                class="kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-2.5 border border-[#e8e3dc] transition-all hover:shadow-sm"
+                data-cognitive="Alta" data-status="passed" data-subject="Neurobiología">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#606275] border border-[#e2ddd5] font-bold">Consolidado</span>
+                  <span class="text-[11px] font-label text-[#a54310] flex items-center gap-1 font-bold">
+                    <span class="material-symbols-outlined text-[14px]">verified</span> 100% Precisión
+                  </span>
+                </div>
+                <h4
+                  class="font-body text-sm font-semibold text-[#191a24] line-through decoration-[#606275]/50 leading-snug">
+                  Mielinización en el Sistema Nervioso Periférico
+                </h4>
+                <div
+                  class="flex items-center justify-between text-xs font-label text-[#606275] pt-1 border-t border-[#f3efe9]">
+                  <span>Tiempo invertido: 50 min</span>
+                  <span class="text-[#a54310] font-bold">+240 XP Maestría</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- BARRA LATERAL DE PRODUCTIVIDAD (3 Columnas) -->
+        <aside class="xl:col-span-3 flex flex-col gap-6">
+          <div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-[#a54310]">analytics</span>
+                <span>Rendimiento del Día</span>
+              </h3>
+              <span class="font-label text-xs font-bold text-[#a54310] bg-[#ffdbcd]/60 px-2 py-0.5 rounded">Hoy</span>
+            </div>
+
+            <div class="mb-5">
+              <div class="flex items-baseline justify-between mb-1.5">
+                <span class="font-body text-xs text-[#606275]">Tareas Cumplidas</span>
+                <div class="flex items-baseline gap-1">
+                  <span class="font-headline font-bold text-lg text-[#a54310]" id="statRatioBig">4</span>
+                  <span class="font-body text-sm text-[#606275]">/ 6</span>
+                  <span class="font-label text-xs text-[#964f19] ml-1.5 font-bold">(67%)</span>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#f3efe9] overflow-hidden">
+                <div
+                  class="h-full bg-gradient-to-r from-[#ffdbcd] to-[#a54310] transition-all duration-500 rounded-full"
+                  id="statRatioBar" style="width: 67%;"></div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] mb-4 space-y-3">
+              <div class="flex items-center justify-between text-xs font-label">
+                <span class="text-[#606275]">Estimación vs. Real</span>
+                <span class="text-[#a54310] font-bold">+15 min desvío</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-body">
+                  <span class="text-[#606275] flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-[#8a857e]"></span> Estimado:
+                  </span>
+                  <span class="font-label font-semibold text-[#191a24]">150 min (6 pomodoros)</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[#f3efe9] overflow-hidden">
+                  <div class="h-full bg-[#8a857e] rounded-full" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-body">
+                  <span class="text-[#606275] flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-[#a54310]"></span> Tiempo Real:
+                  </span>
+                  <span class="font-label font-semibold text-[#a54310]">165 min efectivo</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[#f3efe9] overflow-hidden">
+                  <div class="h-full bg-[#a54310] rounded-full" style="width: 88%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-3.5 rounded-lg bg-gradient-to-br from-[#fbf9f5] to-[#f3efe9] border border-[#e8e3dc] flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-[#ffdbcd] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
+                  <span class="material-symbols-outlined text-[22px]">local_fire_department</span>
+                </div>
+                <div>
+                  <div class="font-label text-xs uppercase tracking-wide text-[#606275] font-semibold">Racha de
+                    Disciplina</div>
+                  <div class="font-headline font-bold text-lg text-[#a54310]">14 Días</div>
+                </div>
+              </div>
+              <span
+                class="font-label text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-[#ffffff] text-[#a54310] border border-[#e2ddd5]">Élite</span>
+            </div>
+          </div>
+
+          <div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Curva de Atención Semanal
+              </h3>
+              <span class="font-label text-[11px] text-[#606275]">7 Días</span>
+            </div>
+            <div class="w-full h-24 my-2">
+              <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 240 70">
+                <defs>
+                  <linearGradient id="curveGradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#a54310" stop-opacity="0.25"></stop>
+                    <stop offset="100%" stop-color="#a54310" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M0,55 Q40,40 70,48 T130,25 T190,15 T240,30 L240,70 L0,70 Z" fill="url(#curveGradient)"></path>
+                <path d="M0,55 Q40,40 70,48 T130,25 T190,15 T240,30" fill="none" stroke="#a54310" stroke-linecap="round"
+                  stroke-width="2.5"></path>
+                <circle cx="70" cy="48" fill="#a54310" r="3.5"></circle>
+                <circle cx="130" cy="25" fill="#a54310" r="3.5"></circle>
+                <circle cx="190" cy="15" fill="#a54310" r="4.5"></circle>
+                <circle cx="240" cy="30" fill="#a54310" r="3.5"></circle>
+              </svg>
+            </div>
+            <div
+              class="flex justify-between text-[10px] font-label text-[#606275] px-1 uppercase tracking-wider font-semibold">
+              <span>Lun</span>
+              <span>Mar</span>
+              <span>Mié</span>
+              <span>Jue</span>
+              <span class="text-[#a54310] font-bold">Vie</span>
+              <span>Sáb</span>
+              <span>Dom</span>
+            </div>
+          </div>
+
+          <div class="bg-[#ffffff] border border-[#e8e3dc] rounded-xl p-5 shadow-sm space-y-3">
+            <h3 class="font-label text-xs uppercase tracking-wider text-[#191a24] font-bold">Materias en Curso</h3>
+            <div class="flex flex-wrap gap-2">
+              <button
+                class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors"
+                onclick="document.getElementById('filterSubject').value='Neurobiología'; filterKanbanCards();"
+                type="button">Neurobiología (2)</button>
+              <button
+                class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors"
+                onclick="document.getElementById('filterSubject').value='Cálculo II'; filterKanbanCards();"
+                type="button">Cálculo II (2)</button>
+              <button
+                class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors"
+                onclick="document.getElementById('filterSubject').value='Historia del Arte'; filterKanbanCards();"
+                type="button">Historia del Arte (1)</button>
+              <button
+                class="px-2.5 py-1 rounded text-xs font-label bg-[#f8f5f0] text-[#191a24] border border-[#e2ddd5] hover:border-[#a54310] hover:text-[#a54310] cursor-pointer transition-colors"
+                onclick="document.getElementById('filterSubject').value='Biofísica'; filterKanbanCards();"
+                type="button">Biofísica (1)</button>
+            </div>
+          </div>
+
+          <div
+            class="bg-[#f3efe9]/70 border border-[#e8e3dc] rounded-xl p-4 text-xs font-body text-[#606275] flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-[#a54310]">auto_stories</span>
+            <p>
+              “La maestría no es el resultado del tiempo transcurrido, sino de la intensidad del enfoque y la inmediatez
+              del feedback.”
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Modal de Exportación -->
+      <div class="fixed inset-0 bg-[#12131b]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="exportDataModal">
+        <div
+          class="bg-[#ffffff] max-w-2xl w-full rounded-2xl shadow-2xl border border-[#e8e3dc] overflow-hidden relative">
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-[#a54310]/5 rounded-full blur-3xl pointer-events-none">
+          </div>
+          <div class="p-6 border-b border-[#e8e3dc] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#ffdbcd] flex items-center justify-center text-[#a54310]">
+                <span class="material-symbols-outlined text-[24px]">ios_share</span>
+              </div>
+              <div>
+                <h3 class="font-label text-sm uppercase tracking-wider font-bold text-[#191a24]">Exportación de Tareas
+                  &amp; Telemetría de Enfoque</h3>
+                <p class="font-body text-xs text-[#606275]">Descarga o sincroniza tu registro de sesiones con
+                  plataformas analíticas.</p>
+              </div>
+            </div>
+            <button class="p-2 text-[#606275] hover:text-[#191a24] rounded-lg hover:bg-[#f3efe9] transition-colors"
+              onclick="document.getElementById('exportDataModal').classList.add('hidden')" type="button">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="space-y-2">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#191a24] font-bold">1. Alcance de los
+                Datos a Exportar</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <label
+                  class="p-3 rounded-lg bg-[#fbf9f5] border border-[#a54310]/40 cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors">
+                  <input checked class="accent-[#a54310]" name="exportScope" type="radio" />
+                  <span class="font-semibold text-[#191a24]">Tareas Filtradas (7)</span>
+                </label>
+                <label
+                  class="p-3 rounded-lg bg-[#fbf9f5] border border-[#e2ddd5] cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors">
+                  <input class="accent-[#a54310]" name="exportScope" type="radio" />
+                  <span class="text-[#606275]">Sesión Activa Sola</span>
+                </label>
+                <label
+                  class="p-3 rounded-lg bg-[#fbf9f5] border border-[#e2ddd5] cursor-pointer flex items-center gap-2 text-xs font-label hover:bg-[#f3efe9] transition-colors">
+                  <input class="accent-[#a54310]" name="exportScope" type="radio" />
+                  <span class="text-[#606275]">Histórico Semanal</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block font-label text-xs uppercase tracking-wide text-[#191a24] font-bold">2. Seleccionar
+                Formato de Exportación</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div
+                  class="p-3.5 rounded-xl bg-[#ffffff] border-2 border-[#a54310] cursor-pointer flex flex-col gap-1.5 shadow-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-xs font-bold text-[#a54310] flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px]">csv</span>CSV Académico
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#ffdbcd] text-[#a54310]">R /
+                      Python / Excel</span>
+                  </div>
+                  <p class="font-body text-[11px] text-[#606275] leading-snug">Tabulación de bloques, tiempo real vs
+                    estimado y ratios de consolidación RF-M04.</p>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e2ddd5] hover:border-[#a54310]/50 cursor-pointer flex flex-col gap-1.5 transition-colors">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-xs font-bold text-[#191a24] flex items-center gap-1.5">
+                      <span class="material-symbols-outlined text-[16px] text-[#964f19]">data_object</span>JSON
+                      Estructurado
+                    </span>
+                    <span
+                      class="px-2 py-0.5 rounded text-[10px] font-label font-bold bg-[#f3efe9] text-[#606275] border border-[#e2ddd5]">API
+                      Schema</span>
+                  </div>
+                  <p class="font-body text-[11px] text-[#606275] leading-snug">Esquema completo con metadatos de
+                    reactivos y puntuación de maestría.</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-3.5 rounded-lg bg-[#fbf9f5] border border-[#e8e3dc] font-mono text-[11px] text-[#606275] flex items-center justify-between">
+              <div>
+                <span class="text-[#a54310] font-semibold">worquiz_focus_tasks_export_2026-11-29.csv</span>
+                <span class="text-[#8a857e]">· 7 registros · ~4.2 KB</span>
+              </div>
+              <span
+                class="text-[10px] font-label uppercase px-2 py-0.5 rounded bg-[#ffffff] border border-[#e2ddd5] text-[#964f19] font-bold">UTF-8</span>
+            </div>
+          </div>
+          <div class="p-5 bg-[#fbf9f5] border-t border-[#e8e3dc] flex items-center justify-between">
+            <button
+              class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e2ddd5] text-[#606275] hover:text-[#191a24] text-xs font-label font-semibold flex items-center gap-1.5 transition-colors"
+              onclick="document.getElementById('exportDataModal').classList.add('hidden')" type="button">
+              <span class="material-symbols-outlined text-[16px]">cancel</span>
+              <span>Cerrar</span>
+            </button>
+            <button
+              class="px-5 py-2 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+              onclick="document.getElementById('exportDataModal').classList.add('hidden')" type="button">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Descargar Archivo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notificación Flotante de Cuestionario -->
+      <div
+        class="fixed bottom-6 right-6 max-w-md w-full bg-[#ffffff] border-2 border-[#a54310] p-5 rounded-xl shadow-2xl z-50 hidden transition-all duration-300"
+        id="quizPromptModal">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#ffdbcd] text-[#a54310] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            </div>
+            <div>
+              <h4 class="font-label text-xs uppercase tracking-wider text-[#a54310] font-bold">Activación RF-M04-03</h4>
+              <p class="font-body text-xs text-[#191a24] mt-1" id="quizPromptMessage">Cuestionario adaptativo preparado
+                para autoevaluación.</p>
+            </div>
+          </div>
+          <button class="text-[#606275] hover:text-[#191a24]" onclick="closeQuizToast()" type="button">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div class="mt-4 flex justify-end gap-2">
+          <button class="px-3 py-1.5 rounded text-xs font-label text-[#606275] hover:text-[#191a24]"
+            onclick="closeQuizToast()" type="button">Posponer 10m</button>
+          <a class="px-4 py-1.5 rounded bg-[#a54310] text-[#ffffff] text-xs font-label font-bold uppercase tracking-wider"
+            href="cuestionario_de_refuerzo.html">Comenzar Ahora</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let isTimerRunning = true;
+      let remainingSeconds = 18 * 60 + 42;
+      const totalSeconds = 25 * 60;
+      const circumference = 2 * Math.PI * 70;
+      let timerInterval = null;
+
+      function toggleTaskDrawer() {
+        const drawer = document.getElementById('taskCreationDrawer');
+        if (drawer) {
+          drawer.classList.toggle('hidden');
+          if (!drawer.classList.contains('hidden')) {
+            document.getElementById('taskName')?.focus();
+          }
+        }
+      }
+
+      function appendPendingCard(name, discipline, duration, difficulty, quiz) {
+        const pendingContainer = document.getElementById('pendingContainer');
+        const badgeCount = document.getElementById('pendingCountBadge');
+        const safeName = name.replace(/'/g, "\\'");
+
+        const card = document.createElement('article');
+        card.className = "kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border border-[#e8e3dc] hover:border-[#a54310]/50 hover:shadow-md transition-all cursor-pointer group";
+        card.setAttribute('data-subject', discipline);
+        card.setAttribute('data-cognitive', difficulty);
+        card.setAttribute('data-status', 'pending');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#f8f5f0] text-[#964f19] border border-[#e2ddd5] font-bold">${discipline}</span>
+            <span class="flex items-center gap-1 font-label text-[11px] text-[#964f19] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#964f19]"></span> Demanda ${difficulty}
+            </span>
+          </div>
+          <div>
+            <h4 class="font-body text-sm font-semibold text-[#191a24] group-hover:text-[#a54310] transition-colors leading-snug">
+              ${name}
+            </h4>
+            <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+              Nuevo bloque configurado para inmersión sostenida y retención activa.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 text-xs font-label text-[#606275]">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px] text-[#a54310]">timer</span>
+              <span>${duration} min</span>
+            </div>
+            <button onclick="startSession('${safeName}', '${discipline}', '${duration}m', '${quiz}')" title="Mover a Sesión Activa" type="button" class="opacity-0 group-hover:opacity-100 p-1.5 rounded bg-[#ffdbcd] text-[#a54310] hover:bg-[#a54310] hover:text-[#ffffff] transition-all">
+              <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#fbf9f5] border border-[#ece7df] text-[11px] font-label text-[#606275]">
+            <span class="material-symbols-outlined text-[13px] text-[#a54310]">quiz</span>
+            <span>Test: ${quiz} Vinculado</span>
+          </div>
+        `;
+
+        pendingContainer.prepend(card);
+        if (badgeCount) {
+          badgeCount.textContent = parseInt(badgeCount.textContent || '0', 10) + 1;
+        }
+      }
+
+      function submitNewTask() {
+        const name = document.getElementById('taskName').value.trim();
+        const duration = document.getElementById('taskDuration').value;
+        const difficulty = document.getElementById('taskDifficulty').value;
+        const discipline = document.getElementById('taskDiscipline').value;
+        const quiz = document.getElementById('taskQuiz').value;
+
+        if (!name) return;
+        appendPendingCard(name, discipline, duration, difficulty, quiz);
+        document.getElementById('taskName').value = '';
+        toggleTaskDrawer();
+      }
+
+      // Cargar tarea creada desde nueva_tarea_de_enfoque.html si existe
+      (function syncFromAdvancedModal() {
+        try {
+          const raw = localStorage.getItem('worquiz_new_task');
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          localStorage.removeItem('worquiz_new_task');
+          if (data.mode === 'start') {
+            startSession(data.title, data.subject, data.minutes + 'm', 'QUIZ-AUTO');
+          } else {
+            appendPendingCard(data.title, data.subject, data.minutes, 'Alta', 'QUIZ-AUTO');
+          }
+        } catch (err) { }
+      })();
+
+      function filterKanbanCards() {
+        const q = document.getElementById('taskSearchInput').value.toLowerCase().trim();
+        const subj = document.getElementById('filterSubject').value;
+        const cog = document.getElementById('filterCognitive').value;
+        const quiz = document.getElementById('filterQuizStatus').value;
+
+        document.querySelectorAll('.kanban-card').forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const matchQ = !q || text.includes(q);
+          const matchS = subj === 'all' || card.getAttribute('data-subject') === subj;
+          const matchC = cog === 'all' || card.getAttribute('data-cognitive') === cog;
+          const matchZ = quiz === 'all' || card.getAttribute('data-status') === quiz;
+          card.classList.toggle('hidden', !(matchQ && matchS && matchC && matchZ));
+        });
+      }
+
+      function resetKanbanFilters() {
+        document.getElementById('taskSearchInput').value = '';
+        document.getElementById('filterSubject').value = 'all';
+        document.getElementById('filterCognitive').value = 'all';
+        document.getElementById('filterQuizStatus').value = 'all';
+        filterKanbanCards();
+      }
+
+      function updateTimerDisplay() {
+        if (remainingSeconds < 0) {
+          clearInterval(timerInterval);
+          finishActiveBlock();
+          return;
+        }
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const display = document.getElementById('timerDigits');
+        if (display) display.textContent = formatted;
+
+        const circle = document.getElementById('timerProgressCircle');
+        if (circle) {
+          const progressFraction = Math.min(1, remainingSeconds / totalSeconds);
+          const offset = circumference * (1 - progressFraction);
+          circle.style.strokeDashoffset = offset;
+        }
+      }
+
+      function toggleTimerState() {
+        isTimerRunning = !isTimerRunning;
+        const icon = document.getElementById('pausePlayIcon');
+        const label = document.getElementById('pausePlayLabel');
+
+        if (isTimerRunning) {
+          if (icon) icon.textContent = 'pause';
+          if (label) label.textContent = 'Pausar';
+          timerInterval = setInterval(() => {
+            remainingSeconds--;
+            updateTimerDisplay();
+          }, 1000);
+        } else {
+          if (icon) icon.textContent = 'play_arrow';
+          if (label) label.textContent = 'Reanudar';
+          clearInterval(timerInterval);
+        }
+      }
+
+      function finishActiveBlock() {
+        clearInterval(timerInterval);
+        const currentTitle = document.getElementById('activeTaskTitle')?.textContent.trim() || 'Bloque Completado';
+        const completedContainer = document.getElementById('completedContainer');
+        const completedBadge = document.getElementById('completedCountBadge');
+
+        const card = document.createElement('article');
+        card.className = "kanban-card bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-[#a54310] border border-[#e8e3dc] transition-all hover:shadow-md";
+        card.setAttribute('data-status', 'ready');
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#ffdbcd]/80 text-[#a54310] font-bold">Cuestionario Listo</span>
+            <span class="text-[11px] font-label text-[#606275]">Ahora mismo</span>
+          </div>
+          <div>
+            <h4 class="font-body text-sm font-semibold text-[#191a24] leading-snug">${currentTitle}</h4>
+            <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
+              Sesión finalizada. Cuestionario de refuerzo automático RF-M04-03 habilitado para evaluar recuperación.
+            </p>
+          </div>
+          <a href="cuestionario_de_refuerzo.html" class="w-full py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]">
+            <span class="material-symbols-outlined text-[16px]">play_lesson</span>
+            <span>Iniciar Cuestionario (RF-M04-03)</span>
+          </a>
+        `;
+
+        completedContainer.prepend(card);
+        if (completedBadge) {
+          completedBadge.textContent = parseInt(completedBadge.textContent || '0', 10) + 1;
+        }
+
+        const ratioBig = document.getElementById('statRatioBig');
+        const ratioBar = document.getElementById('statRatioBar');
+        if (ratioBig) ratioBig.textContent = '5';
+        if (ratioBar) ratioBar.style.width = '83%';
+
+        showQuizToast(currentTitle);
+
+        document.getElementById('activeTaskTitle').textContent = "Selecciona una nueva tarea pendiente";
+        document.getElementById('activeSubtext').textContent = "Haz clic en el botón de reproducción de cualquier tarjeta para fijar el bloque activo.";
+        document.getElementById('timerDigits').textContent = "25:00";
+        remainingSeconds = 25 * 60;
+        isTimerRunning = false;
+        document.getElementById('pausePlayIcon').textContent = 'play_arrow';
+        document.getElementById('pausePlayLabel').textContent = 'Iniciar';
+      }
+
+      function startSession(title, discipline, duration, quiz) {
+        document.getElementById('activeTaskTitle').textContent = title;
+        document.getElementById('activeBadge').textContent = discipline;
+        document.getElementById('activeSubtext').textContent = `Bloque activo enfocado en ${discipline}. Vinculado al cuestionario de consolidación ${quiz}.`;
+
+        const mins = parseInt(duration, 10) || 25;
+        remainingSeconds = mins * 60;
         updateTimerDisplay();
+
+        if (!isTimerRunning) {
+          toggleTimerState();
+        }
+      }
+
+      function showQuizToast(title) {
+        const modal = document.getElementById('quizPromptModal');
+        const msg = document.getElementById('quizPromptMessage');
+        if (msg) msg.textContent = `Sesión '${title}' concluida. Iniciando protocolo de consolidación RF-M04-03.`;
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeQuizToast() {
+        const modal = document.getElementById('quizPromptModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        }
       }, 1000);
-    } else {
-      if (icon) icon.textContent = 'play_arrow';
-      if (label) label.textContent = 'Reanudar';
-      clearInterval(timerInterval);
-    }
-  }
+    </script>
+  </main>
 
-  // Move active task to completed and trigger quiz prompt
-  function finishActiveBlock() {
-    clearInterval(timerInterval);
-    const currentTitle = document.getElementById('activeTaskTitle')?.textContent.trim() || 'Bloque Completado';
-    const completedContainer = document.getElementById('completedContainer');
-    const completedBadge = document.getElementById('completedCountBadge');
-
-    const card = document.createElement('article');
-    card.className = "bg-[#ffffff] p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-[#a54310] border border-[#e8e3dc] transition-all hover:shadow-md";
-    card.innerHTML = `
-      <div class="flex items-center justify-between">
-        <span class="px-2 py-0.5 rounded text-[10px] font-label uppercase tracking-widest bg-[#ffdbcd]/80 text-[#a54310] font-bold">Cuestionario Listo</span>
-        <span class="text-[11px] font-label text-[#606275]">Ahora mismo</span>
+  <footer class="w-full bg-[#ffffff] border-t border-[#e8e3dc] mt-24 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-1 text-center md:text-left">
+        <span class="font-display text-sm tracking-wide text-[#a54310]">WORQUIZ</span>
+        <p class="font-body text-xs text-[#606275]">Plataforma de alta concentración y maestría cognitiva.</p>
       </div>
-      <div>
-        <h4 class="font-body text-sm font-semibold text-[#191a24] leading-snug">${currentTitle}</h4>
-        <p class="font-body text-xs text-[#606275] line-clamp-2 mt-1">
-          Sesión finalizada. Cuestionario de refuerzo automático RF-M04-03 habilitado para evaluar recuperación.
-        </p>
+      <div class="flex items-center gap-6 font-label text-xs text-[#606275]">
+        <span class="hover:text-[#191a24] cursor-pointer">Privacidad Académica</span>
+        <span class="hover:text-[#191a24] cursor-pointer">Métricas de Rendimiento</span>
+        <span class="hover:text-[#191a24] cursor-pointer">Soporte Tutorial</span>
       </div>
-      <button onclick="launchReinforcementQuiz('${currentTitle.replace(/'/g, "\\'")}')" class="w-full py-2.5 px-3 rounded-lg bg-[#a54310] text-[#ffffff] hover:bg-[#8d3609] text-xs font-label font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]">
-        <span class="material-symbols-outlined text-[16px]">play_lesson</span>
-        <span>Iniciar Cuestionario (RF-M04-03)</span>
-      </button>
-    `;
+      <div class="font-label text-xs text-[#606275]">© 2026 WORQUIZ. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+</body>
 
-    completedContainer.prepend(card);
-
-    if (completedBadge) {
-      completedBadge.textContent = parseInt(completedBadge.textContent || '0', 10) + 1;
-    }
-
-    // Update Daily Stats (Ratio to 5/6)
-    const ratioBig = document.getElementById('statRatioBig');
-    const ratioBar = document.getElementById('statRatioBar');
-    if (ratioBig) ratioBig.textContent = '5';
-    if (ratioBar) ratioBar.style.width = '83%';
-
-    // Prompt the user immediately with Toast
-    showQuizToast(currentTitle);
-
-    // Reset Active View with placeholder or next queued task
-    document.getElementById('activeTaskTitle').textContent = "Selecciona una nueva tarea pendiente";
-    document.getElementById('activeSubtext').textContent = "Haz clic en el botón de reproducción de cualquier tarjeta para fijar el bloque activo.";
-    document.getElementById('timerDigits').textContent = "25:00";
-    remainingSeconds = 25 * 60;
-    isTimerRunning = false;
-    document.getElementById('pausePlayIcon').textContent = 'play_arrow';
-    document.getElementById('pausePlayLabel').textContent = 'Iniciar';
-  }
-
-  // Load a pending task into the active session
-  function startSession(title, discipline, duration, quiz) {
-    document.getElementById('activeTaskTitle').textContent = title;
-    document.getElementById('activeBadge').textContent = discipline;
-    document.getElementById('activeSubtext').textContent = `Bloque activo enfocado en ${discipline}. Vinculado al cuestionario de consolidación ${quiz}.`;
-
-    const mins = parseInt(duration) || 25;
-    remainingSeconds = mins * 60;
-    updateTimerDisplay();
-
-    if (!isTimerRunning) {
-      toggleTimerState();
-    }
-  }
-
-  function launchReinforcementQuiz(title) {
-    showQuizToast(title);
-  }
-
-  function showQuizToast(title) {
-    const modal = document.getElementById('quizPromptModal');
-    const msg = document.getElementById('quizPromptMessage');
-    if (msg) msg.textContent = `Sesión '${title}' concluida. Iniciando protocolo de consolidación RF-M04-03.`;
-    if (modal) modal.classList.remove('hidden');
-  }
-
-  function closeQuizToast() {
-    const modal = document.getElementById('quizPromptModal');
-    if (modal) modal.classList.add('hidden');
-  }
-
-  function startQuizRedirect() {
-    closeQuizToast();
-    alert("Redirigiendo al Cuestionario de Refuerzo RF-M04-03 con algoritmo de repetición espaciada...");
-  }
-
-  // Initialize Timer Loop
-  timerInterval = setInterval(() => {
-    if (isTimerRunning) {
-      remainingSeconds--;
-      updateTimerDisplay();
-    }
-  }, 1000);
-</script></main><footer class="w-full bg-[#ffffff] border-t border-[#e8e3dc] mt-24 py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col gap-1 text-center md:text-left"><span class="font-headline text-sm tracking-wide text-[#a54310]">WORQUIZ</span><p class="font-body text-xs text-[#606275]">Plataforma de alta concentración y maestría cognitiva.</p></div><div class="flex items-center gap-6 font-label text-xs text-[#606275]"><span class="hover:text-[#191a24] cursor-pointer">Privacidad Académica</span><span class="hover:text-[#191a24] cursor-pointer">Métricas de Rendimiento</span><span class="hover:text-[#191a24] cursor-pointer">Soporte Tutorial</span></div><div class="font-label text-xs text-[#606275]">© 2025 WORQUIZ. Todos los derechos reservados.</div></div></footer></body></html>
+</html>

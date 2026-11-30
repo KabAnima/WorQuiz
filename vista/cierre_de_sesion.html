@@ -1,189 +1,409 @@
 <!DOCTYPE html>
+<html class="light" lang="es">
 
-<html class="" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WORQUIZ</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed": "#311300", "surface-tint": "#ffb597", "surface-variant": "#34343d", secondary: "#c8c6c6", "outline-variant": "#57423a", "inverse-on-surface": "#303039", "primary-fixed": "#ffdbcd", "on-tertiary": "#512400", "on-secondary-container": "#b7b4b5", "surface-container-low": "#1b1b24", "on-error": "#690005", tertiary: "#ffb688", "on-background": "#e3e1ed", surface: "#12131b", "inverse-surface": "#e3e1ed", outline: "#a58b81", "tertiary-fixed": "#ffdbc7", primary: "#ffb597", background: "#12131b", "error-container": "#93000a", "on-primary": "#591d00", "surface-dim": "#12131b", "surface-bright": "#383842", "on-error-container": "#ffdad6", "primary-container": "#a54310", "surface-container-lowest": "#0d0d16", "surface-container-high": "#292932", "tertiary-fixed-dim": "#ffb688", "on-primary-container": "#ffd4c4", "on-primary-fixed": "#360f00", error: "#ffb4ab", "primary-fixed-dim": "#ffb597", "on-secondary": "#303031", "on-tertiary-container": "#ffd5bd", "on-tertiary-fixed-variant": "#733500", "surface-container-highest": "#34343d", "secondary-container": "#474747", "on-surface-variant": "#dec0b6", "secondary-fixed": "#e4e2e2", "on-primary-fixed-variant": "#7d2d00", "on-secondary-fixed": "#1b1b1c", "surface-container": "#1f1f28", "inverse-primary": "#a1400c", "secondary-fixed-dim": "#c8c6c6", "on-secondary-fixed-variant": "#474747", "on-surface": "#e3e1ed", "tertiary-container": "#964f19"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {}, fontFamily: {headline: ["Climate Crisis"], display: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"]}, fontSize: {}}}}</script></head><body class="bg-[#fbf9f5] font-body text-[#1c1917] antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#fffdfa]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex items-center gap-2 group text-decoration-none" data-path="dashboard-analitica" href="#"><span class="font-headline text-lg tracking-wider text-[#a54310]">WORQUIZ</span><span class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#f3ede4] text-[#a54310] font-semibold tracking-wider">Edu</span></a><nav class="hidden xl:flex items-center gap-1 font-label text-sm"><a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3ede4]/60 transition-all" data-path="dashboard-analitica" href="#">Dashboard &amp; Analítica</a><a class="px-3.5 py-2 rounded-lg bg-[#a54310] text-white font-semibold shadow-sm transition-all" data-path="tareas-de-enfoque" href="#">Tareas de Enfoque</a><a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3ede4]/60 transition-all" data-path="cuestionarios-de-refuerzo" href="#">Cuestionarios de Refuerzo</a><a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3ede4]/60 transition-all" data-path="ajustes-de-estudio" href="#">Ajustes de Estudio</a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f3ede4] border border-[#e8e3dc]"><span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span><span class="font-label text-xs tracking-wide text-[#57534e] font-medium">Sesión Activa</span></div><div class="w-8 h-8 rounded-full bg-[#a54310] text-white flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[18px]">person</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#f3ede4] text-[#292524] hover:bg-[#eae3d8] hover:text-[#a54310] border border-[#e8e3dc] transition-all" data-path="inicio-de-sesion" href="#" title="Cerrar sesión"><span class="material-symbols-outlined text-[16px]">logout</span><span class="hidden md:inline font-semibold">Cerrar sesión</span></a></div></div></header><main class="w-full pt-20 bg-[#fbf9f5]"><div class="flex flex-col w-full relative">
-<!-- Fondo subyacente de la aplicación en Modo Claro (Simulando vista activa de Analítica & Sesión) -->
-<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 opacity-60 filter blur-[2.5px] pointer-events-none select-none transition-all duration-300">
-<!-- Breadcrumb & Header del Panel de Estudio -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-<div>
-<div class="flex items-center gap-2 font-label text-xs uppercase tracking-widest text-[#a54310] font-semibold mb-2">
-<span>Panel Académico</span>
-<span class="text-[#78716c]">/</span>
-<span>Telemetría de Concentración</span>
-</div>
-<h1 class="font-headline text-3xl md:text-4xl text-[#1c1917] tracking-tight">Estudio en Curso</h1>
-</div>
-<div class="flex items-center gap-3">
-<span class="px-4 py-2 rounded-lg bg-[#f3ede4] font-label text-xs text-[#57534e] font-semibold">Ciclo 04 / Fase Cognitiva</span>
-<span class="px-4 py-2 rounded-lg bg-[#a54310]/10 text-[#a54310] font-label text-xs font-bold">Estado: Óptimo</span>
-</div>
-</div>
-<!-- Malla de Widgets & Gráficos del Panel Trasero -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-<div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
-<div class="flex items-center justify-between mb-4">
-<span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Retención Sináptica</span>
-<span class="material-symbols-outlined text-[#a54310] text-[20px]">psychology</span>
-</div>
-<div class="font-headline text-3xl text-[#1c1917] mb-2">94.8%</div>
-<div class="w-full bg-[#f3ede4] h-2 rounded-full overflow-hidden">
-<div class="bg-[#a54310] h-full w-[94.8%]"></div>
-</div>
-</div>
-<div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
-<div class="flex items-center justify-between mb-4">
-<span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Bloque de Inmersión</span>
-<span class="material-symbols-outlined text-[#a54310] text-[20px]">timer</span>
-</div>
-<div class="font-headline text-3xl text-[#1c1917] mb-2">01:45:22</div>
-<p class="font-body text-xs text-[#78716c]">Sin deserciones atencionales registradas</p>
-</div>
-<div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
-<div class="flex items-center justify-between mb-4">
-<span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Reactivos Superados</span>
-<span class="material-symbols-outlined text-[#a54310] text-[20px]">verified</span>
-</div>
-<div class="font-headline text-3xl text-[#1c1917] mb-2">38 / 40</div>
-<p class="font-body text-xs text-[#78716c]">Refuerzo programado en 4 horas</p>
-</div>
-</div>
-<!-- Visualización SVG de Curva Neural Subyacente -->
-<div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc] mb-8">
-<div class="flex items-center justify-between mb-6">
-<div>
-<h3 class="font-label text-sm uppercase tracking-wider font-semibold text-[#1c1917]">Flujo de Activación Prefrontal</h3>
-<p class="font-body text-xs text-[#78716c]">Muestreo biométrico de atención sostenida por minuto</p>
-</div>
-<span class="font-label text-xs text-[#a54310] bg-[#fbf9f5] px-3 py-1.5 rounded-md border border-[#e8e3dc]">Registro Cripto-firmado</span>
-</div>
-<div class="w-full h-40 flex items-end">
-<svg class="w-full h-full text-[#a54310]" preserveaspectratio="none" viewbox="0 0 700 160">
-<path d="M0,130 C70,110 120,40 200,60 C280,80 340,30 420,50 C500,70 560,20 630,40 C670,52 690,30 700,28 L700,160 L0,160 Z" fill="currentColor" fill-opacity="0.08"></path>
-<path d="M0,130 C70,110 120,40 200,60 C280,80 340,30 420,50 C500,70 560,20 630,40 C670,52 690,30 700,28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
-</svg>
-</div>
-</div>
-<!-- Registro tabular de respaldo -->
-<div class="bg-[#ffffff] rounded-2xl p-6 border border-[#e8e3dc]">
-<div class="h-6 w-1/4 bg-[#f3ede4] rounded mb-4"></div>
-<div class="space-y-3">
-<div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
-<div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
-<div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
-</div>
-</div>
-</div>
-<!-- Capa Overlay Translúcida (Backdrop) -->
-<div class="fixed inset-0 top-20 z-40 bg-[#f0ede8]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto" id="logout-overlay">
-<!-- Modal Flotante Central -->
-<div class="relative w-full max-w-xl bg-[#ffffff] rounded-2xl border border-[#e8e3dc] shadow-[0_20px_50px_rgba(28,25,23,0.12)] overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
-<!-- Barra de Acento Superior Terracota -->
-<div class="h-2 w-full bg-[#a54310]"></div>
-<div class="p-6 sm:p-8">
-<!-- Cabecera del Modal -->
-<div class="flex items-start justify-between gap-4 mb-5">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f3ede4] border border-[#e8e3dc]">
-<span class="material-symbols-outlined text-[15px] text-[#a54310]">lock</span>
-<span class="font-label text-[11px] font-bold tracking-wider text-[#a54310] uppercase">RF-M01-03 • Control de Acceso</span>
-</div>
-<button class="text-[#78716c] hover:text-[#1c1917] p-1 rounded-lg hover:bg-[#f3ede4] transition-colors" onclick="window.history.back()" title="Cancelar y volver" type="button">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<div class="mb-6">
-<h2 class="font-headline text-2xl sm:text-3xl text-[#1c1917] leading-snug tracking-tight mb-3">
-            ¿Cerrar Sesión Activa?
-          </h2>
-<p class="font-body text-sm sm:text-base text-[#57534e] leading-relaxed">
-            El bloque actual de concentración y la telemetría sináptica se guardarán y sincronizarán automáticamente en el nodo institucional cifrado antes de revocar el token de acceso.
-          </p>
-</div>
-<!-- Resumen de Sesión por Finalizar -->
-<div class="bg-[#f7f5f0] border border-[#ece7e0] rounded-xl p-5 mb-6">
-<div class="flex items-center justify-between mb-4">
-<span class="font-label text-[11px] font-bold uppercase tracking-widest text-[#78716c]">
-              Resumen de Sesión por Finalizar
-            </span>
-<span class="inline-flex items-center gap-1 font-label text-[10px] text-[#a54310] bg-[#ffffff] px-2 py-0.5 rounded border border-[#ece7e0]">
-<span class="w-1.5 h-1.5 rounded-full bg-[#a54310]"></span>
-              Auto-sync listo
-            </span>
-</div>
-<div class="grid grid-cols-3 gap-3">
-<!-- Métrica 1: Tiempo -->
-<div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#ece7e0] flex flex-col justify-between">
-<div class="flex items-center gap-1.5 text-[#78716c] mb-1">
-<span class="material-symbols-outlined text-[16px] text-[#a54310]">timer</span>
-<span class="font-label text-[11px] uppercase tracking-wide">Tiempo Activo</span>
-</div>
-<div class="font-headline text-lg sm:text-xl text-[#1c1917]">1h 45m</div>
-</div>
-<!-- Métrica 2: Eficiencia -->
-<div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#ece7e0] flex flex-col justify-between">
-<div class="flex items-center gap-1.5 text-[#78716c] mb-1">
-<span class="material-symbols-outlined text-[16px] text-[#a54310]">insights</span>
-<span class="font-label text-[11px] uppercase tracking-wide">Eficiencia</span>
-</div>
-<div class="font-headline text-lg sm:text-xl text-[#a54310]">98%</div>
-</div>
-<!-- Métrica 3: Próximo Test -->
-<div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#ece7e0] flex flex-col justify-between">
-<div class="flex items-center gap-1.5 text-[#78716c] mb-1">
-<span class="material-symbols-outlined text-[16px] text-[#a54310]">playlist_add_check</span>
-<span class="font-label text-[11px] uppercase tracking-wide">Próximo Test</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="font-label font-bold text-xs sm:text-sm text-[#1c1917]">En cola</span>
-<span class="px-1.5 py-0.2 rounded bg-[#f3ede4] text-[#a54310] text-[10px] font-bold">3 react.</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Checkbox Interactivo Estilizado -->
-<label class="flex items-start gap-3 select-none cursor-pointer group mb-7">
-<div class="relative flex items-center justify-center mt-0.5">
-<input checked="" class="peer sr-only" id="revoke-all" type="checkbox"/>
-<div class="w-5 h-5 bg-[#ffffff] border-2 border-[#ded8cf] peer-checked:bg-[#a54310] peer-checked:border-[#a54310] rounded transition-all flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-[16px] scale-0 peer-checked:scale-100 transition-transform font-bold">check</span>
-</div>
-</div>
-<span class="font-body text-xs sm:text-sm text-[#292524] group-hover:text-[#1c1917] leading-relaxed">
-            Cerrar sesión en todos los dispositivos conectados simultáneamente
-          </span>
-</label>
-<!-- Botones de Acción Principales -->
-<div class="flex flex-col-reverse sm:flex-row items-center gap-3 mb-6">
-<a class="w-full sm:w-1/2 py-3 px-4 rounded-xl font-label text-xs sm:text-sm font-semibold tracking-wider text-[#1c1917] bg-[#f7f5f0] hover:bg-[#ece7e0] border border-[#ded8cf] transition-all text-center" data-path="dashboard-analitica" href="#">
-            CONTINUAR ESTUDIANDO
-          </a>
-<a class="w-full sm:w-1/2 py-3 px-4 rounded-xl font-label text-xs sm:text-sm font-semibold tracking-wider text-white bg-[#a54310] hover:bg-[#87340b] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center group" data-path="inicio-de-sesion" href="#" id="btn-confirm-logout">
-<span>CERRAR SESIÓN SEGURA</span>
-<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">logout</span>
-</a>
-</div>
-<!-- Pie Criptográfico y Certificación de Persistencia -->
-<div class="pt-4 border-t border-[#ece7e0] flex items-center justify-center gap-2 text-center">
-<span class="material-symbols-outlined text-[15px] text-[#78716c]">verified_user</span>
-<span class="font-label text-[11px] text-[#78716c] tracking-wide">
-            Nodo seguro: <span class="font-mono text-[#57534e]">0x8F-ALEXANDRIA</span> • Sello criptográfico SHA-3 de persistencia mnémica
-          </span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<script>
-  // Micro-interacción: Estado de carga al confirmar la revocación de credenciales
-  document.getElementById('btn-confirm-logout')?.addEventListener('click', function(e) {
-    const btn = this;
-    btn.classList.add('opacity-80', 'pointer-events-none');
-    btn.innerHTML = `
-      <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
-      <span>SINCRONIZANDO NODO...</span>
-    `;
-  });
-</script></main><footer class="w-full bg-[#f4efe9] border-t border-[#e8e3dc] mt-24 py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col gap-1 text-center md:text-left"><span class="font-headline text-sm tracking-wide text-[#a54310]">WORQUIZ</span><p class="font-body text-xs text-[#57534e]">Plataforma de alta concentración y maestría cognitiva.</p></div><div class="flex items-center gap-6 font-label text-xs text-[#78716c]"><span class="hover:text-[#1c1917] cursor-pointer">Privacidad Académica</span><span class="hover:text-[#1c1917] cursor-pointer">Métricas de Rendimiento</span><span class="hover:text-[#1c1917] cursor-pointer">Soporte Tutorial</span></div><div class="font-label text-xs text-[#78716c]">© 2025 WORQUIZ. Todos los derechos reservados.</div></div></footer></body></html>
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <title>WORQUIZ — Cierre de Sesión</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main>:first-child {
+        margin-top: 0 !important;
+      }
+
+      main>:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#311300",
+            "surface-tint": "#a1400c",
+            "surface-variant": "#e4e2df",
+            secondary: "#705951",
+            "outline-variant": "#dec0b6",
+            "inverse-on-surface": "#f2f0ed",
+            "primary-fixed": "#ffdbcd",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#755d55",
+            "surface-container-low": "#f5f3f0",
+            "on-error": "#ffffff",
+            tertiary: "#773802",
+            "on-background": "#12131b",
+            surface: "#fbf9f5",
+            "inverse-surface": "#30312f",
+            outline: "#8a7269",
+            "tertiary-fixed": "#ffdbc7",
+            primary: "#822f00",
+            background: "#fbf9f5",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "surface-dim": "#dbdad7",
+            "surface-bright": "#fbf9f6",
+            "on-error-container": "#93000a",
+            "primary-container": "#a54310",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#eae8e5",
+            "tertiary-fixed-dim": "#ffb688",
+            "on-primary-container": "#ffd4c4",
+            "on-primary-fixed": "#360f00",
+            error: "#ba1a1a",
+            "primary-fixed-dim": "#ffb597",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#ffd5bd",
+            "on-tertiary-fixed-variant": "#733600",
+            "surface-container-highest": "#e4e2df",
+            "secondary-container": "#f8d9ce",
+            "on-surface-variant": "#64667a",
+            "secondary-fixed": "#fbdcd1",
+            "on-primary-fixed-variant": "#7d2d00",
+            "on-secondary-fixed": "#281811",
+            "surface-container": "#f8f6f2",
+            "inverse-primary": "#ffb597",
+            "secondary-fixed-dim": "#dec0b5",
+            "on-secondary-fixed-variant": "#57423a",
+            "on-surface": "#12131b",
+            "tertiary-container": "#964f19"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            display: ["Climate Crisis", "sans-serif"],
+            body: ["Vollkorn", "serif"],
+            label: ["Chivo", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#fbf9f5] font-body text-[#12131b] antialiased min-h-screen flex flex-col justify-between">
+  <header
+    class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(18,19,27,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-2 shrink-0" href="dashboard_analitica.html">
+          <span class="font-display text-lg tracking-wider text-[#a54310]">WORQUIZ</span>
+          <span
+            class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#fdf3ee] border border-[#f5d5c6] text-[#a54310] font-bold tracking-wider">Edu</span>
+        </a>
+        <nav class="hidden xl:flex items-center gap-1 font-label text-sm whitespace-nowrap">
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="dashboard_analitica.html">Dashboard &amp; Analítica</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="tareas_de_enfoque.html">Tareas de Enfoque</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="seleccion_cuestionario_refuerzo.html">Cuestionarios de Refuerzo</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="ajuste_de_estudio.html">Ajustes de Estudio</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+        <div
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f8f6f2] border border-[#e8e3dc]">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span class="font-label text-xs tracking-wide text-[#64667a] font-semibold">Cerrando Sesión</span>
+        </div>
+        <div
+          class="w-9 h-9 rounded-full bg-[#fdf3ee] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
+          <span class="material-symbols-outlined text-[19px]">person</span>
+        </div>
+        <span aria-current="page"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#a54310] text-white shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden md:inline font-semibold">Cerrar sesión</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-[#fbf9f5] flex-grow">
+    <div class="flex flex-col w-full relative">
+      <!-- Fondo subyacente de la aplicación en Modo Claro -->
+      <div
+        class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 opacity-60 filter blur-[2.5px] pointer-events-none select-none transition-all duration-300">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div
+              class="flex items-center gap-2 font-label text-xs uppercase tracking-widest text-[#a54310] font-semibold mb-2">
+              <span>Panel Académico</span>
+              <span class="text-[#78716c]">/</span>
+              <span>Telemetría de Concentración</span>
+            </div>
+            <h1 class="font-headline font-bold text-3xl md:text-4xl text-[#12131b] tracking-tight">Estudio en Curso</h1>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-4 py-2 rounded-lg bg-[#f3ede4] font-label text-xs text-[#57534e] font-semibold">Ciclo 04 /
+              Fase Cognitiva</span>
+            <span class="px-4 py-2 rounded-lg bg-[#a54310]/10 text-[#a54310] font-label text-xs font-bold">Estado:
+              Óptimo</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Retención Sináptica</span>
+              <span class="material-symbols-outlined text-[#a54310] text-[20px]">psychology</span>
+            </div>
+            <div class="font-headline font-bold text-3xl text-[#12131b] mb-2">94.8%</div>
+            <div class="w-full bg-[#f3ede4] h-2 rounded-full overflow-hidden">
+              <div class="bg-[#a54310] h-full w-[94.8%]"></div>
+            </div>
+          </div>
+          <div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Bloque de Inmersión</span>
+              <span class="material-symbols-outlined text-[#a54310] text-[20px]">timer</span>
+            </div>
+            <div class="font-headline font-bold text-3xl text-[#12131b] mb-2">01:45:22</div>
+            <p class="font-body text-xs text-[#78716c]">Sin deserciones atencionales registradas</p>
+          </div>
+          <div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc]">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-label text-xs uppercase tracking-wider text-[#78716c]">Reactivos Superados</span>
+              <span class="material-symbols-outlined text-[#a54310] text-[20px]">verified</span>
+            </div>
+            <div class="font-headline font-bold text-3xl text-[#12131b] mb-2">38 / 40</div>
+            <p class="font-body text-xs text-[#78716c]">Refuerzo programado en 4 horas</p>
+          </div>
+        </div>
+        <div class="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#e8e3dc] mb-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-label text-sm uppercase tracking-wider font-semibold text-[#12131b]">Flujo de Activación
+                Prefrontal</h3>
+              <p class="font-body text-xs text-[#78716c]">Muestreo biométrico de atención sostenida por minuto</p>
+            </div>
+            <span
+              class="font-label text-xs text-[#a54310] bg-[#fbf9f5] px-3 py-1.5 rounded-md border border-[#e8e3dc]">Registro
+              Cripto-firmado</span>
+          </div>
+          <div class="w-full h-40 flex items-end">
+            <svg class="w-full h-full text-[#a54310]" preserveAspectRatio="none" viewBox="0 0 700 160">
+              <path
+                d="M0,130 C70,110 120,40 200,60 C280,80 340,30 420,50 C500,70 560,20 630,40 C670,52 690,30 700,28 L700,160 L0,160 Z"
+                fill="currentColor" fill-opacity="0.08"></path>
+              <path d="M0,130 C70,110 120,40 200,60 C280,80 340,30 420,50 C500,70 560,20 630,40 C670,52 690,30 700,28"
+                fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="bg-[#ffffff] rounded-2xl p-6 border border-[#e8e3dc]">
+          <div class="h-6 w-1/4 bg-[#f3ede4] rounded mb-4"></div>
+          <div class="space-y-3">
+            <div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
+            <div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
+            <div class="h-10 bg-[#fbf9f5] rounded-lg w-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capa Overlay Translúcida (Backdrop) -->
+      <div
+        class="fixed inset-0 top-20 z-40 bg-[#f0ede8]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        id="logout-overlay">
+        <!-- Modal Flotante Central -->
+        <div
+          class="relative w-full max-w-xl bg-[#ffffff] rounded-2xl border border-[#e8e3dc] shadow-[0_20px_50px_rgba(28,25,23,0.12)] overflow-hidden my-auto">
+          <div class="h-2 w-full bg-[#a54310]"></div>
+          <div class="p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf3ee] border border-[#f5d5c6]">
+                <span class="material-symbols-outlined text-[15px] text-[#a54310]">lock</span>
+                <span class="font-label text-[11px] font-bold tracking-wider text-[#a54310] uppercase">RF-M01-03 •
+                  Control de Acceso</span>
+              </div>
+              <button class="text-[#78716c] hover:text-[#12131b] p-1 rounded-lg hover:bg-[#f3ede4] transition-colors"
+                onclick="cancelLogout()" title="Cancelar y volver" type="button">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <div class="mb-6">
+              <h2 class="font-headline font-bold text-2xl sm:text-3xl text-[#12131b] leading-snug tracking-tight mb-3">
+                ¿Cerrar Sesión Activa?
+              </h2>
+              <p class="font-body text-sm sm:text-base text-[#57534e] leading-relaxed">
+                El bloque actual de concentración y la telemetría sináptica se guardarán y sincronizarán automáticamente
+                en el nodo institucional cifrado antes de revocar el token de acceso.
+              </p>
+            </div>
+
+            <!-- Resumen de Sesión por Finalizar -->
+            <div class="bg-[#f8f6f2] border border-[#e8e3dc] rounded-xl p-5 mb-6">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-label text-[11px] font-bold uppercase tracking-widest text-[#78716c]">
+                  Resumen de Sesión por Finalizar
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 font-label text-[10px] font-semibold text-[#a54310] bg-[#ffffff] px-2.5 py-0.5 rounded border border-[#e8e3dc]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Auto-sync listo
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#e8e3dc] flex flex-col justify-between">
+                  <div class="flex items-center gap-1.5 text-[#78716c] mb-1">
+                    <span class="material-symbols-outlined text-[16px] text-[#a54310]">timer</span>
+                    <span class="font-label text-[11px] uppercase tracking-wide">Tiempo Activo</span>
+                  </div>
+                  <div class="font-headline font-bold text-lg sm:text-xl text-[#12131b]">1h 45m</div>
+                </div>
+                <div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#e8e3dc] flex flex-col justify-between">
+                  <div class="flex items-center gap-1.5 text-[#78716c] mb-1">
+                    <span class="material-symbols-outlined text-[16px] text-[#a54310]">insights</span>
+                    <span class="font-label text-[11px] uppercase tracking-wide">Eficiencia</span>
+                  </div>
+                  <div class="font-headline font-bold text-lg sm:text-xl text-[#a54310]">98%</div>
+                </div>
+                <div class="bg-[#ffffff] p-3.5 rounded-lg border border-[#e8e3dc] flex flex-col justify-between">
+                  <div class="flex items-center gap-1.5 text-[#78716c] mb-1">
+                    <span class="material-symbols-outlined text-[16px] text-[#a54310]">playlist_add_check</span>
+                    <span class="font-label text-[11px] uppercase tracking-wide">Próximo Test</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-headline font-bold text-sm text-[#12131b]">En cola</span>
+                    <span class="px-1.5 py-0.5 rounded bg-[#fdf3ee] border border-[#f5d5c6] text-[#a54310] font-label text-[10px] font-bold">3
+                      react.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkbox Interactivo con Palomita Visible -->
+            <label class="flex items-start gap-3 select-none cursor-pointer group mb-7" for="revoke-all">
+              <div class="relative flex items-center justify-center mt-0.5 shrink-0">
+                <input checked="" class="peer sr-only" id="revoke-all" type="checkbox" />
+                <div
+                  class="w-5 h-5 bg-[#ffffff] border-2 border-[#ded8cf] group-hover:border-[#a54310]/60 peer-checked:bg-[#a54310] peer-checked:border-[#a54310] peer-focus-visible:ring-2 peer-focus-visible:ring-[#a54310]/30 peer-checked:[&>span]:scale-100 peer-checked:[&>span]:opacity-100 rounded-md transition-all duration-150 flex items-center justify-center shadow-xs">
+                  <span
+                    class="material-symbols-outlined text-white text-[15px] leading-none scale-50 opacity-0 transition-all duration-150 font-bold select-none">check</span>
+                </div>
+              </div>
+              <span class="font-body text-xs sm:text-sm text-[#292524] group-hover:text-[#12131b] leading-relaxed">
+                Cerrar sesión en todos los dispositivos conectados simultáneamente
+              </span>
+            </label>
+
+            <!-- Botones de Acción Principales -->
+            <div class="flex flex-col-reverse sm:flex-row items-center gap-3 mb-6">
+              <a class="w-full sm:w-1/2 py-3 px-4 rounded-xl font-label text-xs sm:text-sm font-semibold tracking-wider text-[#12131b] bg-[#f8f6f2] hover:bg-[#f0ebe3] border border-[#e8e3dc] transition-all text-center"
+                href="dashboard_analitica.html">
+                CONTINUAR ESTUDIANDO
+              </a>
+              <button class="w-full sm:w-1/2 py-3 px-4 rounded-xl font-label text-xs sm:text-sm font-semibold tracking-wider text-white bg-[#a54310] hover:bg-[#87340b] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center group"
+                id="btn-confirm-logout" type="button">
+                <span>CERRAR SESIÓN SEGURA</span>
+                <span
+                  class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">logout</span>
+              </button>
+            </div>
+
+            <!-- Pie Criptográfico y Certificación de Persistencia -->
+            <div class="pt-4 border-t border-[#ece7e0] flex items-center justify-center gap-2 text-center">
+              <span class="material-symbols-outlined text-[15px] text-[#78716c]">verified_user</span>
+              <span class="font-label text-[11px] text-[#78716c] tracking-wide">
+                Nodo seguro: <span class="font-mono text-[#57534e]">0x8F-ALEXANDRIA</span> • Sello criptográfico SHA-3
+                de persistencia mnémica
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-[#ffffff] border-t border-[#e8e3dc] py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-1 text-center md:text-left">
+        <span class="font-display text-sm tracking-wide text-[#a54310]">WORQUIZ</span>
+        <p class="font-body text-xs text-[#64667a]">Plataforma de alta concentración y maestría cognitiva.</p>
+      </div>
+      <div class="flex items-center gap-6 font-label text-xs text-[#64667a]">
+        <span class="hover:text-[#12131b] cursor-pointer">Privacidad Académica</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Métricas de Rendimiento</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Soporte Tutorial</span>
+      </div>
+      <div class="font-label text-xs text-[#64667a]">© 2026 WORQUIZ. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    function cancelLogout() {
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else {
+        window.location.href = 'dashboard_analitica.html';
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        cancelLogout();
+      }
+    });
+
+    document.getElementById('btn-confirm-logout')?.addEventListener('click', function () {
+      const btn = this;
+      const revokeAll = document.getElementById('revoke-all')?.checked ?? true;
+
+      btn.disabled = true;
+      btn.classList.add('opacity-85', 'pointer-events-none');
+      btn.innerHTML = `
+        <span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+        <span>${revokeAll ? 'REVOCANDO TOKENS...' : 'SINCRONIZANDO NODO...'}</span>
+      `;
+
+      try {
+        localStorage.setItem('worquiz_session_closed', JSON.stringify({
+          closedAt: new Date().toISOString(),
+          revokeAllDevices: revokeAll
+        }));
+      } catch (err) {
+        // Continuar redirección si localStorage no está disponible
+      }
+
+      setTimeout(() => {
+        window.location.href = 'acceso_registro_gestion_sesion.html';
+      }, 900);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,508 +1,820 @@
 <!DOCTYPE html>
+<html class="light" lang="es">
 
-<html class="light" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WORQUIZ</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {
-  surface: "#fbf9f5",
-  "surface-card": "#ffffff",
-  "surface-container": "#f8f6f2",
-  "surface-container-low": "#ffffff",
-  "surface-container-lowest": "#ffffff",
-  "surface-container-high": "#f0ebe3",
-  "surface-container-highest": "#e8e2d8",
-  background: "#fbf9f5",
-  "on-surface": "#12131b",
-  "on-surface-variant": "#64667a",
-  outline: "#8a857e",
-  "outline-variant": "#e8e3dc",
-  "border-subtle": "#e8e3dc",
-  primary: "#a54310",
-  "primary-container": "#a54310",
-  "on-primary": "#ffffff",
-  "on-primary-container": "#ffffff",
-  tertiary: "#964f19",
-  "tertiary-container": "#faede6",
-  "on-tertiary-container": "#311300",
-  secondary: "#555770",
-  "secondary-container": "#e8e3dc",
-  error: "#ba1a1a",
-  "error-container": "#ffdad6",
-  "on-error-container": "#410002"
-}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {}, fontFamily: {headline: ["Climate Crisis"], display: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"]}, fontSize: {}}}}</script></head><body class="bg-[#fbf9f5] font-body text-[#12131b] antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(18,19,27,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex items-center gap-2 group text-decoration-none" data-path="dashboard-analitica" href="#"><span class="font-headline text-lg tracking-wider text-[#a54310]">WORQUIZ</span><span class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#964f19] font-bold tracking-wider">Edu</span></a><nav class="hidden xl:flex items-center gap-1 font-label text-sm"><a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="dashboard-analitica" href="#">Dashboard &amp; Analítica</a><a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="tareas-de-enfoque" href="#">Tareas de Enfoque</a><a aria-current="page" class="px-3.5 py-2 rounded-lg bg-[#a54310] text-[#ffffff] font-semibold shadow-sm transition-all" data-path="cuestionarios-de-refuerzo" href="#">Cuestionarios de Refuerzo</a><a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="ajustes-de-estudio" href="#">Ajustes de Estudio</a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ffffff] border border-[#e8e3dc] shadow-sm"><span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span><span class="font-label text-xs tracking-wide text-[#64667a]">Sesión Activa</span></div><div class="w-8 h-8 rounded-full bg-[#faede6] border border-[#e8e3dc] flex items-center justify-center text-[#a54310] font-bold"><span class="material-symbols-outlined text-[18px]">person</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#ffffff] border border-[#e8e3dc] text-[#12131b] hover:bg-[#f0ebe3] hover:text-[#a54310] transition-all shadow-sm" data-path="inicio-de-sesion" href="#" title="Cerrar sesión"><span class="material-symbols-outlined text-[16px] text-[#64667a]">logout</span><span class="hidden md:inline font-semibold">Cerrar sesión</span></a></div></div></header><main class="w-full pt-20 bg-[#fbf9f5]"><div class="flex flex-col w-full">
-<div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 space-y-10">
-<!-- Top Neural State Banner (Telemetry Alert) -->
-<div class="relative overflow-hidden rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-5 md:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-<div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#a54310] to-[#c85a17]"></div>
-<div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#a54310]/5 blur-3xl pointer-events-none"></div>
-<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pl-2">
-<div class="flex items-start md:items-center gap-4">
-<div class="w-12 h-12 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center shrink-0 text-[#a54310]">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">neurology</span>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#a54310] animate-ping"></span>
-<span class="font-label text-xs uppercase tracking-widest text-[#a54310] font-bold">Ventana Sináptica Óptima</span>
-</div>
-<p class="font-body text-base text-[#12131b] mt-0.5">
-              Pausa completada hace <span class="font-bold text-[#a54310]">8 minutos</span> • Ondas Alfa detectadas en rango propicio para evocación espontánea.
-            </p>
-<p class="font-label text-xs text-[#64667a]">
-              Recomendación metacognitiva: reactivar el circuito antes de alcanzar el minuto 15 para bloquear la curva del olvido.
-            </p>
-</div>
-</div>
-<div class="flex items-center gap-4 shrink-0 self-end md:self-center">
-<div class="text-right hidden sm:block">
-<span class="block font-label text-[11px] uppercase tracking-wider text-[#64667a]">Límite Dorado</span>
-<span class="font-headline text-lg text-[#a54310] tracking-tight">06:42 min</span>
-</div>
-<div class="w-11 h-11 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] flex items-center justify-center text-[#a54310]">
-<span class="material-symbols-outlined text-xl">timer</span>
-</div>
-</div>
-</div>
-<!-- Micro Progress Bar -->
-<div class="mt-4 w-full h-1.5 bg-[#e8e2d8] rounded-full overflow-hidden">
-<div class="h-full bg-gradient-to-r from-[#a54310] to-[#c85a17] rounded-full transition-all duration-500" style="width: 53%;"></div>
-</div>
-</div>
-<!-- Page Header & Metadata -->
-<div class="flex flex-col gap-4">
-<div class="flex flex-wrap items-center gap-3">
-<span class="font-label text-xs uppercase px-3 py-1 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-semibold tracking-wider">
-          RF-M04-03 • CONTROL METACOGNITIVO
-        </span>
-<span class="font-label text-xs uppercase px-3 py-1 rounded bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] font-medium tracking-wider">
-          Reconexión Sináptica Post-Pausa
-        </span>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
-<div class="lg:col-span-8">
-<h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-[#12131b] tracking-tight leading-tight">
-            Selección de Cuestionario de Refuerzo
-          </h1>
-<p class="font-body text-base sm:text-lg text-[#494a5a] mt-4 leading-relaxed max-w-3xl">
-            Reactiva la memoria declarativa y procedimental a largo plazo tras tu pausa activa. Elige un reactivo adaptativo calibrado rigurosamente según el lapso de reposo y la fatiga sináptica registrada en tu última sesión de estudio.
-          </p>
-</div>
-<div class="lg:col-span-4 flex lg:justify-end">
-<div class="p-4 rounded-xl bg-[#ffffff] border border-[#e8e3dc] shadow-sm flex items-center gap-4">
-<div class="w-10 h-10 rounded-full bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310]">
-<span class="material-symbols-outlined text-xl">psychology_alt</span>
-</div>
-<div>
-<span class="block font-label text-[11px] uppercase tracking-wider text-[#64667a]">Protocolo Activo</span>
-<span class="font-label text-sm font-semibold text-[#12131b]">Ebbinghaus Adaptive V3</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- AI Priority Hero Card (Urgent Reconnection) -->
-<div class="relative rounded-2xl bg-[#ffffff] border border-[#e8e3dc] border-l-4 border-l-[#a54310] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-<div class="absolute inset-0 bg-gradient-to-r from-[#faede6]/30 via-transparent to-transparent pointer-events-none"></div>
-<div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 p-6 sm:p-8 lg:p-10">
-<!-- Visual & Data Spotlight -->
-<div class="xl:col-span-8 flex flex-col justify-between space-y-6">
-<div class="space-y-4">
-<div class="flex flex-wrap items-center gap-2">
-<span class="px-2.5 py-1 rounded bg-[#a54310] text-[#ffffff] font-label text-[11px] font-bold uppercase tracking-wider">
-                Reconexión Inmediata Requerida
-              </span>
-<span class="px-2.5 py-1 rounded bg-[#ffdad6] text-[#ba1a1a] border border-[#ffb4ab] font-label text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span> Prioridad Máxima
-              </span>
-<span class="font-label text-xs text-[#64667a] tracking-wide">
-                Neurobiología Celular • Sesión #42
-              </span>
-</div>
-<h2 class="font-headline text-2xl sm:text-3xl text-[#a54310] tracking-wide leading-tight">
-              Potenciales de Acción y Canales Iónicos
-            </h2>
-<p class="font-body text-base text-[#494a5a] max-w-2xl leading-relaxed">
-              Diseñado para interceptar la caída exponencial de la retención sináptica en tu intervalo actual. Pone a prueba la cinética de las compuertas de sodio y voltaje dependientes repasadas hace 35 minutos.
-            </p>
-</div>
-<!-- Micro Metacognitive Metrics Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-<div class="p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Volumen</span>
-<div class="flex items-baseline gap-1 mt-1">
-<span class="font-headline text-xl text-[#12131b]">5</span>
-<span class="font-label text-xs text-[#64667a]">reactivos adaptativos</span>
-</div>
-</div>
-<div class="p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Tiempo Estimado</span>
-<div class="flex items-baseline gap-1 mt-1">
-<span class="font-headline text-xl text-[#12131b]">~4</span>
-<span class="font-label text-xs text-[#64667a]">minutos de flujo</span>
-</div>
-</div>
-<div class="col-span-2 sm:col-span-1 p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Meta Retención</span>
-<div class="flex items-baseline gap-1 mt-1">
-<span class="font-headline text-xl text-[#a54310]">92%</span>
-<span class="font-label text-xs text-[#64667a]">consolidación</span>
-</div>
-</div>
-</div>
-<!-- CTA Controls -->
-<div class="flex flex-wrap items-center gap-4 pt-2">
-<button class="px-6 py-3.5 rounded-xl bg-[#a54310] hover:bg-[#8d3609] text-white font-label text-sm font-bold tracking-wide flex items-center gap-3 shadow-md hover:shadow-lg active:scale-95 transition-all">
-<span>Comenzar Cuestionario Ahora</span>
-<span class="material-symbols-outlined text-lg">arrow_forward</span>
-</button>
-<button class="px-5 py-3.5 rounded-xl bg-[#ffffff] border border-[#e8e3dc] text-[#12131b] hover:bg-[#f0ebe3] hover:text-[#a54310] font-label text-sm font-semibold tracking-wide transition-all flex items-center gap-2 shadow-sm">
-<span class="material-symbols-outlined text-lg text-[#a54310]">info</span>
-<span>Ver detalles pedagógicos</span>
-</button>
-</div>
-</div>
-<!-- Inline Neural Curve Visual -->
-<div class="xl:col-span-4 flex flex-col justify-between rounded-xl bg-[#f8f6f2] border border-[#e8e3dc] p-6 space-y-4">
-<div class="flex items-center justify-between">
-<span class="font-label text-xs font-semibold uppercase tracking-wider text-[#12131b]">Curva de Olvido Prevista</span>
-<span class="font-label text-[11px] px-2 py-0.5 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-semibold">Intervención T+8m</span>
-</div>
-<!-- Inline Curve SVG Visualization -->
-<div class="w-full flex items-center justify-center py-2">
-<svg aria-label="Curva de Retención" class="w-full h-28 overflow-visible" viewbox="0 0 240 120">
-<!-- Grid lines -->
-<line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0" x2="240" y1="20" y2="20"></line>
-<line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0" x2="240" y1="60" y2="60"></line>
-<line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0" x2="240" y1="100" y2="100"></line>
-<!-- Without Reinforcement Path (Fading rapidly) -->
-<path class="text-[#8a857e]" d="M 10 20 Q 70 85 230 110" fill="none" stroke="currentColor" stroke-dasharray="4,4" stroke-width="2"></path>
-<!-- With Targeted Reinforcement Path (Stays High) -->
-<path class="text-[#a54310]" d="M 10 20 Q 60 40 70 20 Q 140 25 230 35" fill="none" stroke="currentColor" stroke-width="3"></path>
-<!-- Synaptic Ping Marker -->
-<circle class="animate-pulse" cx="70" cy="20" fill="#a54310" r="5"></circle>
-<text fill="#a54310" font-family="Chivo" font-size="9" font-weight="bold" x="78" y="16">AHORA</text>
-</svg>
-</div>
-<div class="space-y-1.5 pt-2">
-<div class="flex justify-between items-center text-xs font-label">
-<span class="text-[#64667a]">Retención sin respuesta</span>
-<span class="text-[#ba1a1a] font-semibold">34% a las 4h</span>
-</div>
-<div class="flex justify-between items-center text-xs font-label">
-<span class="text-[#64667a]">Retención con WORQUIZ</span>
-<span class="text-[#a54310] font-bold">92% estable (48h)</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Search & Filter Controls Matrix -->
-<div class="space-y-4">
-<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-<!-- Search Field -->
-<div class="relative flex-1">
-<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#8a857e] text-xl pointer-events-none">search</span>
-<input class="w-full pl-12 pr-4 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-sm placeholder:text-[#8a857e] focus:outline-none focus:border-[#a54310] shadow-sm transition-all" placeholder="Buscar por módulo, temática neuronal o descriptor metacognitivo..." type="text"/>
-</div>
-<!-- Filter Dropdowns -->
-<div class="flex flex-wrap items-center gap-3">
-<!-- Subject Filter -->
-<div class="relative">
-<select class="appearance-none pl-4 pr-10 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-xs uppercase tracking-wider font-semibold cursor-pointer focus:outline-none focus:border-[#a54310] hover:bg-[#f8f6f2] shadow-sm transition-all">
-<option value="">Asignatura: Todas</option>
-<option value="neuro">Neurobiología</option>
-<option value="calc">Cálculo II</option>
-<option value="ia">IA Teórica</option>
-<option value="hum">Humanidades</option>
-<option value="comp">Sistemas Distribuidos</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#8a857e] text-base pointer-events-none">expand_more</span>
-</div>
-<!-- Cognitive Load Filter -->
-<div class="relative">
-<select class="appearance-none pl-4 pr-10 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-xs uppercase tracking-wider font-semibold cursor-pointer focus:outline-none focus:border-[#a54310] hover:bg-[#f8f6f2] shadow-sm transition-all">
-<option value="">Demanda: Todas</option>
-<option value="alta">Alta Demanda</option>
-<option value="media">Media Demanda</option>
-<option value="baja">Baja Demanda</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#8a857e] text-base pointer-events-none">expand_more</span>
-</div>
-</div>
-</div>
-<!-- Segment Tabs -->
-<div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-<button class="px-4 py-2 rounded-lg bg-[#a54310] text-[#ffffff] font-label text-xs font-bold whitespace-nowrap shadow-sm">
-          Todos los Cuestionarios (6)
-        </button>
-<button class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-[#a54310]"></span>
-<span>Pendientes Post-Pausa (2)</span>
-</button>
-<button class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all shadow-sm">
-          Refuerzo Espaciado (2)
-        </button>
-<button class="px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all shadow-sm">
-          Completados Recientes (2)
-        </button>
-</div>
-</div>
-<!-- Main Workspace: Cards Grid & Cognitive Telemetry Sidebar -->
-<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-<!-- Interactive Cards Grid (8 cols on XL) -->
-<div class="xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- Card 1: Cálculo II -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group">
-<div class="space-y-4">
-<div class="flex items-center justify-between">
-<span class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-bold">
-                Cálculo II
-              </span>
-<span class="font-label text-[11px] text-[#64667a] flex items-center gap-1 font-medium">
-<span class="material-symbols-outlined text-sm text-[#a54310]">schedule</span>
-                Repaso 24h
-              </span>
-</div>
-<div class="space-y-2">
-<h3 class="font-headline text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
-                Ecuaciones Diferenciales y Modelos de 2º Orden
-              </h3>
-<p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
-                Consolidación de osciladores armónicos amortiguados, transformada de Laplace y resolución analítica.
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>WORQUIZ — Selección de Cuestionario de Refuerzo</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main> :first-child {
+        margin-top: 0 !important;
+      }
+
+      main> :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Eliminar flecha nativa en todos los navegadores para evitar choques con íconos */
+    select.no-native-arrow {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#fbf9f5",
+            "surface-card": "#ffffff",
+            "surface-container": "#f8f6f2",
+            "surface-container-low": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#f0ebe3",
+            "surface-container-highest": "#e8e2d8",
+            background: "#fbf9f5",
+            "on-surface": "#12131b",
+            "on-surface-variant": "#64667a",
+            outline: "#8a857e",
+            "outline-variant": "#e8e3dc",
+            "border-subtle": "#e8e3dc",
+            primary: "#a54310",
+            "primary-container": "#a54310",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#ffffff",
+            tertiary: "#964f19",
+            "tertiary-container": "#faede6",
+            "on-tertiary-container": "#311300",
+            secondary: "#555770",
+            "secondary-container": "#e8e3dc",
+            error: "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#410002"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            display: ["Climate Crisis", "sans-serif"],
+            body: ["Vollkorn", "serif"],
+            label: ["Chivo", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-[#fbf9f5] font-body text-[#12131b] antialiased min-h-screen flex flex-col justify-between">
+  <header
+    class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(18,19,27,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-2 shrink-0" href="dashboard_analitica.html">
+          <span class="font-display text-lg tracking-wider text-[#a54310]">WORQUIZ</span>
+          <span
+            class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-bold tracking-wider">Edu</span>
+        </a>
+        <nav class="hidden xl:flex items-center gap-1 font-label text-sm whitespace-nowrap">
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="dashboard_analitica.html">Dashboard &amp; Analítica</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="tareas_de_enfoque.html">Tareas de Enfoque</a>
+          <a aria-current="page"
+            class="px-3.5 py-2 rounded-lg bg-[#a54310] text-[#ffffff] font-semibold shadow-sm transition-all"
+            href="seleccion_cuestionario_refuerzo.html">Cuestionarios de Refuerzo</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all"
+            href="ajuste_de_estudio.html">Ajustes de Estudio</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+        <div
+          class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f8f6f2] border border-[#e8e3dc]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-label text-xs tracking-wide text-[#64667a] font-semibold">Sesión Activa</span>
+        </div>
+        <div
+          class="w-9 h-9 rounded-full bg-[#faede6] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
+          <span class="material-symbols-outlined text-[19px]">person</span>
+        </div>
+        <a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#f8f6f2] border border-[#e8e3dc] text-[#64667a] hover:bg-[#f0ebe3] hover:text-[#a54310] transition-all"
+          href="acceso_registro_gestion_sesion.html" title="Cerrar sesión">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden md:inline font-semibold">Cerrar sesión</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-[#fbf9f5] flex-grow">
+    <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 space-y-10">
+      <!-- Banner Superior de Ventana Sináptica -->
+      <div
+        class="relative overflow-hidden rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-5 md:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#a54310] to-[#c85a17]"></div>
+        <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#a54310]/5 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pl-2">
+          <div class="flex items-start md:items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center shrink-0 text-[#a54310]">
+              <span class="material-symbols-outlined text-2xl"
+                style="font-variation-settings: 'FILL' 1;">neurology</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#a54310] animate-ping"></span>
+                <span class="font-label text-xs uppercase tracking-widest text-[#a54310] font-bold">Ventana Sináptica
+                  Óptima</span>
+              </div>
+              <p class="font-body text-base text-[#12131b] mt-0.5">
+                Pausa completada hace <span class="font-bold text-[#a54310]">8 minutos</span> • Rango óptimo para
+                evocación activa inmediata.
               </p>
-</div>
-<div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estructura</span>
-<span class="font-semibold text-[#12131b]">6 preguntas analíticas</span>
-</div>
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Dificultad</span>
-<span class="font-semibold text-[#a54310]">Nivel 4 (Avanzada)</span>
-</div>
-</div>
-</div>
-<div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
-<div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
-<span class="material-symbols-outlined text-base">military_tech</span>
-<span>+120 XP Maestría</span>
-</div>
-<button class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm">
-<span>Iniciar Refuerzo</span>
-<span class="material-symbols-outlined text-sm">play_arrow</span>
-</button>
-</div>
-</div>
-<!-- Card 2: IA Teórica -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group">
-<div class="space-y-4">
-<div class="flex items-center justify-between">
-<span class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-bold">
-                IA Teórica
-              </span>
-<span class="font-label text-[11px] text-[#a54310] flex items-center gap-1 font-semibold">
-<span class="material-symbols-outlined text-sm">bolt</span>
-                Programado
-              </span>
-</div>
-<div class="space-y-2">
-<h3 class="font-headline text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
-                Arquitectura de Redes Neuronales &amp; Convolución
-              </h3>
-<p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
-                Backpropagation tensorial, campos receptivos y regularización adaptativa contra el desvanecimiento de gradiente.
+              <p class="font-label text-xs text-[#64667a]">
+                Recomendación metacognitiva: reactivar el circuito antes de alcanzar el minuto 15 para frenar la curva
+                del olvido.
               </p>
-</div>
-<div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estructura</span>
-<span class="font-semibold text-[#12131b]">4 preguntas concept.</span>
-</div>
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Tiempo Est.</span>
-<span class="font-semibold text-[#12131b]">~3 min</span>
-</div>
-</div>
-</div>
-<div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
-<div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
-<span class="material-symbols-outlined text-base">military_tech</span>
-<span>+95 XP Maestría</span>
-</div>
-<button class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm">
-<span>Iniciar Refuerzo</span>
-<span class="material-symbols-outlined text-sm">play_arrow</span>
-</button>
-</div>
-</div>
-<!-- Card 3: Humanidades -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group">
-<div class="space-y-4">
-<div class="flex items-center justify-between">
-<span class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#64667a] font-bold">
-                Humanidades
-              </span>
-<span class="font-label text-[11px] text-[#64667a] flex items-center gap-1 font-medium">
-<span class="material-symbols-outlined text-sm">event_repeat</span>
-                Semanal
-              </span>
-</div>
-<div class="space-y-2">
-<h3 class="font-headline text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
-                Filosofía Analítica y Epistemología Crítica
-              </h3>
-<p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
-                Verificacionismo lingüístico, problemas de justificación epistémica y el trilema de Münchhausen.
-              </p>
-</div>
-<div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Enfoque</span>
-<span class="font-semibold text-[#12131b]">5 reactivos socráticos</span>
-</div>
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Demanda</span>
-<span class="font-semibold text-[#12131b]">Media (Nivel 2)</span>
-</div>
-</div>
-</div>
-<div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
-<div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
-<span class="material-symbols-outlined text-base">military_tech</span>
-<span>+80 XP Maestría</span>
-</div>
-<button class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm">
-<span>Iniciar Refuerzo</span>
-<span class="material-symbols-outlined text-sm">play_arrow</span>
-</button>
-</div>
-</div>
-<!-- Card 4: Computación (Consolidated) -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group">
-<div class="space-y-4">
-<div class="flex items-center justify-between">
-<span class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#64667a] font-bold">
-                Computación
-              </span>
-<span class="font-label text-[11px] text-[#a54310] flex items-center gap-1 font-semibold">
-<span class="material-symbols-outlined text-sm">verified</span>
-                Consolidado 96%
-              </span>
-</div>
-<div class="space-y-2">
-<h3 class="font-headline text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
-                Sistemas Distribuidos y Tolerancia a Fallos en Rust
-              </h3>
-<p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
-                Consenso Raft, ordenamiento parcial de Lamport y aislamiento de concurrencia mediante el borrow checker.
-              </p>
-</div>
-<div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estado</span>
-<span class="font-semibold text-[#a54310]">Retención Alta</span>
-</div>
-<div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
-<span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Última Puntuación</span>
-<span class="font-semibold text-[#12131b]">5 / 5 Correctas</span>
-</div>
-</div>
-</div>
-<div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
-<span class="font-label text-xs text-[#64667a] italic">Recalibración voluntaria</span>
-<button class="px-4 py-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] hover:bg-[#f0ebe3] text-[#12131b] font-label text-xs font-semibold tracking-wide transition-all shadow-sm">
-              Reevaluar Dominio
-            </button>
-</div>
-</div>
-</div>
-<!-- Metacognitive Telemetry Panel (Sidebar on XL) -->
-<aside class="xl:col-span-4 space-y-6">
-<!-- Retention Projection Card -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-5 shadow-sm">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310] shrink-0">
-<span class="material-symbols-outlined text-2xl">monitoring</span>
-</div>
-<div>
-<h4 class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">
-                Telemetría de Retención
-              </h4>
-<span class="font-body text-xs text-[#64667a]">Proyección comparativa a 24 horas</span>
-</div>
-</div>
-<!-- Circular Metric / Bar Visual -->
-<div class="p-4 rounded-xl bg-[#f8f6f2] border border-[#e8e3dc] space-y-4">
-<div>
-<div class="flex justify-between items-center text-xs font-label mb-1.5">
-<span class="text-[#12131b] font-semibold">Con Refuerzo Sináptico Activo</span>
-<span class="text-[#a54310] font-bold">89%</span>
-</div>
-<div class="w-full h-2 bg-[#e8e2d8] rounded-full overflow-hidden">
-<div class="h-full bg-gradient-to-r from-[#c85a17] to-[#a54310] rounded-full" style="width: 89%;"></div>
-</div>
-</div>
-<div>
-<div class="flex justify-between items-center text-xs font-label mb-1.5">
-<span class="text-[#64667a]">Sin Refuerzo (Decaimiento Natural)</span>
-<span class="text-[#ba1a1a] font-semibold">42%</span>
-</div>
-<div class="w-full h-2 bg-[#e8e2d8] rounded-full overflow-hidden">
-<div class="h-full bg-[#ba1a1a] rounded-full opacity-60" style="width: 42%;"></div>
-</div>
-</div>
-<p class="font-body text-[13px] text-[#494a5a] leading-relaxed pt-1">
-              Completar al menos un cuestionario dentro de los primeros 15 minutos post-pausa incrementa la estabilidad de la huella mnémica en un <strong class="text-[#12131b]">+112%</strong>.
-            </p>
-</div>
-</div>
-<!-- Streak & Reactivation Habit Card -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-4 shadow-sm">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310] shrink-0">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
-</div>
-<div>
-<h4 class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">
-                Racha Metacognitiva
-              </h4>
-<span class="font-body text-xs text-[#64667a]">Umbral Dorado de Consolidación</span>
-</div>
-</div>
-<div class="flex items-baseline gap-2">
-<span class="font-headline text-4xl text-[#a54310]">7</span>
-<span class="font-label text-sm text-[#12131b] font-semibold">días consecutivos</span>
-</div>
-<p class="font-body text-sm text-[#494a5a] leading-relaxed">
-            Has reactivado tus vías sinápticas dentro de la ventana dorada tras cada pausa Pomodoro sin interrupción durante la última semana.
-          </p>
-<!-- Day Badges -->
-<div class="grid grid-cols-7 gap-1 pt-2">
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">L</div>
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">M</div>
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">X</div>
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">J</div>
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">V</div>
-<div class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">S</div>
-<div class="py-2 text-center rounded bg-[#a54310] text-[#ffffff] font-label text-[11px] font-bold shadow-sm">D</div>
-</div>
-</div>
-<!-- Evocation Latency Telemetry -->
-<div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-3 shadow-sm">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#a54310] text-xl">speed</span>
-<span class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">Velocidad de Evocación</span>
-</div>
-<span class="font-label text-xs font-bold text-[#a54310] bg-[#faede6] border border-[#f3d3c2] px-2 py-0.5 rounded">Óptimo</span>
-</div>
-<div class="flex items-baseline gap-2">
-<span class="font-headline text-2xl text-[#12131b]">3.8s</span>
-<span class="font-label text-xs text-[#64667a]">latencia media por reactivo</span>
-</div>
-<div class="p-3 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] font-body text-xs text-[#494a5a] leading-relaxed">
-            Un tiempo de resolución inferior a 4.5 segundos indica consolidación directa por encima del umbral de reconocimiento pasivo.
+            </div>
           </div>
-</div>
-</aside>
-</div>
-</div>
-</div></main><footer class="w-full bg-[#ffffff] border-t border-[#e8e3dc] mt-24 py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col gap-1 text-center md:text-left"><span class="font-headline text-sm tracking-wide text-[#a54310]">WORQUIZ</span><p class="font-body text-xs text-[#64667a]">Plataforma de alta concentración y maestría cognitiva.</p></div><div class="flex items-center gap-6 font-label text-xs text-[#64667a]"><span class="hover:text-[#12131b] cursor-pointer">Privacidad Académica</span><span class="hover:text-[#12131b] cursor-pointer">Métricas de Rendimiento</span><span class="hover:text-[#12131b] cursor-pointer">Soporte Tutorial</span></div><div class="font-label text-xs text-[#64667a]">© 2025 WORQUIZ. Todos los derechos reservados.</div></div></footer></body></html>
+          <div class="flex items-center gap-4 shrink-0 self-end md:self-center">
+            <div class="text-right hidden sm:block">
+              <span class="block font-label text-[11px] uppercase tracking-wider text-[#64667a]">Límite Dorado</span>
+              <span class="font-headline font-bold text-lg text-[#a54310] tracking-tight" id="synapticCountdown">06:42 min</span>
+            </div>
+            <div
+              class="w-11 h-11 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] flex items-center justify-center text-[#a54310]">
+              <span class="material-symbols-outlined text-xl">timer</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 w-full h-1.5 bg-[#e8e2d8] rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-[#a54310] to-[#c85a17] rounded-full transition-all duration-500"
+            id="synapticBar" style="width: 53%;"></div>
+        </div>
+      </div>
+
+      <!-- Cabecera de Página -->
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            class="font-label text-xs uppercase px-3 py-1 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-semibold tracking-wider">
+            RF-M04-03 • Control Metacognitivo
+          </span>
+          <span
+            class="font-label text-xs uppercase px-3 py-1 rounded bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] font-medium tracking-wider">
+            Reconexión Sináptica Post-Pausa
+          </span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline">
+          <div class="lg:col-span-8">
+            <h1 class="font-headline font-bold text-3xl sm:text-4xl lg:text-5xl text-[#12131b] tracking-tight leading-tight">
+              Selección de Cuestionario de Refuerzo
+            </h1>
+            <p class="font-body text-base sm:text-lg text-[#494a5a] mt-4 leading-relaxed max-w-3xl">
+              Reactiva tu memoria a largo plazo tras la pausa activa. Elige un cuestionario calibrado según el tiempo de
+              descanso y la carga cognitiva registrada en tu última sesión de estudio.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <div class="p-4 rounded-xl bg-[#ffffff] border border-[#e8e3dc] shadow-sm flex items-center gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310]">
+                <span class="material-symbols-outlined text-xl">psychology_alt</span>
+              </div>
+              <div>
+                <span class="block font-label text-[11px] uppercase tracking-wider text-[#64667a]">Protocolo
+                  Activo</span>
+                <span class="font-label text-sm font-semibold text-[#12131b]">Ebbinghaus Adaptive V3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Principal Destacada -->
+      <div
+        class="relative rounded-2xl bg-[#ffffff] border border-[#e8e3dc] border-l-4 border-l-[#a54310] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-[#faede6]/30 via-transparent to-transparent pointer-events-none">
+        </div>
+        <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 p-6 sm:p-8 lg:p-10">
+          <div class="xl:col-span-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="px-2.5 py-1 rounded bg-[#a54310] text-[#ffffff] font-label text-[11px] font-bold uppercase tracking-wider">
+                  Reconexión Inmediata Requerida
+                </span>
+                <span
+                  class="px-2.5 py-1 rounded bg-[#ffdad6] text-[#ba1a1a] border border-[#ffb4ab] font-label text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#ba1a1a]"></span> Prioridad Máxima
+                </span>
+                <span class="font-label text-xs text-[#64667a] tracking-wide">
+                  Estructuras Discretas • Sesión #42
+                </span>
+              </div>
+              <h2 class="font-headline font-bold text-2xl sm:text-3xl text-[#a54310] tracking-tight leading-tight">
+                Teoría de Grafos, Árboles y Conectividad
+              </h2>
+              <p class="font-body text-base text-[#494a5a] max-w-2xl leading-relaxed">
+                Diseñado para interceptar la caída exponencial de la retención en tu intervalo actual. Pone a prueba las
+                propiedades de grafos conexos y acíclicos repasadas hace 20 minutos.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                <span
+                  class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Volumen</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-headline font-bold text-xl text-[#12131b]">5</span>
+                  <span class="font-label text-xs text-[#64667a]">reactivos adaptativos</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                <span class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Tiempo
+                  Estimado</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-headline font-bold text-xl text-[#12131b]">~4</span>
+                  <span class="font-label text-xs text-[#64667a]">minutos de flujo</span>
+                </div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 p-3.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                <span class="font-label text-xs uppercase tracking-wider text-[#64667a] block font-semibold">Meta
+                  Retención</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-headline font-bold text-xl text-[#a54310]">92%</span>
+                  <span class="font-label text-xs text-[#64667a]">consolidación</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a class="px-6 py-3.5 rounded-xl bg-[#a54310] hover:bg-[#8d3609] text-white font-label text-sm font-bold tracking-wide flex items-center gap-3 shadow-md hover:shadow-lg active:scale-95 transition-all"
+                href="cuestionario_de_refuerzo.html">
+                <span>Comenzar Cuestionario Ahora</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </a>
+              <button
+                class="px-5 py-3.5 rounded-xl bg-[#ffffff] border border-[#e8e3dc] text-[#12131b] hover:bg-[#f0ebe3] hover:text-[#a54310] font-label text-sm font-semibold tracking-wide transition-all flex items-center gap-2 shadow-sm"
+                onclick="togglePedagogicalDetails()" type="button">
+                <span class="material-symbols-outlined text-lg text-[#a54310]">info</span>
+                <span>Ver detalles pedagógicos</span>
+              </button>
+            </div>
+
+            <div class="hidden p-4 rounded-xl bg-[#f8f6f2] border border-[#e8e3dc] text-xs font-body text-[#494a5a] leading-relaxed"
+              id="pedagogical-details">
+              <strong class="font-label text-[#a54310] uppercase block mb-1">Criterio de Spaced Repetition:</strong>
+              Este cuestionario aplica recuperación activa inmediata tras la pausa para fortalecer las conexiones
+              mnémicas antes de que comience el decaimiento exponencial.
+            </div>
+          </div>
+
+          <!-- Gráfica SVG Curva del Olvido -->
+          <div
+            class="xl:col-span-4 flex flex-col justify-between rounded-xl bg-[#f8f6f2] border border-[#e8e3dc] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-xs font-semibold uppercase tracking-wider text-[#12131b]">Curva de Olvido
+                Prevista</span>
+              <span
+                class="font-label text-[11px] px-2 py-0.5 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-semibold">Intervención
+                T+8m</span>
+            </div>
+            <div class="w-full flex items-center justify-center py-2">
+              <svg aria-label="Curva de Retención" class="w-full h-28 overflow-visible" viewBox="0 0 240 120">
+                <line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0"
+                  x2="240" y1="20" y2="20"></line>
+                <line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0"
+                  x2="240" y1="60" y2="60"></line>
+                <line class="text-[#e8e3dc]" stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" x1="0"
+                  x2="240" y1="100" y2="100"></line>
+                <path class="text-[#8a857e]" d="M 10 20 Q 70 85 230 110" fill="none" stroke="currentColor"
+                  stroke-dasharray="4,4" stroke-width="2"></path>
+                <path class="text-[#a54310]" d="M 10 20 Q 60 40 70 20 Q 140 25 230 35" fill="none"
+                  stroke="currentColor" stroke-width="3"></path>
+                <circle class="animate-pulse" cx="70" cy="20" fill="#a54310" r="5"></circle>
+                <text fill="#a54310" font-family="Chivo" font-size="9" font-weight="bold" x="78" y="16">AHORA</text>
+              </svg>
+            </div>
+            <div class="space-y-1.5 pt-2">
+              <div class="flex justify-between items-center text-xs font-label">
+                <span class="text-[#64667a]">Retención sin respuesta</span>
+                <span class="text-[#ba1a1a] font-semibold">34% a las 4h</span>
+              </div>
+              <div class="flex justify-between items-center text-xs font-label">
+                <span class="text-[#64667a]">Retención con WORQUIZ</span>
+                <span class="text-[#a54310] font-bold">92% estable (48h)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Búsqueda, Filtros y Pestañas -->
+      <div class="space-y-4">
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <div class="relative flex-1 flex items-center">
+            <span
+              class="material-symbols-outlined absolute left-4 text-[#8a857e] text-xl pointer-events-none">search</span>
+            <input
+              class="w-full pl-12 pr-4 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-sm placeholder:text-[#8a857e] focus:outline-none focus:border-[#a54310] shadow-sm transition-all"
+              id="quiz-search" oninput="applyFilters()"
+              placeholder="Buscar por módulo, temática o descriptor metacognitivo..." type="text" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex items-center min-w-[210px]">
+              <select
+                class="no-native-arrow w-full pl-4 pr-10 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-xs uppercase tracking-wider font-semibold cursor-pointer focus:outline-none focus:border-[#a54310] hover:bg-[#f8f6f2] shadow-sm transition-all truncate"
+                id="filter-subject" onchange="applyFilters()">
+                <option value="all">Asignatura: Todas</option>
+                <option value="calc">Cálculo II</option>
+                <option value="ia">IA Teórica</option>
+                <option value="hum">Humanidades</option>
+                <option value="comp">Computación</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-3 text-[#8a857e] text-lg pointer-events-none">expand_more</span>
+            </div>
+            <div class="relative flex items-center min-w-[200px]">
+              <select
+                class="no-native-arrow w-full pl-4 pr-10 py-3 rounded-xl bg-[#ffffff] text-[#12131b] border border-[#e8e3dc] font-label text-xs uppercase tracking-wider font-semibold cursor-pointer focus:outline-none focus:border-[#a54310] hover:bg-[#f8f6f2] shadow-sm transition-all truncate"
+                id="filter-load" onchange="applyFilters()">
+                <option value="all">Demanda: Todas</option>
+                <option value="alta">Alta Demanda</option>
+                <option value="media">Media Demanda</option>
+              </select>
+              <span
+                class="material-symbols-outlined absolute right-3 text-[#8a857e] text-lg pointer-events-none">expand_more</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-2" id="segment-tabs">
+          <button
+            class="seg-tab px-4 py-2 rounded-lg bg-[#a54310] text-[#ffffff] font-label text-xs font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5"
+            onclick="selectSegment(this, 'all')" type="button">
+            Todos los Cuestionarios (4)
+          </button>
+          <button
+            class="seg-tab px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm"
+            onclick="selectSegment(this, 'pending')" type="button">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#a54310]"></span>
+            <span>Pendientes Post-Pausa (2)</span>
+          </button>
+          <button
+            class="seg-tab px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm"
+            onclick="selectSegment(this, 'spaced')" type="button">
+            Refuerzo Espaciado (1)
+          </button>
+          <button
+            class="seg-tab px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm"
+            onclick="selectSegment(this, 'done')" type="button">
+            Completados Recientes (1)
+          </button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Cuestionarios + Barra Lateral de Telemetría -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div class="xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6" id="quizzes-grid">
+          <!-- Tarjeta 1: Cálculo II -->
+          <div
+            class="quiz-card rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group"
+            data-load="alta" data-segment="pending" data-subject="calc">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-bold">
+                  Cálculo II
+                </span>
+                <span class="font-label text-[11px] text-[#64667a] flex items-center gap-1 font-medium">
+                  <span class="material-symbols-outlined text-sm text-[#a54310]">schedule</span>
+                  Repaso 24h
+                </span>
+              </div>
+              <div class="space-y-2">
+                <h3
+                  class="font-headline font-bold text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
+                  Ecuaciones Diferenciales y Modelos de 2º Orden
+                </h3>
+                <p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
+                  Consolidación de osciladores armónicos amortiguados, transformada de Laplace y resolución analítica.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estructura</span>
+                  <span class="font-semibold text-[#12131b]">6 preguntas analíticas</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Dificultad</span>
+                  <span class="font-semibold text-[#a54310]">Nivel 4 (Avanzada)</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
+              <div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
+                <span class="material-symbols-outlined text-base">military_tech</span>
+                <span>+120 XP Maestría</span>
+              </div>
+              <a class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm"
+                href="cuestionario_de_refuerzo.html">
+                <span>Iniciar Refuerzo</span>
+                <span class="material-symbols-outlined text-sm">play_arrow</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: IA Teórica -->
+          <div
+            class="quiz-card rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group"
+            data-load="alta" data-segment="pending" data-subject="ia">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-bold">
+                  IA Teórica
+                </span>
+                <span class="font-label text-[11px] text-[#a54310] flex items-center gap-1 font-semibold">
+                  <span class="material-symbols-outlined text-sm">bolt</span>
+                  Programado
+                </span>
+              </div>
+              <div class="space-y-2">
+                <h3
+                  class="font-headline font-bold text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
+                  Arquitectura de Redes Neuronales &amp; Convolución
+                </h3>
+                <p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
+                  Backpropagation tensorial, campos receptivos y regularización adaptativa contra el desvanecimiento
+                  de gradiente.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estructura</span>
+                  <span class="font-semibold text-[#12131b]">4 preguntas concept.</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Tiempo Est.</span>
+                  <span class="font-semibold text-[#12131b]">~3 min</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
+              <div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
+                <span class="material-symbols-outlined text-base">military_tech</span>
+                <span>+95 XP Maestría</span>
+              </div>
+              <a class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm"
+                href="cuestionario_de_refuerzo.html">
+                <span>Iniciar Refuerzo</span>
+                <span class="material-symbols-outlined text-sm">play_arrow</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Humanidades -->
+          <div
+            class="quiz-card rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group"
+            data-load="media" data-segment="spaced" data-subject="hum">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#64667a] font-bold">
+                  Humanidades
+                </span>
+                <span class="font-label text-[11px] text-[#64667a] flex items-center gap-1 font-medium">
+                  <span class="material-symbols-outlined text-sm">event_repeat</span>
+                  Semanal
+                </span>
+              </div>
+              <div class="space-y-2">
+                <h3
+                  class="font-headline font-bold text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
+                  Filosofía Analítica y Epistemología Crítica
+                </h3>
+                <p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
+                  Verificacionismo lingüístico, problemas de justificación epistémica y el trilema de Münchhausen.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Enfoque</span>
+                  <span class="font-semibold text-[#12131b]">5 reactivos socráticos</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Demanda</span>
+                  <span class="font-semibold text-[#12131b]">Media (Nivel 2)</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
+              <div class="flex items-center gap-1.5 font-label text-xs font-bold text-[#a54310]">
+                <span class="material-symbols-outlined text-base">military_tech</span>
+                <span>+80 XP Maestría</span>
+              </div>
+              <a class="px-4 py-2.5 rounded-lg bg-[#ffffff] border border-[#e8e3dc] hover:bg-[#a54310] hover:text-[#ffffff] text-[#12131b] font-label text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 shadow-sm"
+                href="cuestionario_de_refuerzo.html">
+                <span>Iniciar Refuerzo</span>
+                <span class="material-symbols-outlined text-sm">play_arrow</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: Computación -->
+          <div
+            class="quiz-card rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 flex flex-col justify-between hover:border-[#a54310]/50 hover:shadow-md transition-all group"
+            data-load="alta" data-segment="done" data-subject="comp">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-label text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#64667a] font-bold">
+                  Computación
+                </span>
+                <span class="font-label text-[11px] text-[#a54310] flex items-center gap-1 font-semibold">
+                  <span class="material-symbols-outlined text-sm">verified</span>
+                  Consolidado 96%
+                </span>
+              </div>
+              <div class="space-y-2">
+                <h3
+                  class="font-headline font-bold text-lg text-[#12131b] group-hover:text-[#a54310] transition-colors leading-tight">
+                  Sistemas Distribuidos y Tolerancia a Fallos
+                </h3>
+                <p class="font-body text-sm text-[#494a5a] line-clamp-2 leading-relaxed">
+                  Consenso Raft, ordenamiento parcial de Lamport y aislamiento de concurrencia en entornos distribuidos.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-label text-[#64667a]">
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Estado</span>
+                  <span class="font-semibold text-[#a54310]">Retención Alta</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc]">
+                  <span class="block text-[10px] uppercase text-[#8a857e] font-semibold">Última Puntuación</span>
+                  <span class="font-semibold text-[#12131b]">5 / 5 Correctas</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 mt-4 flex items-center justify-between border-t border-[#f0ebe3]">
+              <span class="font-label text-xs text-[#64667a] italic">Recalibración voluntaria</span>
+              <a class="px-4 py-2.5 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] hover:bg-[#f0ebe3] text-[#12131b] font-label text-xs font-semibold tracking-wide transition-all shadow-sm"
+                href="cuestionario_de_refuerzo.html">
+                Reevaluar Dominio
+              </a>
+            </div>
+          </div>
+
+          <!-- Estado vacío al filtrar sin coincidencias -->
+          <div class="hidden md:col-span-2 rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-10 text-center space-y-3"
+            id="empty-quizzes-state">
+            <span class="material-symbols-outlined text-3xl text-[#8a857e]">search_off</span>
+            <p class="font-headline font-bold text-base text-[#12131b]">No hay cuestionarios con esos filtros</p>
+            <p class="font-body text-xs text-[#64667a]">Prueba limpiando la búsqueda o cambiando la asignatura y demanda.</p>
+            <button
+              class="px-4 py-2 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] hover:border-[#a54310] text-xs font-label font-semibold text-[#a54310] transition-colors"
+              onclick="resetQuizFilters()" type="button">
+              Restablecer filtros
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra Lateral de Telemetría -->
+        <aside class="xl:col-span-4 space-y-6">
+          <div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-5 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310] shrink-0">
+                <span class="material-symbols-outlined text-2xl">monitoring</span>
+              </div>
+              <div>
+                <h4 class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">
+                  Telemetría de Retención
+                </h4>
+                <span class="font-body text-xs text-[#64667a]">Proyección comparativa a 24 horas</span>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8f6f2] border border-[#e8e3dc] space-y-4">
+              <div>
+                <div class="flex justify-between items-center text-xs font-label mb-1.5">
+                  <span class="text-[#12131b] font-semibold">Con Refuerzo Sináptico Activo</span>
+                  <span class="text-[#a54310] font-bold">89%</span>
+                </div>
+                <div class="w-full h-2 bg-[#e8e2d8] rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-[#c85a17] to-[#a54310] rounded-full" style="width: 89%;">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center text-xs font-label mb-1.5">
+                  <span class="text-[#64667a]">Sin Refuerzo (Decaimiento Natural)</span>
+                  <span class="text-[#ba1a1a] font-semibold">42%</span>
+                </div>
+                <div class="w-full h-2 bg-[#e8e2d8] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#ba1a1a] rounded-full opacity-60" style="width: 42%;"></div>
+                </div>
+              </div>
+              <p class="font-body text-[13px] text-[#494a5a] leading-relaxed pt-1">
+                Completar al menos un cuestionario dentro de los primeros 15 minutos post-pausa incrementa la estabilidad
+                de la huella mnémica en un <strong class="text-[#12131b]">+112%</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-4 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-lg bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310] shrink-0">
+                <span class="material-symbols-outlined text-2xl"
+                  style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+              </div>
+              <div>
+                <h4 class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">
+                  Racha Metacognitiva
+                </h4>
+                <span class="font-body text-xs text-[#64667a]">Umbral Dorado de Consolidación</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-4xl text-[#a54310]">7</span>
+              <span class="font-label text-sm text-[#12131b] font-semibold">días consecutivos</span>
+            </div>
+            <p class="font-body text-sm text-[#494a5a] leading-relaxed">
+              Has reactivado tus temas dentro de la ventana dorada tras cada pausa Pomodoro sin interrupción durante la
+              última semana.
+            </p>
+            <div class="grid grid-cols-7 gap-1 pt-2">
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                L</div>
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                M</div>
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                X</div>
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                J</div>
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                V</div>
+              <div
+                class="py-2 text-center rounded bg-[#f8f6f2] border border-[#e8e3dc] text-[#a54310] font-label text-[11px] font-bold">
+                S</div>
+              <div
+                class="py-2 text-center rounded bg-[#a54310] text-[#ffffff] font-label text-[11px] font-bold shadow-sm">
+                D</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#ffffff] border border-[#e8e3dc] p-6 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#a54310] text-xl">speed</span>
+                <span class="font-label text-xs uppercase tracking-wider font-bold text-[#12131b]">Velocidad de
+                  Evocación</span>
+              </div>
+              <span
+                class="font-label text-xs font-bold text-[#a54310] bg-[#faede6] border border-[#f3d3c2] px-2 py-0.5 rounded">Óptimo</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-2xl text-[#12131b]">3.8s</span>
+              <span class="font-label text-xs text-[#64667a]">latencia media por reactivo</span>
+            </div>
+            <div
+              class="p-3 rounded-lg bg-[#f8f6f2] border border-[#e8e3dc] font-body text-xs text-[#494a5a] leading-relaxed">
+              Un tiempo de resolución inferior a 4.5 segundos indica consolidación directa por encima del reconocimiento
+              pasivo.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-[#ffffff] border-t border-[#e8e3dc] mt-24 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-1 text-center md:text-left">
+        <span class="font-display text-sm tracking-wide text-[#a54310]">WORQUIZ</span>
+        <p class="font-body text-xs text-[#64667a]">Plataforma de alta concentración y maestría cognitiva.</p>
+      </div>
+      <div class="flex items-center gap-6 font-label text-xs text-[#64667a]">
+        <span class="hover:text-[#12131b] cursor-pointer">Privacidad Académica</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Métricas de Rendimiento</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Soporte Tutorial</span>
+      </div>
+      <div class="font-label text-xs text-[#64667a]">© 2026 WORQUIZ. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    let currentSegment = 'all';
+
+    function togglePedagogicalDetails() {
+      document.getElementById('pedagogical-details').classList.toggle('hidden');
+    }
+
+    function selectSegment(btn, seg) {
+      currentSegment = seg;
+      document.querySelectorAll('.seg-tab').forEach(t => {
+        t.className = 'seg-tab px-4 py-2 rounded-lg bg-[#ffffff] border border-[#e8e3dc] text-[#64667a] hover:text-[#12131b] hover:bg-[#f0ebe3] font-label text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 shadow-sm';
+      });
+      btn.className = 'seg-tab px-4 py-2 rounded-lg bg-[#a54310] text-[#ffffff] font-label text-xs font-bold whitespace-nowrap shadow-sm flex items-center gap-1.5';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('quiz-search').value.toLowerCase().trim();
+      const subject = document.getElementById('filter-subject').value;
+      const load = document.getElementById('filter-load').value;
+      let visibleCount = 0;
+
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        const matchesSubj = subject === 'all' || card.getAttribute('data-subject') === subject;
+        const matchesLoad = load === 'all' || card.getAttribute('data-load') === load;
+        const matchesSeg = currentSegment === 'all' || card.getAttribute('data-segment') === currentSegment;
+        const isVisible = matchesQuery && matchesSubj && matchesLoad && matchesSeg;
+
+        card.classList.toggle('hidden', !isVisible);
+        if (isVisible) visibleCount++;
+      });
+
+      const emptyState = document.getElementById('empty-quizzes-state');
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    function resetQuizFilters() {
+      document.getElementById('quiz-search').value = '';
+      document.getElementById('filter-subject').value = 'all';
+      document.getElementById('filter-load').value = 'all';
+      const firstTab = document.querySelector('.seg-tab');
+      if (firstTab) {
+        selectSegment(firstTab, 'all');
+      } else {
+        currentSegment = 'all';
+        applyFilters();
+      }
+    }
+
+    // Temporizador vivo en el banner de Ventana Sináptica Óptima (06:42 min)
+    let synapticSeconds = 6 * 60 + 42;
+    const totalWindowSeconds = 15 * 60;
+    setInterval(() => {
+      if (synapticSeconds <= 0) return;
+      synapticSeconds--;
+      const m = Math.floor(synapticSeconds / 60);
+      const s = synapticSeconds % 60;
+      const label = document.getElementById('synapticCountdown');
+      if (label) {
+        label.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} min`;
+      }
+      const bar = document.getElementById('synapticBar');
+      if (bar) {
+        const elapsedRatio = Math.min(100, Math.round(((totalWindowSeconds - synapticSeconds) / totalWindowSeconds) * 100));
+        bar.style.width = `${elapsedRatio}%`;
+      }
+    }, 1000);
+  </script>
+</body>
+
+</html>

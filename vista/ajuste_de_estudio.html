@@ -1,441 +1,687 @@
 <!DOCTYPE html>
+<html class="light" lang="es">
 
-<html class="light" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WORQUIZ</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode: "class", theme: {extend: {colors: {"on-tertiary-fixed": "#311300", "surface-tint": "#a54310", "surface-variant": "#f4efe9", secondary: "#555770", "outline-variant": "#e8e3dc", "inverse-on-surface": "#fbf9f5", "primary-fixed": "#ffdbcd", "on-tertiary": "#ffffff", "on-secondary-container": "#20212e", "surface-container-low": "#ffffff", "on-error": "#ffffff", tertiary: "#c85a17", "on-background": "#12131b", surface: "#fbf9f5", "inverse-surface": "#12131b", outline: "#a58b81", "tertiary-fixed": "#ffdbc7", primary: "#a54310", background: "#fbf9f5", "error-container": "#ffdad6", "on-primary": "#ffffff", "surface-dim": "#f2eee7", "surface-bright": "#ffffff", "on-error-container": "#93000a", "primary-container": "#a54310", "surface-container-lowest": "#ffffff", "surface-container-high": "#f0ebe3", "tertiary-fixed-dim": "#ffb688", "on-primary-container": "#ffffff", "on-primary-fixed": "#360f00", error: "#ba1a1a", "primary-fixed-dim": "#ffb597", "on-secondary": "#ffffff", "on-tertiary-container": "#360f00", "on-tertiary-fixed-variant": "#733500", "surface-container-highest": "#e8e2d8", "secondary-container": "#e8e5ef", "on-surface-variant": "#555770", "secondary-fixed": "#e4e2e2", "on-primary-fixed-variant": "#7d2d00", "on-secondary-fixed": "#1b1b1c", "surface-container": "#f8f6f2", "inverse-primary": "#ffb597", "secondary-fixed-dim": "#c8c6c6", "on-secondary-fixed-variant": "#474747", "on-surface": "#12131b", "tertiary-container": "#fbe3d2"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {}, fontFamily: {headline: ["Climate Crisis"], display: ["Climate Crisis"], body: ["Vollkorn"], label: ["Chivo"]}, fontSize: {}}}}</script></head><body class="bg-[#fbf9f5] font-body text-[#12131b] antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#fbf9f5]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-8"><a class="flex items-center gap-2 group text-decoration-none" data-path="dashboard-analitica" href="#"><span class="font-headline text-lg tracking-wider text-[#a54310]">WORQUIZ</span><span class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#f0ebe3] text-[#a54310] font-semibold tracking-wider">Edu</span></a><nav class="hidden xl:flex items-center gap-1 font-label text-sm"><a class="px-3.5 py-2 rounded-lg text-[#555770] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="dashboard-analitica" href="#">Dashboard &amp; Analítica</a><a class="px-3.5 py-2 rounded-lg text-[#555770] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="tareas-de-enfoque" href="#">Tareas de Enfoque</a><a class="px-3.5 py-2 rounded-lg text-[#555770] hover:text-[#12131b] hover:bg-[#f0ebe3] transition-all" data-path="cuestionarios-de-refuerzo" href="#">Cuestionarios de Refuerzo</a><a aria-current="page" class="px-3.5 py-2 transition-all bg-[#a54310] text-white font-semibold rounded-lg shadow-sm" data-path="ajustes-de-estudio" href="#">Ajustes de Estudio</a></nav></div><div class="flex items-center gap-4"><div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#e8e3dc] shadow-sm"><span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span><span class="font-label text-xs tracking-wide text-[#555770]">Sesión Activa</span></div><div class="w-8 h-8 rounded-full bg-[#f0ebe3] border border-[#e8e3dc] flex items-center justify-center text-[#a54310]"><span class="material-symbols-outlined text-[18px]">person</span></div><a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-white border border-[#e8e3dc] text-[#12131b] hover:bg-[#f0ebe3] hover:text-[#a54310] transition-all shadow-sm" data-path="inicio-de-sesion" href="#" title="Cerrar sesión"><span class="material-symbols-outlined text-[16px] text-[#555770]">logout</span><span class="hidden md:inline font-semibold">Cerrar sesión</span></a></div></div></header><main class="w-full pt-20 bg-[#fbf9f5]"><div class="flex flex-col w-full">
-<!-- Subtle decorative ambient orbs -->
-<div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 overflow-hidden">
-<div class="absolute -top-32 right-12 w-96 h-96 rounded-full bg-[#a54310]/5 blur-3xl pointer-events-none"></div>
-<div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-[#ffb688]/15 blur-3xl pointer-events-none"></div>
-<!-- Editorial Header & Archival Badge -->
-<div class="flex flex-col gap-3 mb-10">
-<div class="flex items-center gap-3">
-<span class="px-2.5 py-1 rounded bg-[#f3ece4] text-[#a54310] border border-[#e6dcce] font-label text-xs uppercase tracking-widest font-semibold">RF-M03-04</span>
-<span class="w-1.5 h-1.5 rounded-full bg-[#cfc5b8]"></span>
-<span class="font-label text-xs tracking-wider text-[#64667a] uppercase font-semibold">Motor Cognitivo Adaptativo</span>
-</div>
-<h1 class="font-headline text-2xl sm:text-3xl lg:text-4xl text-[#12131b] leading-tight tracking-tight">
-        Configuración de Nivel de Detalle y Profundidad del Aprendizaje
-      </h1>
-<p class="font-body text-base sm:text-lg text-[#4b4d5e] max-w-3xl leading-relaxed">
-        Calibra con precisión microscópica la densidad heurística generada por la IA: desde síntesis axiomáticas ejecutivas hasta deconstrucciones teóricas y deductivas de grado académico.
-      </p>
-</div>
-<!-- Main Workspace Bento Layout -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<!-- Left Column: Cognitive Depth Slider & Calibration (7 Cols) -->
-<div class="lg:col-span-7 flex flex-col gap-6">
-<!-- Interactive Step Slider Card -->
-<div class="bg-white rounded-xl p-6 sm:p-8 flex flex-col gap-8 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[#a54310] text-2xl">tune</span>
-<span class="font-label text-sm uppercase tracking-wider text-[#12131b] font-bold">Escala de Granularidad Cognitiva</span>
-</div>
-<span class="px-3 py-1 rounded-full bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-label text-xs font-semibold tracking-wide" id="badge-level-name">
-              Nivel 3 · Aplicado &amp; Práctico
-            </span>
-</div>
-<!-- Stepper Visual Indicator -->
-<div class="relative pt-4 pb-2">
-<input class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-[#e8e2d8] accent-[#a54310] focus:outline-none transition-all" id="depth-slider" max="5" min="1" step="1" type="range" value="3"/>
-<!-- Ticks and Labels -->
-<div class="flex justify-between items-center mt-4">
-<button class="group flex flex-col items-center text-center w-14 focus:outline-none" onclick="setLevel(1)" type="button">
-<span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot" data-step="1"></span>
-<span class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">I. Esencial</span>
-</button>
-<button class="group flex flex-col items-center text-center w-14 focus:outline-none" onclick="setLevel(2)" type="button">
-<span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot" data-step="2"></span>
-<span class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">II. Conceptual</span>
-</button>
-<button class="group flex flex-col items-center text-center w-14 focus:outline-none" onclick="setLevel(3)" type="button">
-<span class="w-3 h-3 rounded-full bg-[#a54310] level-dot shadow-sm" data-step="3"></span>
-<span class="font-label text-[11px] mt-2 text-[#a54310] font-bold transition-colors">III. Aplicado</span>
-</button>
-<button class="group flex flex-col items-center text-center w-14 focus:outline-none" onclick="setLevel(4)" type="button">
-<span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot" data-step="4"></span>
-<span class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">IV. Analítico</span>
-</button>
-<button class="group flex flex-col items-center text-center w-14 focus:outline-none" onclick="setLevel(5)" type="button">
-<span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot" data-step="5"></span>
-<span class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">V. Experto</span>
-</button>
-</div>
-</div>
-<!-- Description Box of Current Level -->
-<div class="bg-[#faf8f5] border border-[#e8e3dc] p-5 rounded-lg flex flex-col gap-2 transition-all duration-300" id="level-description-box">
-<div class="flex items-center gap-2">
-<span class="font-label text-xs uppercase tracking-wider text-[#a54310] font-bold" id="level-title-text">NIVEL 3: APLICADO &amp; PRÁCTICO</span>
-</div>
-<p class="font-body text-sm text-[#12131b] leading-relaxed" id="level-desc-text">
-              Equilibra la teoría con ejemplos tangibles, casos de estudio contextualizados y resolución metodológica paso a paso de problemas representativos.
-            </p>
-<div class="grid grid-cols-3 gap-2 mt-2 pt-3 bg-white border border-[#ece7df] p-2.5 rounded-lg shadow-sm">
-<div class="flex flex-col">
-<span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Densidad Léxica</span>
-<span class="font-label text-xs font-bold text-[#a54310]" id="stat-lexical">Media-Alta (65%)</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Complejidad Test</span>
-<span class="font-label text-xs font-bold text-[#a54310]" id="stat-complexity">Moderada (7/10)</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Tiempo Lectura</span>
-<span class="font-label text-xs font-bold text-[#a54310]" id="stat-time">~4.5 min/módulo</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Additional Control Toggles Card -->
-<div class="bg-white rounded-xl p-6 sm:p-8 flex flex-col gap-6 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-<div class="flex items-center gap-2 pb-1 border-b border-[#f0ebe3]">
-<span class="material-symbols-outlined text-[#a54310] text-xl">psychology</span>
-<span class="font-label text-xs uppercase tracking-wider text-[#64667a] font-bold">Parámetros de Adaptación Automática</span>
-</div>
-<!-- Setting: Dynamic AI Adaptation -->
-<div class="flex items-start justify-between gap-4 p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc] transition-all">
-<div class="flex flex-col gap-1">
-<span class="font-label text-sm font-bold text-[#12131b] flex items-center gap-2">
-                Modulación Cognitiva Dinámica (IA)
-                <span class="px-2 py-0.5 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] text-[10px] font-bold">Auto-Nivel</span>
-</span>
-<p class="font-body text-xs text-[#555770] leading-relaxed">
-                Permite a la IA ascender o descender de nivel temporalmente si detecta fatiga cognitiva o una tasa de aciertos superior al 88% en los cuestionarios.
-              </p>
-</div>
-<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
-<input checked="" class="sr-only peer" id="toggle-dynamic-ai" type="checkbox"/>
-<div class="w-11 h-6 bg-[#d6cfc5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#a54310]"></div>
-</label>
-</div>
-<!-- Setting: Quiz Frequency Control -->
-<div class="flex flex-col gap-3 p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc]">
-<div class="flex flex-col gap-0.5">
-<span class="font-label text-sm font-bold text-[#12131b]">Frecuencia de Cuestionarios de Refuerzo</span>
-<span class="font-body text-xs text-[#555770]">Intervalo para desplegar micro-evaluaciones diagnósticas intercaladas.</span>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
-<label class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
-<input checked="" class="accent-[#a54310]" name="freq-quiz" type="radio" value="return"/>
-<span class="text-[#12131b] font-medium">Al retomar sesión</span>
-</label>
-<label class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
-<input class="accent-[#a54310]" name="freq-quiz" type="radio" value="30m"/>
-<span class="text-[#12131b] font-medium">Cada 30 minutos</span>
-</label>
-<label class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
-<input class="accent-[#a54310]" name="freq-quiz" type="radio" value="custom"/>
-<span class="text-[#12131b] font-medium">Personalizado (IA)</span>
-</label>
-</div>
-</div>
-<!-- Mini Sparkline Heuristic Radar -->
-<div class="flex items-center justify-between p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc]">
-<div class="flex flex-col gap-1">
-<span class="font-label text-xs uppercase tracking-wider text-[#64667a] font-semibold">Proyección de Carga Cognitiva</span>
-<span class="font-body text-xs text-[#12131b]">Índice estimado: <strong class="text-[#a54310] font-label font-bold" id="workload-index">48.2 pts / sesión</strong></span>
-</div>
-<!-- Inline SVG bar / Sparkline chart under 2KB -->
-<svg class="w-32 h-10 text-[#a54310]" fill="none" viewbox="0 0 128 40">
-<path d="M 4,32 Q 24,28 40,24 T 80,18 T 124,12" fill="none" id="sparkline-path" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
-<circle class="fill-[#a54310]" cx="124" cy="12" id="sparkline-dot" r="3.5"></circle>
-</svg>
-</div>
-</div>
-</div>
-<!-- Right Column: Live Preview Panel & Editorial Excerpt (5 Cols) -->
-<div class="lg:col-span-5 flex flex-col gap-6">
-<!-- Live Preview Terminal Card -->
-<div class="bg-white rounded-xl p-6 sm:p-7 flex flex-col gap-5 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden">
-<!-- Live Preview Banner Header -->
-<div class="flex items-center justify-between pb-3 border-b border-[#f0ebe3]">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span>
-<span class="font-label text-xs uppercase tracking-wider text-[#12131b] font-bold">Live Preview · Explicación Sintetizada</span>
-</div>
-<span class="font-label text-[11px] text-[#a54310] bg-[#faede6] border border-[#f3d3c2] px-2.5 py-0.5 rounded font-semibold">Tópico: Entropía Termodinámica</span>
-</div>
-<!-- Simulated Content Block -->
-<div class="bg-[#faf8f5] border border-[#e8e3dc] rounded-lg p-5 flex flex-col gap-4 min-h-[380px] justify-between transition-all duration-300">
-<div class="flex flex-col gap-3">
-<div class="flex items-center justify-between">
-<span class="font-label text-[11px] text-[#64667a] font-bold uppercase tracking-wider" id="preview-badge">
-                  Nivel 3 · Vista Previa Operativa
-                </span>
-<span class="material-symbols-outlined text-[#a58b81] text-sm">visibility</span>
-</div>
-<!-- Dynamic Headline inside Preview -->
-<h2 class="font-body font-semibold text-lg text-[#a54310] tracking-normal" id="preview-title">
-                Transferencia Energética y Disipación Práctica
-              </h2>
-<!-- Dynamic Excerpt Content -->
-<div class="font-body text-sm text-[#12131b] leading-relaxed space-y-3" id="preview-content">
-<p>
-                  Consideremos un motor térmico estándar. La entropía cuantifica cuánta de esa energía calórica se dispersa inevitablemente sin generar trabajo mecánico efectivo.
-                </p>
-<div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] flex flex-col gap-1.5 shadow-sm">
-<span class="text-[#a54310] font-bold tracking-wide">Ejemplo de Laboratorio:</span>
-<span class="text-[#4b4d5e]">Si se expande un gas ideal a temperatura constante, el cambio entrópico se computa como ΔS = nR ln(V₂/V₁).</span>
-</div>
-</div>
-</div>
-<!-- Quiz Card Preview according to level -->
-<div class="bg-white border border-[#e8e3dc] p-3.5 rounded-lg flex flex-col gap-2 mt-4 shadow-sm" id="preview-quiz-card">
-<div class="flex items-center justify-between">
-<span class="font-label text-[10px] uppercase tracking-wider text-[#a54310] font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">quiz</span> Muestra de Evaluación
-                </span>
-<span class="font-label text-[10px] text-[#64667a] font-semibold" id="preview-quiz-diff">Dificultad: Intermedia</span>
-</div>
-<p class="font-body text-xs text-[#12131b]" id="preview-quiz-question">
-                "¿Por qué un ciclo de Carnot no puede alcanzar el 100% de eficiencia térmica aún en condiciones ideales?"
-              </p>
-</div>
-</div>
-<!-- Metadata Tag Row -->
-<div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-label text-[#64667a]">
-<span class="flex items-center gap-1.5 font-medium">
-<span class="material-symbols-outlined text-[15px] text-[#a54310]">model_training</span>
-              Motor LLaMA 3.3 Cognition Tuning
-            </span>
-<span class="text-[#a58b81] font-semibold">Latencia ~140ms</span>
-</div>
-</div>
-<!-- Curated Scholarly Note Card with Image Thumbnail -->
-<div class="bg-white rounded-xl p-5 flex items-center gap-4 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-<div class="w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-[#faf8f5] border border-[#e8e3dc]">
-<img class="w-full h-full object-cover" data-alt="Monochromatic macro photography of antique parchment manuscript beside vintage copper mathematical measuring instruments, deep ambient chiaroscuro lighting, warm terracotta and charcoal palette, scholarly archival atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMf9LU5yq7fiBAANLR8OHYDa728nX_K6p22qL1FFjHNWDMW7rzeXqsZHLXrysQcFxqqsBWBhagLn5qcjRGZzAf8aPw99XRRqQ6kuSuQktIWO7SP2qQnzY1O69DXlDqEjXY4K3QI4-t6qAv-iwDfzvJNF14Qiqy24jEXlJCnuo_UsgoWnliAG7sEBQ3IuCB7hMmp74nM_X6bWYbEspmCI-EUK4PSEKZrDwvyfItRm8"/>
-</div>
-<div class="flex flex-col gap-1">
-<span class="font-label text-[11px] uppercase tracking-wider text-[#a54310] font-bold">Criterio Pedagógico</span>
-<p class="font-body text-xs text-[#555770] leading-relaxed">
-              La selección de profundidad reestructura simultáneamente los mapas de memoria semántica y la jerarquía de auto-recuperación mnemotécnica.
-            </p>
-</div>
-</div>
-</div>
-</div>
-<!-- Action Sticky/Control Bar -->
-<div class="mt-10 p-5 rounded-xl bg-white border border-[#e8e3dc] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-[#a58b81] text-xl">history</span>
-<span class="font-label text-xs text-[#555770]">
-          Última sincronización con perfil pedagógico: <strong class="text-[#12131b]">Hoy, 14:32</strong>
-</span>
-</div>
-<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-<!-- Secondary Button: Reset -->
-<button class="px-4 py-2.5 rounded-lg bg-white border border-[#e8e3dc] hover:bg-[#f0ebe3] text-[#12131b] font-label text-xs font-semibold tracking-wide transition-all flex items-center gap-2 focus:outline-none shadow-sm" onclick="resetDefaults()" type="button">
-<span class="material-symbols-outlined text-sm text-[#555770]">restart_alt</span>
-          Restablecer valores predeterminados
-        </button>
-<!-- Primary Accent Action Button -->
-<button class="px-6 py-2.5 rounded-lg bg-[#a54310] hover:bg-[#8d370c] text-white font-label text-xs font-bold tracking-wide shadow-sm hover:shadow transition-all flex items-center gap-2 focus:outline-none" id="btn-save-prefs" onclick="savePreferences()" type="button">
-<span class="material-symbols-outlined text-sm">check_circle</span>
-          Guardar Preferencias
-        </button>
-</div>
-</div>
-<!-- Toast Notification Element -->
-<div class="fixed bottom-6 right-6 hidden transform transition-all duration-300 z-50" id="toast-notification">
-<div class="bg-white border border-[#e8e3dc] text-[#12131b] px-5 py-3.5 rounded-lg shadow-xl flex items-center gap-3 font-label text-xs">
-<span class="material-symbols-outlined text-[#a54310] text-base">task_alt</span>
-<span id="toast-text">Preferencias de granularidad guardadas correctamente.</span>
-</div>
-</div>
-</div>
-</div>
-<script>
-  // Depth level configurations data schema
-  const levelData = {
-    1: {
-      title: "NIVEL 1: ESENCIAL / RESUMEN EJECUTIVO",
-      badge: "Nivel 1 · Esencial / Ejecutivo",
-      description: "Conceptos clave, definiciones axiomáticas concisas y viñetas sin digresiones teóricas ni derivaciones accesorias.",
-      lexical: "Baja (30%)",
-      complexity: "Fundamental (3/10)",
-      time: "~1.5 min/módulo",
-      workload: "18.4 pts / sesión",
-      sparkline: "M 4,36 Q 24,35 40,34 T 80,32 T 124,30",
-      previewBadge: "Nivel 1 · Vista Previa Sintética",
-      previewTitle: "Concepto Clave: Entropía",
-      previewContent: `
-        <p><strong>Definición:</strong> La entropía (S) es la medida del desorden molecular o de la energía no disponible para realizar trabajo útil en un sistema térmico cerrado.</p>
-        <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] shadow-sm">
-          <strong>Axioma:</strong> En todo proceso espontáneo, la entropía total del universo siempre aumenta (Segunda Ley).
-        </div>
-      `,
-      quizDiff: "Dificultad: Elemental",
-      quizQuestion: "¿Qué indica un aumento continuo de la entropía en un sistema termodinámico aislado?"
-    },
-    2: {
-      title: "NIVEL 2: CONCEPTUAL ESTRUCTURADO",
-      badge: "Nivel 2 · Conceptual Estructurado",
-      description: "Mapas de conceptos, relaciones causales primarias y puntos explicativos con esquemas lógicos claros.",
-      lexical: "Media-Baja (45%)",
-      complexity: "Básica (5/10)",
-      time: "~2.8 min/módulo",
-      workload: "31.0 pts / sesión",
-      sparkline: "M 4,34 Q 24,30 40,28 T 80,26 T 124,22",
-      previewBadge: "Nivel 2 · Vista Previa Conceptual",
-      previewTitle: "Estructura y Comportamiento del Sistema",
-      previewContent: `
-        <p>La entropía actúa como una flecha temporal irreversible. A medida que la energía fluye de focos térmicos cálidos a fríos, la capacidad de extraer trabajo se degrada.</p>
-        <ul class="list-disc pl-4 space-y-1 text-xs text-[#555770] font-label">
-          <li><strong>Estado Inicial:</strong> Energía concentrada con baja entropía.</li>
-          <li><strong>Dispersión Térmica:</strong> Equilibrio térmico irreversible y degradación funcional.</li>
-        </ul>
-      `,
-      quizDiff: "Dificultad: Estructurada",
-      quizQuestion: "¿Cuál es la relación directa entre reversibilidad de un ciclo y la variación neta de entropía?"
-    },
-    3: {
-      title: "NIVEL 3: APLICADO & PRÁCTICO",
-      badge: "Nivel 3 · Aplicado & Práctico",
-      description: "Equilibra la teoría con ejemplos tangibles, casos de estudio contextualizados y resolución metodológica paso a paso de problemas representativos.",
-      lexical: "Media-Alta (65%)",
-      complexity: "Moderada (7/10)",
-      time: "~4.5 min/módulo",
-      workload: "48.2 pts / sesión",
-      sparkline: "M 4,32 Q 24,28 40,24 T 80,18 T 124,12",
-      previewBadge: "Nivel 3 · Vista Previa Operativa",
-      previewTitle: "Transferencia Energética y Disipación Práctica",
-      previewContent: `
-        <p>Consideremos un motor térmico estándar. La entropía cuantifica cuánta de esa energía calórica se dispersa inevitablemente sin generar trabajo mecánico efectivo.</p>
-        <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] flex flex-col gap-1.5 shadow-sm">
-          <span class="text-[#a54310] font-bold tracking-wide">Ejemplo de Laboratorio:</span>
-          <span class="text-[#4b4d5e]">Si se expande un gas ideal a temperatura constante, el cambio entrópico se computa como ΔS = nR ln(V₂/V₁).</span>
-        </div>
-      `,
-      quizDiff: "Dificultad: Intermedia",
-      quizQuestion: "¿Por qué un ciclo de Carnot no puede alcanzar el 100% de eficiencia térmica aún en condiciones ideales?"
-    },
-    4: {
-      title: "NIVEL 4: PROFUNDO & ANALÍTICO",
-      badge: "Nivel 4 · Profundo & Analítico",
-      description: "Análisis exhaustivo de causa-efecto, deducciones cuantitativas, demostraciones matemáticas y revisión de excepciones de contorno.",
-      lexical: "Alta (82%)",
-      complexity: "Avanzada (8.5/10)",
-      time: "~7.0 min/módulo",
-      workload: "72.8 pts / sesión",
-      sparkline: "M 4,28 Q 24,20 40,16 T 80,12 T 124,8",
-      previewBadge: "Nivel 4 · Desglose Analítico",
-      previewTitle: "Microestados y Formulación de Boltzmann",
-      previewContent: `
-        <p>Desde el punto de vista mecanocuántico y estadístico, la entropía se formaliza mediante la densidad de microestados compatibles: S = k_B · ln(Ω). Los estados macroscópicos evolucionan hacia configuraciones de máxima multiplicidad probabilística.</p>
-        <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] leading-relaxed shadow-sm">
-          <strong class="text-[#a54310]">Teorema de Clausius:</strong> ∮ (δQ / T) ≤ 0. Toda desviación de la igualdad indica disipación viscosa o irreversibilidad intrínseca inherente al gradiente finito de temperatura.
-        </div>
-      `,
-      quizDiff: "Dificultad: Avanzada / Analítica",
-      quizQuestion: "Demuestre cómo la desigualdad de Clausius prohíbe la transferencia espontánea de calor hacia un reservorio térmico de mayor potencial sin trabajo externo."
-    },
-    5: {
-      title: "NIVEL 5: EXPERTO / EXHAUSTIVO",
-      badge: "Nivel 5 · Experto / Exhaustivo",
-      description: "Literatura técnica de frontera, papers académicos referenciados, deducciones formales sin omisión y evaluaciones de alta abstracción deductiva.",
-      lexical: "Máxima (98%)",
-      complexity: "Doctoral / Experto (10/10)",
-      time: "~12.5 min/módulo",
-      workload: "96.5 pts / sesión",
-      sparkline: "M 4,22 Q 24,14 40,10 T 80,6 T 124,4",
-      previewBadge: "Nivel 5 · Exégesis Académica Exhaustiva",
-      previewTitle: "Termodinámica del No-Equilibrio y Teorema de Fluctuación",
-      previewContent: `
-        <p>Al transcender las cuasi-estáticas clásicas, recurrimos al formalismo de Onsager y la relación de fluctuación de Crooks: P(ΔS_m) / P(-ΔS_m) = exp(ΔS_m / k_B). Se evalúa la divergencia de Kullback-Leibler en el espacio de fases estocástico para sistemas fuera del equilibrio térmico.</p>
-        <p class="font-label text-xs text-[#555770] italic">
-          Ref: Prigogine, I. (1977). Self-Organization in Nonequilibrium Systems. John Wiley & Sons.
-        </p>
-      `,
-      quizDiff: "Dificultad: Rigor Técnico Pleno",
-      quizQuestion: "Bajo el teorema de producción de entropía mínima en régimen lineal de Onsager, deduzca la estabilidad asintótica de las estructuras disipativas estacionarias."
-    }
-  };
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>WORQUIZ — Ajustes de Estudio</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&amp;family=Climate+Crisis&amp;family=Vollkorn:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
 
-  const slider = document.getElementById('depth-slider');
-
-  function setLevel(lvl) {
-    slider.value = lvl;
-    updateUI(lvl);
-  }
-
-  function updateUI(lvl) {
-    const data = levelData[lvl];
-    if (!data) return;
-
-    // Badges & text
-    document.getElementById('badge-level-name').textContent = data.badge;
-    document.getElementById('level-title-text').textContent = data.title;
-    document.getElementById('level-desc-text').textContent = data.description;
-    document.getElementById('stat-lexical').textContent = data.lexical;
-    document.getElementById('stat-complexity').textContent = data.complexity;
-    document.getElementById('stat-time').textContent = data.time;
-    document.getElementById('workload-index').textContent = data.workload;
-
-    // Preview
-    document.getElementById('preview-badge').textContent = data.previewBadge;
-    document.getElementById('preview-title').textContent = data.previewTitle;
-    document.getElementById('preview-content').innerHTML = data.previewContent;
-    document.getElementById('preview-quiz-diff').textContent = data.quizDiff;
-    document.getElementById('preview-quiz-question').textContent = data.quizQuestion;
-
-    // Sparkline SVG update
-    document.getElementById('sparkline-path').setAttribute('d', data.sparkline);
-
-    // Update dots styling
-    document.querySelectorAll('.level-dot').forEach(dot => {
-      const step = parseInt(dot.getAttribute('data-step'), 10);
-      if (step === lvl) {
-        dot.className = "w-3 h-3 rounded-full bg-[#a54310] level-dot shadow-sm";
-        dot.parentElement.querySelector('span:last-child').className = "font-label text-[11px] mt-2 text-[#a54310] font-bold transition-colors";
-      } else {
-        dot.className = "w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot";
-        dot.parentElement.querySelector('span:last-child').className = "font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium";
+      html,
+      body {
+        margin: 0;
+        padding: 0;
       }
-    });
-  }
 
-  if (slider) {
-    slider.addEventListener('input', (e) => {
-      updateUI(parseInt(e.target.value, 10));
-    });
-  }
+      body {
+        overscroll-behavior: none;
+      }
 
-  function resetDefaults() {
-    setLevel(3);
-    const toggle = document.getElementById('toggle-dynamic-ai');
-    if (toggle) toggle.checked = true;
-    const radios = document.getElementsByName('freq-quiz');
-    radios.forEach(r => { if (r.value === 'return') r.checked = true; });
-    showToast('Valores restablecidos a configuración estándar (Nivel 3).');
-  }
+      main> :first-child {
+        margin-top: 0 !important;
+      }
 
-  function savePreferences() {
-    const btn = document.getElementById('btn-save-prefs');
-    const prevContent = btn.innerHTML;
-    btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">refresh</span> Guardando...`;
-    btn.disabled = true;
-    
-    setTimeout(() => {
-      btn.innerHTML = prevContent;
-      btn.disabled = false;
-      showToast('Configuraciones de profundidad y cadencia guardadas en el perfil.');
-    }, 600);
-  }
+      main> :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
 
-  function showToast(msg) {
-    const toast = document.getElementById('toast-notification');
-    const toastText = document.getElementById('toast-text');
-    toastText.textContent = msg;
-    toast.classList.remove('hidden');
-    toast.classList.add('flex');
-    
-    setTimeout(() => {
-      toast.classList.add('hidden');
-      toast.classList.remove('flex');
-    }, 3200);
-  }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#311300",
+            "surface-tint": "#a54310",
+            "surface-variant": "#f4efe9",
+            secondary: "#555770",
+            "outline-variant": "#e8e3dc",
+            "inverse-on-surface": "#fbf9f5",
+            "primary-fixed": "#ffdbcd",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#20212e",
+            "surface-container-low": "#ffffff",
+            "on-error": "#ffffff",
+            tertiary: "#c85a17",
+            "on-background": "#12131b",
+            surface: "#fbf9f5",
+            "inverse-surface": "#12131b",
+            outline: "#a58b81",
+            "tertiary-fixed": "#ffdbc7",
+            primary: "#a54310",
+            background: "#fbf9f5",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "surface-dim": "#f2eee7",
+            "surface-bright": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-container": "#a54310",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#f0ebe3",
+            "tertiary-fixed-dim": "#ffb688",
+            "on-primary-container": "#ffffff",
+            "on-primary-fixed": "#360f00",
+            error: "#ba1a1a",
+            "primary-fixed-dim": "#ffb597",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#360f00",
+            "on-tertiary-fixed-variant": "#733500",
+            "surface-container-highest": "#e8e2d8",
+            "secondary-container": "#e8e5ef",
+            "on-surface-variant": "#555770",
+            "secondary-fixed": "#e4e2e2",
+            "on-primary-fixed-variant": "#7d2d00",
+            "on-secondary-fixed": "#1b1b1c",
+            "surface-container": "#f8f6f2",
+            "inverse-primary": "#ffb597",
+            "secondary-fixed-dim": "#c8c6c6",
+            "on-secondary-fixed-variant": "#474747",
+            "on-surface": "#12131b",
+            "tertiary-container": "#fbe3d2"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Chivo", "sans-serif"],
+            display: ["Climate Crisis", "sans-serif"],
+            body: ["Vollkorn", "serif"],
+            label: ["Chivo", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
 
-  // Initialize with Level 3
-  updateUI(3);
-</script></main><footer class="w-full bg-white border-t border-[#e8e3dc] mt-24 py-12"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex flex-col gap-1 text-center md:text-left"><span class="font-headline text-sm tracking-wide text-[#a54310]">WORQUIZ</span><p class="font-body text-xs text-[#555770]">Plataforma de alta concentración y maestría cognitiva.</p></div><div class="flex items-center gap-6 font-label text-xs text-[#555770]"><span class="hover:text-[#12131b] cursor-pointer">Privacidad Académica</span><span class="hover:text-[#12131b] cursor-pointer">Métricas de Rendimiento</span><span class="hover:text-[#12131b] cursor-pointer">Soporte Tutorial</span></div><div class="font-label text-xs text-[#64667a]">© 2025 WORQUIZ. Todos los derechos reservados.</div></div></footer></body></html>
+<body class="bg-[#fbf9f5] font-body text-[#12131b] antialiased min-h-screen flex flex-col justify-between">
+  <header
+    class="fixed top-0 w-full z-50 bg-[#ffffff]/90 backdrop-blur-xl border-b border-[#e8e3dc] shadow-[0_2px_12px_rgba(30,20,10,0.03)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-2 shrink-0" href="dashboard_analitica.html">
+          <span class="font-display text-lg tracking-wider text-[#a54310]">WORQUIZ</span>
+          <span
+            class="font-label text-xs uppercase px-2 py-0.5 rounded bg-[#ffdbcd]/70 text-[#a54310] font-bold tracking-wider border border-[#a54310]/20">Edu</span>
+        </a>
+        <nav class="hidden xl:flex items-center gap-1 font-label text-sm whitespace-nowrap">
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="dashboard_analitica.html">Dashboard &amp; Analítica</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="tareas_de_enfoque.html">Tareas de Enfoque</a>
+          <a class="px-3.5 py-2 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-[#f3efe9] transition-all"
+            href="seleccion_cuestionario_refuerzo.html">Cuestionarios de Refuerzo</a>
+          <a aria-current="page"
+            class="px-3.5 py-2 rounded-lg bg-[#a54310] text-white font-semibold shadow-sm transition-all"
+            href="ajuste_de_estudio.html">Ajustes de Estudio</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f3efe9] border border-[#e2ddd5]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-label text-xs tracking-wide text-[#57534e] font-semibold">Sesión Activa</span>
+        </div>
+        <div
+          class="w-9 h-9 rounded-full bg-[#ffdbcd] border border-[#a54310]/30 flex items-center justify-center text-[#a54310]">
+          <span class="material-symbols-outlined text-[19px]">person</span>
+        </div>
+        <a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-xs tracking-wide bg-[#f3efe9] text-[#57534e] hover:bg-[#ebe5dc] hover:text-[#a54310] transition-all border border-[#e2ddd5]"
+          href="acceso_registro_gestion_sesion.html" title="Cerrar sesión">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden md:inline font-semibold">Cerrar sesión</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-[#fbf9f5] flex-grow">
+    <form action="ajuste_de_estudio.html"
+      class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 overflow-hidden" id="form-study-settings"
+      method="POST" onsubmit="event.preventDefault(); savePreferences();">
+      <div class="absolute -top-32 right-12 w-96 h-96 rounded-full bg-[#a54310]/5 blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-[#ffb688]/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Encabezado Editorial -->
+      <div class="flex flex-col gap-3 mb-10">
+        <div class="flex items-center gap-3">
+          <span
+            class="px-2.5 py-1 rounded bg-[#f3ece4] text-[#a54310] border border-[#e6dcce] font-label text-xs uppercase tracking-widest font-bold">RF-M05-02</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#cfc5b8]"></span>
+          <span class="font-label text-xs tracking-wider text-[#64667a] uppercase font-semibold">Motor Cognitivo
+            Adaptativo</span>
+        </div>
+        <h1 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-[#12131b] leading-tight tracking-tight">
+          Configuración de Nivel de Detalle y Profundidad del Aprendizaje
+        </h1>
+        <p class="font-body text-base sm:text-lg text-[#4b4d5e] max-w-3xl leading-relaxed">
+          Calibra con precisión la densidad heurística generada por la IA: desde síntesis ejecutivas hasta
+          deconstrucciones teóricas y deductivas de grado académico.
+        </p>
+      </div>
+
+      <!-- Layout Principal Bento -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna Izquierda: Slider y Parámetros (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div
+            class="bg-white rounded-xl p-6 sm:p-8 flex flex-col gap-8 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[#a54310] text-2xl">tune</span>
+                <label class="font-label text-sm uppercase tracking-wider text-[#12131b] font-bold"
+                  for="depth-slider">Escala de Granularidad Cognitiva</label>
+              </div>
+              <span
+                class="px-3 py-1 rounded-full bg-[#faede6] border border-[#f3d3c2] text-[#a54310] font-label text-xs font-semibold tracking-wide"
+                id="badge-level-name">
+                Nivel 3 · Aplicado &amp; Práctico
+              </span>
+            </div>
+
+            <!-- Control Deslizante -->
+            <div class="relative pt-4 pb-2">
+              <input
+                class="w-full h-2.5 rounded-lg appearance-none cursor-pointer bg-[#e8e2d8] accent-[#a54310] focus:outline-none transition-all"
+                id="depth-slider" max="5" min="1" name="nivel_detalle" step="1" type="range" value="3" />
+              <div class="flex justify-between items-center mt-4">
+                <button class="group flex flex-col items-center text-center w-14 focus:outline-none"
+                  onclick="setLevel(1)" type="button">
+                  <span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot"
+                    data-step="1"></span>
+                  <span
+                    class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">I.
+                    Esencial</span>
+                </button>
+                <button class="group flex flex-col items-center text-center w-14 focus:outline-none"
+                  onclick="setLevel(2)" type="button">
+                  <span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot"
+                    data-step="2"></span>
+                  <span
+                    class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">II.
+                    Conceptual</span>
+                </button>
+                <button class="group flex flex-col items-center text-center w-14 focus:outline-none"
+                  onclick="setLevel(3)" type="button">
+                  <span class="w-3 h-3 rounded-full bg-[#a54310] level-dot shadow-sm" data-step="3"></span>
+                  <span class="font-label text-[11px] mt-2 text-[#a54310] font-bold transition-colors">III.
+                    Aplicado</span>
+                </button>
+                <button class="group flex flex-col items-center text-center w-14 focus:outline-none"
+                  onclick="setLevel(4)" type="button">
+                  <span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot"
+                    data-step="4"></span>
+                  <span
+                    class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">IV.
+                    Analítico</span>
+                </button>
+                <button class="group flex flex-col items-center text-center w-14 focus:outline-none"
+                  onclick="setLevel(5)" type="button">
+                  <span class="w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot"
+                    data-step="5"></span>
+                  <span
+                    class="font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium">V.
+                    Experto</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Descripción del Nivel Seleccionado -->
+            <div
+              class="bg-[#faf8f5] border border-[#e8e3dc] p-5 rounded-lg flex flex-col gap-2 transition-all duration-300"
+              id="level-description-box">
+              <div class="flex items-center gap-2">
+                <span class="font-label text-xs uppercase tracking-wider text-[#a54310] font-bold"
+                  id="level-title-text">NIVEL 3: APLICADO &amp; PRÁCTICO</span>
+              </div>
+              <p class="font-body text-sm text-[#12131b] leading-relaxed" id="level-desc-text">
+                Equilibra la teoría con ejemplos tangibles, casos de estudio contextualizados y resolución metodológica
+                paso a paso de problemas representativos.
+              </p>
+              <div
+                class="grid grid-cols-3 gap-2 mt-2 pt-3 bg-white border border-[#ece7df] p-2.5 rounded-lg shadow-sm">
+                <div class="flex flex-col">
+                  <span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Densidad Léxica</span>
+                  <span class="font-label text-xs font-bold text-[#a54310]" id="stat-lexical">Media-Alta (65%)</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Complejidad Test</span>
+                  <span class="font-label text-xs font-bold text-[#a54310]" id="stat-complexity">Moderada (7/10)</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label text-[10px] text-[#64667a] uppercase font-semibold">Tiempo Lectura</span>
+                  <span class="font-label text-xs font-bold text-[#a54310]" id="stat-time">~4.5 min/módulo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parámetros de Adaptación Automática -->
+          <div
+            class="bg-white rounded-xl p-6 sm:p-8 flex flex-col gap-6 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+            <div class="flex items-center gap-2 pb-1 border-b border-[#f0ebe3]">
+              <span class="material-symbols-outlined text-[#a54310] text-xl">psychology</span>
+              <span class="font-label text-xs uppercase tracking-wider text-[#64667a] font-bold">Parámetros de
+                Adaptación Automática</span>
+            </div>
+
+            <!-- Modulación Dinámica -->
+            <div
+              class="flex items-start justify-between gap-4 p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc] transition-all">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-sm font-bold text-[#12131b] flex items-center gap-2">
+                  Modulación Cognitiva Dinámica (IA)
+                  <span
+                    class="px-2 py-0.5 rounded bg-[#faede6] border border-[#f3d3c2] text-[#a54310] text-[10px] font-bold">Auto-Nivel</span>
+                </span>
+                <p class="font-body text-xs text-[#555770] leading-relaxed">
+                  Permite a la IA ascender o descender de nivel temporalmente si detecta fatiga cognitiva o una tasa de
+                  aciertos superior al 88% en los cuestionarios.
+                </p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+                <input checked class="sr-only peer" id="toggle-dynamic-ai" name="modulacion_dinamica" type="checkbox"
+                  value="1" />
+                <div
+                  class="w-11 h-6 bg-[#d6cfc5] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#a54310]">
+                </div>
+              </label>
+            </div>
+
+            <!-- Frecuencia de Cuestionarios -->
+            <div class="flex flex-col gap-3 p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc]">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-sm font-bold text-[#12131b]">Frecuencia de Cuestionarios de Refuerzo</span>
+                <span class="font-body text-xs text-[#555770]">Intervalo para desplegar micro-evaluaciones diagnósticas
+                  intercaladas.</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+                <label
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
+                  <input checked class="accent-[#a54310]" name="frecuencia_quiz" type="radio" value="return" />
+                  <span class="text-[#12131b] font-medium">Al retomar sesión</span>
+                </label>
+                <label
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
+                  <input class="accent-[#a54310]" name="frecuencia_quiz" type="radio" value="30m" />
+                  <span class="text-[#12131b] font-medium">Cada 30 minutos</span>
+                </label>
+                <label
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e8e3dc] hover:border-[#a54310] cursor-pointer transition-all text-xs font-label shadow-sm">
+                  <input class="accent-[#a54310]" name="frecuencia_quiz" type="radio" value="custom" />
+                  <span class="text-[#12131b] font-medium">Personalizado (IA)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Proyección de Carga Cognitiva -->
+            <div class="flex items-center justify-between p-4 rounded-lg bg-[#faf8f5] border border-[#e8e3dc]">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-xs uppercase tracking-wider text-[#64667a] font-semibold">Proyección de
+                  Carga Cognitiva</span>
+                <span class="font-body text-xs text-[#12131b]">Índice estimado: <strong
+                    class="text-[#a54310] font-label font-bold" id="workload-index">48.2 pts / sesión</strong></span>
+              </div>
+              <svg class="w-32 h-10 text-[#a54310]" fill="none" viewBox="0 0 128 40">
+                <path d="M 4,32 Q 24,28 40,24 T 80,18 T 124,12" fill="none" id="sparkline-path" stroke="currentColor"
+                  stroke-linecap="round" stroke-width="2.5"></path>
+                <circle class="fill-[#a54310]" cx="124" cy="12" id="sparkline-dot" r="3.5"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Vista Previa en Vivo (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div
+            class="bg-white rounded-xl p-6 sm:p-7 flex flex-col gap-5 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-[#f0ebe3]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#a54310] animate-pulse"></span>
+                <span class="font-label text-xs uppercase tracking-wider text-[#12131b] font-bold">Live Preview ·
+                  Explicación Sintetizada</span>
+              </div>
+              <span
+                class="font-label text-[11px] text-[#a54310] bg-[#faede6] border border-[#f3d3c2] px-2.5 py-0.5 rounded font-semibold">Tópico:
+                Entropía Termodinámica</span>
+            </div>
+
+            <div
+              class="bg-[#faf8f5] border border-[#e8e3dc] rounded-lg p-5 flex flex-col gap-4 min-h-[380px] justify-between transition-all duration-300">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-[11px] text-[#64667a] font-bold uppercase tracking-wider"
+                    id="preview-badge">
+                    Nivel 3 · Vista Previa Operativa
+                  </span>
+                  <span class="material-symbols-outlined text-[#a58b81] text-sm">visibility</span>
+                </div>
+
+                <h2 class="font-body font-semibold text-lg text-[#a54310] tracking-normal" id="preview-title">
+                  Transferencia Energética y Disipación Práctica
+                </h2>
+
+                <div class="font-body text-sm text-[#12131b] leading-relaxed space-y-3" id="preview-content">
+                  <p>
+                    Consideremos un motor térmico estándar. La entropía cuantifica cuánta de esa energía calórica se
+                    dispersa inevitablemente sin generar trabajo mecánico efectivo.
+                  </p>
+                  <div
+                    class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] flex flex-col gap-1.5 shadow-sm">
+                    <span class="text-[#a54310] font-bold tracking-wide">Ejemplo de Laboratorio:</span>
+                    <span class="text-[#4b4d5e]">Si se expande un gas ideal a temperatura constante, el cambio entrópico
+                      se computa como ΔS = nR ln(V₂/V₁).</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-[#e8e3dc] p-3.5 rounded-lg flex flex-col gap-2 mt-4 shadow-sm"
+                id="preview-quiz-card">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="font-label text-[10px] uppercase tracking-wider text-[#a54310] font-bold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-xs">quiz</span> Muestra de Evaluación
+                  </span>
+                  <span class="font-label text-[10px] text-[#64667a] font-semibold" id="preview-quiz-diff">Dificultad:
+                    Intermedia</span>
+                </div>
+                <p class="font-body text-xs text-[#12131b]" id="preview-quiz-question">
+                  "¿Por qué un ciclo de Carnot no puede alcanzar el 100% de eficiencia térmica aún en condiciones
+                  ideales?"
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-label text-[#64667a]">
+              <span class="flex items-center gap-1.5 font-medium">
+                <span class="material-symbols-outlined text-[15px] text-[#a54310]">model_training</span>
+                Motor Adaptativo WORQUIZ
+              </span>
+              <span class="text-[#a58b81] font-semibold">Calibración Activa</span>
+            </div>
+          </div>
+
+          <!-- Nota Pedagógica con ícono local (sin imagen externa) -->
+          <div
+            class="bg-white rounded-xl p-5 flex items-center gap-4 border border-[#e8e3dc] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+            <div
+              class="w-14 h-14 shrink-0 rounded-xl bg-[#faede6] border border-[#f3d3c2] flex items-center justify-center text-[#a54310]">
+              <span class="material-symbols-outlined text-[28px]">auto_stories</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-[11px] uppercase tracking-wider text-[#a54310] font-bold">Criterio
+                Pedagógico</span>
+              <p class="font-body text-xs text-[#555770] leading-relaxed">
+                La selección de profundidad reestructura simultáneamente la extensión de los resúmenes y la exigencia
+                de los cuestionarios de refuerzo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Acciones -->
+      <div
+        class="mt-10 p-5 rounded-xl bg-white border border-[#e8e3dc] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[#a58b81] text-xl">history</span>
+          <span class="font-label text-xs text-[#555770]">
+            Última sincronización con perfil pedagógico: <strong class="text-[#12131b]">Hoy, 14:32</strong>
+          </span>
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <button
+            class="px-4 py-2.5 rounded-lg bg-white border border-[#e8e3dc] hover:bg-[#f0ebe3] text-[#12131b] font-label text-xs font-semibold tracking-wide transition-all flex items-center gap-2 focus:outline-none shadow-sm"
+            onclick="resetDefaults()" type="button">
+            <span class="material-symbols-outlined text-sm text-[#555770]">restart_alt</span>
+            Restablecer valores predeterminados
+          </button>
+          <button
+            class="px-6 py-2.5 rounded-lg bg-[#a54310] hover:bg-[#8d370c] text-white font-label text-xs font-bold tracking-wide shadow-sm hover:shadow transition-all flex items-center gap-2 focus:outline-none"
+            id="btn-save-prefs" type="submit">
+            <span class="material-symbols-outlined text-sm">check_circle</span>
+            Guardar Preferencias
+          </button>
+        </div>
+      </div>
+
+      <!-- Notificación Toast -->
+      <div class="fixed bottom-6 right-6 hidden transform transition-all duration-300 z-50" id="toast-notification">
+        <div
+          class="bg-white border border-[#e8e3dc] text-[#12131b] px-5 py-3.5 rounded-lg shadow-xl flex items-center gap-3 font-label text-xs">
+          <span class="material-symbols-outlined text-[#a54310] text-base">task_alt</span>
+          <span id="toast-text">Preferencias de granularidad guardadas correctamente.</span>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="w-full bg-white border-t border-[#e8e3dc] mt-24 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-1 text-center md:text-left">
+        <span class="font-display text-sm tracking-wide text-[#a54310]">WORQUIZ</span>
+        <p class="font-body text-xs text-[#555770]">Plataforma de alta concentración y maestría cognitiva.</p>
+      </div>
+      <div class="flex items-center gap-6 font-label text-xs text-[#555770]">
+        <span class="hover:text-[#12131b] cursor-pointer">Privacidad Académica</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Métricas de Rendimiento</span>
+        <span class="hover:text-[#12131b] cursor-pointer">Soporte Tutorial</span>
+      </div>
+      <div class="font-label text-xs text-[#64667a]">© 2026 WORQUIZ. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    const levelData = {
+      1: {
+        title: "NIVEL 1: ESENCIAL / RESUMEN EJECUTIVO",
+        badge: "Nivel 1 · Esencial / Ejecutivo",
+        description: "Conceptos clave, definiciones axiomáticas concisas y viñetas sin digresiones teóricas ni derivaciones accesorias.",
+        lexical: "Baja (30%)",
+        complexity: "Fundamental (3/10)",
+        time: "~1.5 min/módulo",
+        workload: "18.4 pts / sesión",
+        sparkline: "M 4,36 Q 24,35 40,34 T 80,32 T 124,30",
+        dotY: "30",
+        previewBadge: "Nivel 1 · Vista Previa Sintética",
+        previewTitle: "Concepto Clave: Entropía",
+        previewContent: `
+          <p><strong>Definición:</strong> La entropía (S) es la medida del desorden molecular o de la energía no disponible para realizar trabajo útil en un sistema térmico cerrado.</p>
+          <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] shadow-sm">
+            <strong>Axioma:</strong> En todo proceso espontáneo, la entropía total del universo siempre aumenta (Segunda Ley).
+          </div>
+        `,
+        quizDiff: "Dificultad: Elemental",
+        quizQuestion: "¿Qué indica un aumento continuo de la entropía en un sistema termodinámico aislado?"
+      },
+      2: {
+        title: "NIVEL 2: CONCEPTUAL ESTRUCTURADO",
+        badge: "Nivel 2 · Conceptual Estructurado",
+        description: "Mapas de conceptos, relaciones causales primarias y puntos explicativos con esquemas lógicos claros.",
+        lexical: "Media-Baja (45%)",
+        complexity: "Básica (5/10)",
+        time: "~2.8 min/módulo",
+        workload: "31.0 pts / sesión",
+        sparkline: "M 4,34 Q 24,30 40,28 T 80,26 T 124,22",
+        dotY: "22",
+        previewBadge: "Nivel 2 · Vista Previa Conceptual",
+        previewTitle: "Estructura y Comportamiento del Sistema",
+        previewContent: `
+          <p>La entropía actúa como una flecha temporal irreversible. A medida que la energía fluye de focos térmicos cálidos a fríos, la capacidad de extraer trabajo se degrada.</p>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[#555770] font-label">
+            <li><strong>Estado Inicial:</strong> Energía concentrada con baja entropía.</li>
+            <li><strong>Dispersión Térmica:</strong> Equilibrio térmico irreversible y degradación funcional.</li>
+          </ul>
+        `,
+        quizDiff: "Dificultad: Estructurada",
+        quizQuestion: "¿Cuál es la relación directa entre reversibilidad de un ciclo y la variación neta de entropía?"
+      },
+      3: {
+        title: "NIVEL 3: APLICADO & PRÁCTICO",
+        badge: "Nivel 3 · Aplicado & Práctico",
+        description: "Equilibra la teoría con ejemplos tangibles, casos de estudio contextualizados y resolución metodológica paso a paso de problemas representativos.",
+        lexical: "Media-Alta (65%)",
+        complexity: "Moderada (7/10)",
+        time: "~4.5 min/módulo",
+        workload: "48.2 pts / sesión",
+        sparkline: "M 4,32 Q 24,28 40,24 T 80,18 T 124,12",
+        dotY: "12",
+        previewBadge: "Nivel 3 · Vista Previa Operativa",
+        previewTitle: "Transferencia Energética y Disipación Práctica",
+        previewContent: `
+          <p>Consideremos un motor térmico estándar. La entropía cuantifica cuánta de esa energía calórica se dispersa inevitablemente sin generar trabajo mecánico efectivo.</p>
+          <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] flex flex-col gap-1.5 shadow-sm">
+            <span class="text-[#a54310] font-bold tracking-wide">Ejemplo de Laboratorio:</span>
+            <span class="text-[#4b4d5e]">Si se expande un gas ideal a temperatura constante, el cambio entrópico se computa como ΔS = nR ln(V₂/V₁).</span>
+          </div>
+        `,
+        quizDiff: "Dificultad: Intermedia",
+        quizQuestion: "¿Por qué un ciclo de Carnot no puede alcanzar el 100% de eficiencia térmica aún en condiciones ideales?"
+      },
+      4: {
+        title: "NIVEL 4: PROFUNDO & ANALÍTICO",
+        badge: "Nivel 4 · Profundo & Analítico",
+        description: "Análisis exhaustivo de causa-efecto, deducciones cuantitativas, demostraciones matemáticas y revisión de excepciones de contorno.",
+        lexical: "Alta (82%)",
+        complexity: "Avanzada (8.5/10)",
+        time: "~7.0 min/módulo",
+        workload: "72.8 pts / sesión",
+        sparkline: "M 4,28 Q 24,20 40,16 T 80,12 T 124,8",
+        dotY: "8",
+        previewBadge: "Nivel 4 · Desglose Analítico",
+        previewTitle: "Microestados y Formulación de Boltzmann",
+        previewContent: `
+          <p>Desde el punto de vista mecanocuántico y estadístico, la entropía se formaliza mediante la densidad de microestados compatibles: S = k_B · ln(Ω). Los estados macroscópicos evolucionan hacia configuraciones de máxima multiplicidad probabilística.</p>
+          <div class="p-3 rounded-lg bg-white border border-[#e8e3dc] font-label text-xs text-[#12131b] leading-relaxed shadow-sm">
+            <strong class="text-[#a54310]">Teorema de Clausius:</strong> ∮ (δQ / T) ≤ 0. Toda desviación de la igualdad indica disipación viscosa o irreversibilidad intrínseca inherente al gradiente finito de temperatura.
+          </div>
+        `,
+        quizDiff: "Dificultad: Avanzada / Analítica",
+        quizQuestion: "Demuestre cómo la desigualdad de Clausius prohíbe la transferencia espontánea de calor hacia un reservorio térmico de mayor potencial sin trabajo externo."
+      },
+      5: {
+        title: "NIVEL 5: EXPERTO / EXHAUSTIVO",
+        badge: "Nivel 5 · Experto / Exhaustivo",
+        description: "Literatura técnica de frontera, papers académicos referenciados, deducciones formales sin omisión y evaluaciones de alta abstracción deductiva.",
+        lexical: "Máxima (98%)",
+        complexity: "Doctoral / Experto (10/10)",
+        time: "~12.5 min/módulo",
+        workload: "96.5 pts / sesión",
+        sparkline: "M 4,22 Q 24,14 40,10 T 80,6 T 124,4",
+        dotY: "4",
+        previewBadge: "Nivel 5 · Exégesis Académica Exhaustiva",
+        previewTitle: "Termodinámica del No-Equilibrio y Teorema de Fluctuación",
+        previewContent: `
+          <p>Al transcender las cuasi-estáticas clásicas, recurrimos al formalismo de Onsager y la relación de fluctuación de Crooks: P(ΔS_m) / P(-ΔS_m) = exp(ΔS_m / k_B). Se evalúa la divergencia de Kullback-Leibler en el espacio de fases estocástico para sistemas fuera del equilibrio térmico.</p>
+          <p class="font-label text-xs text-[#555770] italic">
+            Ref: Prigogine, I. (1977). Self-Organization in Nonequilibrium Systems. John Wiley & Sons.
+          </p>
+        `,
+        quizDiff: "Dificultad: Rigor Técnico Pleno",
+        quizQuestion: "Bajo el teorema de producción de entropía mínima en régimen lineal de Onsager, deduzca la estabilidad asintótica de las estructuras disipativas estacionarias."
+      }
+    };
+
+    const slider = document.getElementById('depth-slider');
+
+    function setLevel(lvl) {
+      slider.value = lvl;
+      updateUI(lvl);
+    }
+
+    function updateUI(lvl) {
+      const data = levelData[lvl];
+      if (!data) return;
+
+      document.getElementById('badge-level-name').textContent = data.badge;
+      document.getElementById('level-title-text').textContent = data.title;
+      document.getElementById('level-desc-text').textContent = data.description;
+      document.getElementById('stat-lexical').textContent = data.lexical;
+      document.getElementById('stat-complexity').textContent = data.complexity;
+      document.getElementById('stat-time').textContent = data.time;
+      document.getElementById('workload-index').textContent = data.workload;
+
+      document.getElementById('preview-badge').textContent = data.previewBadge;
+      document.getElementById('preview-title').textContent = data.previewTitle;
+      document.getElementById('preview-content').innerHTML = data.previewContent;
+      document.getElementById('preview-quiz-diff').textContent = data.quizDiff;
+      document.getElementById('preview-quiz-question').textContent = data.quizQuestion;
+
+      document.getElementById('sparkline-path').setAttribute('d', data.sparkline);
+      document.getElementById('sparkline-dot').setAttribute('cy', data.dotY);
+
+      document.querySelectorAll('.level-dot').forEach(dot => {
+        const step = parseInt(dot.getAttribute('data-step'), 10);
+        if (step === lvl) {
+          dot.className = "w-3 h-3 rounded-full bg-[#a54310] level-dot shadow-sm";
+          dot.parentElement.querySelector('span:last-child').className = "font-label text-[11px] mt-2 text-[#a54310] font-bold transition-colors";
+        } else {
+          dot.className = "w-3 h-3 rounded-full bg-[#d6cfc5] group-hover:bg-[#a54310] transition-colors level-dot";
+          dot.parentElement.querySelector('span:last-child').className = "font-label text-[11px] mt-2 text-[#64667a] group-hover:text-[#a54310] transition-colors font-medium";
+        }
+      });
+    }
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        updateUI(parseInt(e.target.value, 10));
+      });
+    }
+
+    function resetDefaults() {
+      setLevel(3);
+      const toggle = document.getElementById('toggle-dynamic-ai');
+      if (toggle) toggle.checked = true;
+      const radios = document.getElementsByName('frecuencia_quiz');
+      radios.forEach(r => { if (r.value === 'return') r.checked = true; });
+      showToast('Valores restablecidos a configuración estándar (Nivel 3).');
+    }
+
+    function savePreferences() {
+      const btn = document.getElementById('btn-save-prefs');
+      const prevContent = btn.innerHTML;
+      btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">refresh</span> Guardando...`;
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = prevContent;
+        btn.disabled = false;
+        showToast('Configuraciones de profundidad y cadencia guardadas en el perfil.');
+      }, 600);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    updateUI(3);
+  </script>
+</body>
+
+</html>
